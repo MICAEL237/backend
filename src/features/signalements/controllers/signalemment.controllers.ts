@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { ModelSignalemment } from "../models/models.signalement";
 import { CheminFichier } from "../../../config/multers/multer.config";
+import { ServiceSignalemment } from "../services/signalement.service";
 
 
 export class signalementControlleur {
@@ -64,6 +65,41 @@ export class signalementControlleur {
   }
 
 
+  static async ReadById(req: Request, res: Response){
+    const id = req.params.id
+    if(!id || Array.isArray(id)){
+      return res.status(400).json({success: false, message: "mauvaise donnee"})
+    }
+    console.log(id)
+    const resuslt = await ModelSignalemment.ReadById(id)
+    if(!resuslt){
+      return res.status(404).json({success:false, message: "pas de signalemment trouver"})
+    }
+
+
+    return res.status(200).json({success: true, data: resuslt})
+  }
+
+
+    static async ReadByUser(req: Request, res: Response){
+    const id = req.user?.id
+    console.log("ici",id)
+    if(!id){
+      return res.status(401).json({success: false, message: "pas connecter"})
+    }
+    const resuslt = await ModelSignalemment.ReadByUser(id)
+    if(!resuslt){
+      return res.status(404).json({success:true, message: "pas de signalemment trouver"})
+    }
+
+
+    return res.status(200).json({success: true, data: resuslt})
+  }
+
+
+
+
+
   static async ReadSignBycat(req: Request, res: Response){
     const cat = req.params.categorie
     if(!cat || Array.isArray(cat)){
@@ -119,4 +155,21 @@ export class signalementControlleur {
 
     return res.status(200).json({success: true, data: resuslt})
   }
+
+
+  static async UpdateStatus(req: Request, res: Response){
+    const Id = req.params.id
+    const status = req.body.status
+
+    if(!Id || Array.isArray(Id) || !status){
+      return res.status(400).json({success: false, message: "mauvaise donnee"})
+    }
+    const resuslt = await ServiceSignalemment.UpdateStatus(Id, status)
+    if(!resuslt){
+      return res.status(400).json({success:false, message: "echec updtae"})
+    }
+
+
+    return res.status(200).json({success: true, data: resuslt})
+}
 }

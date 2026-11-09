@@ -45,6 +45,30 @@ export class ModelSignalemment {
     }
   }
 
+  static async ReadById(id: string) {
+    try {
+      const detail = await prisma.signalemment.findFirst({
+        where: {id: id}
+      });
+      return detail;
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+
+   static async ReadByUser(user: string) {
+    try {
+      const detail = await prisma.signalemment.findMany({
+        where: {user: user}
+      });
+      console.log(detail)
+      return detail;
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   static async ReadSignBycat(categorie: string) {
     try {
       const read = await prisma.signalemment.findMany({
@@ -92,4 +116,19 @@ export class ModelSignalemment {
       console.log(error);
     }
   }
+
+
+    static async UpdateStatus(id: string, status: any) {
+    try {
+      const update = await prisma.signalemment.update({
+        where: { id: id },
+        data: { status: status },
+      });
+
+      return update
+    } catch (error) {
+      console.log("UpdateRole", error);
+    }
+  }
+
 }

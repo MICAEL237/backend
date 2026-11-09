@@ -166,7 +166,10 @@ exports.Prisma.CategorieScalarFieldEnum = {
 
 exports.Prisma.AssignationScalarFieldEnum = {
   userId: 'userId',
-  signalementId: 'signalementId'
+  signalementId: 'signalementId',
+  createdBy: 'createdBy',
+  creer_le: 'creer_le',
+  mod_le: 'mod_le'
 };
 
 exports.Prisma.SortOrder = {

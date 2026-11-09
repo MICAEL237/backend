@@ -6080,16 +6080,25 @@ export namespace Prisma {
   export type AssignationMinAggregateOutputType = {
     userId: string | null
     signalementId: string | null
+    createdBy: string | null
+    creer_le: Date | null
+    mod_le: Date | null
   }
 
   export type AssignationMaxAggregateOutputType = {
     userId: string | null
     signalementId: string | null
+    createdBy: string | null
+    creer_le: Date | null
+    mod_le: Date | null
   }
 
   export type AssignationCountAggregateOutputType = {
     userId: number
     signalementId: number
+    createdBy: number
+    creer_le: number
+    mod_le: number
     _all: number
   }
 
@@ -6097,16 +6106,25 @@ export namespace Prisma {
   export type AssignationMinAggregateInputType = {
     userId?: true
     signalementId?: true
+    createdBy?: true
+    creer_le?: true
+    mod_le?: true
   }
 
   export type AssignationMaxAggregateInputType = {
     userId?: true
     signalementId?: true
+    createdBy?: true
+    creer_le?: true
+    mod_le?: true
   }
 
   export type AssignationCountAggregateInputType = {
     userId?: true
     signalementId?: true
+    createdBy?: true
+    creer_le?: true
+    mod_le?: true
     _all?: true
   }
 
@@ -6185,6 +6203,9 @@ export namespace Prisma {
   export type AssignationGroupByOutputType = {
     userId: string
     signalementId: string
+    createdBy: string
+    creer_le: Date
+    mod_le: Date
     _count: AssignationCountAggregateOutputType | null
     _min: AssignationMinAggregateOutputType | null
     _max: AssignationMaxAggregateOutputType | null
@@ -6207,6 +6228,9 @@ export namespace Prisma {
   export type AssignationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     userId?: boolean
     signalementId?: boolean
+    createdBy?: boolean
+    creer_le?: boolean
+    mod_le?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["assignation"]>
@@ -6214,6 +6238,9 @@ export namespace Prisma {
   export type AssignationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     userId?: boolean
     signalementId?: boolean
+    createdBy?: boolean
+    creer_le?: boolean
+    mod_le?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["assignation"]>
@@ -6221,6 +6248,9 @@ export namespace Prisma {
   export type AssignationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     userId?: boolean
     signalementId?: boolean
+    createdBy?: boolean
+    creer_le?: boolean
+    mod_le?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["assignation"]>
@@ -6228,9 +6258,12 @@ export namespace Prisma {
   export type AssignationSelectScalar = {
     userId?: boolean
     signalementId?: boolean
+    createdBy?: boolean
+    creer_le?: boolean
+    mod_le?: boolean
   }
 
-  export type AssignationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "signalementId", ExtArgs["result"]["assignation"]>
+  export type AssignationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "signalementId" | "createdBy" | "creer_le" | "mod_le", ExtArgs["result"]["assignation"]>
   export type AssignationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
@@ -6253,6 +6286,9 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       userId: string
       signalementId: string
+      createdBy: string
+      creer_le: Date
+      mod_le: Date
     }, ExtArgs["result"]["assignation"]>
     composites: {}
   }
@@ -6680,6 +6716,9 @@ export namespace Prisma {
   interface AssignationFieldRefs {
     readonly userId: FieldRef<"Assignation", 'String'>
     readonly signalementId: FieldRef<"Assignation", 'String'>
+    readonly createdBy: FieldRef<"Assignation", 'String'>
+    readonly creer_le: FieldRef<"Assignation", 'DateTime'>
+    readonly mod_le: FieldRef<"Assignation", 'DateTime'>
   }
     
 
@@ -7171,7 +7210,10 @@ export namespace Prisma {
 
   export const AssignationScalarFieldEnum: {
     userId: 'userId',
-    signalementId: 'signalementId'
+    signalementId: 'signalementId',
+    createdBy: 'createdBy',
+    creer_le: 'creer_le',
+    mod_le: 'mod_le'
   };
 
   export type AssignationScalarFieldEnum = (typeof AssignationScalarFieldEnum)[keyof typeof AssignationScalarFieldEnum]
@@ -7601,6 +7643,9 @@ export namespace Prisma {
     NOT?: AssignationWhereInput | AssignationWhereInput[]
     userId?: StringFilter<"Assignation"> | string
     signalementId?: StringFilter<"Assignation"> | string
+    createdBy?: StringFilter<"Assignation"> | string
+    creer_le?: DateTimeFilter<"Assignation"> | Date | string
+    mod_le?: DateTimeFilter<"Assignation"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     signalement?: XOR<SignalemmentScalarRelationFilter, SignalemmentWhereInput>
   }
@@ -7608,6 +7653,9 @@ export namespace Prisma {
   export type AssignationOrderByWithRelationInput = {
     userId?: SortOrder
     signalementId?: SortOrder
+    createdBy?: SortOrder
+    creer_le?: SortOrder
+    mod_le?: SortOrder
     user?: UserOrderByWithRelationInput
     signalement?: SignalemmentOrderByWithRelationInput
   }
@@ -7619,6 +7667,9 @@ export namespace Prisma {
     NOT?: AssignationWhereInput | AssignationWhereInput[]
     userId?: StringFilter<"Assignation"> | string
     signalementId?: StringFilter<"Assignation"> | string
+    createdBy?: StringFilter<"Assignation"> | string
+    creer_le?: DateTimeFilter<"Assignation"> | Date | string
+    mod_le?: DateTimeFilter<"Assignation"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     signalement?: XOR<SignalemmentScalarRelationFilter, SignalemmentWhereInput>
   }, "userId_signalementId">
@@ -7626,6 +7677,9 @@ export namespace Prisma {
   export type AssignationOrderByWithAggregationInput = {
     userId?: SortOrder
     signalementId?: SortOrder
+    createdBy?: SortOrder
+    creer_le?: SortOrder
+    mod_le?: SortOrder
     _count?: AssignationCountOrderByAggregateInput
     _max?: AssignationMaxOrderByAggregateInput
     _min?: AssignationMinOrderByAggregateInput
@@ -7637,6 +7691,9 @@ export namespace Prisma {
     NOT?: AssignationScalarWhereWithAggregatesInput | AssignationScalarWhereWithAggregatesInput[]
     userId?: StringWithAggregatesFilter<"Assignation"> | string
     signalementId?: StringWithAggregatesFilter<"Assignation"> | string
+    createdBy?: StringWithAggregatesFilter<"Assignation"> | string
+    creer_le?: DateTimeWithAggregatesFilter<"Assignation"> | Date | string
+    mod_le?: DateTimeWithAggregatesFilter<"Assignation"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -7968,6 +8025,9 @@ export namespace Prisma {
   }
 
   export type AssignationCreateInput = {
+    createdBy: string
+    creer_le?: Date | string
+    mod_le?: Date | string
     user: UserCreateNestedOneWithoutAssignationInput
     signalement: SignalemmentCreateNestedOneWithoutAssignationInput
   }
@@ -7975,9 +8035,15 @@ export namespace Prisma {
   export type AssignationUncheckedCreateInput = {
     userId: string
     signalementId: string
+    createdBy: string
+    creer_le?: Date | string
+    mod_le?: Date | string
   }
 
   export type AssignationUpdateInput = {
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAssignationNestedInput
     signalement?: SignalemmentUpdateOneRequiredWithoutAssignationNestedInput
   }
@@ -7985,20 +8051,31 @@ export namespace Prisma {
   export type AssignationUncheckedUpdateInput = {
     userId?: StringFieldUpdateOperationsInput | string
     signalementId?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssignationCreateManyInput = {
     userId: string
     signalementId: string
+    createdBy: string
+    creer_le?: Date | string
+    mod_le?: Date | string
   }
 
   export type AssignationUpdateManyMutationInput = {
-
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssignationUncheckedUpdateManyInput = {
     userId?: StringFieldUpdateOperationsInput | string
     signalementId?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -8366,16 +8443,25 @@ export namespace Prisma {
   export type AssignationCountOrderByAggregateInput = {
     userId?: SortOrder
     signalementId?: SortOrder
+    createdBy?: SortOrder
+    creer_le?: SortOrder
+    mod_le?: SortOrder
   }
 
   export type AssignationMaxOrderByAggregateInput = {
     userId?: SortOrder
     signalementId?: SortOrder
+    createdBy?: SortOrder
+    creer_le?: SortOrder
+    mod_le?: SortOrder
   }
 
   export type AssignationMinOrderByAggregateInput = {
     userId?: SortOrder
     signalementId?: SortOrder
+    createdBy?: SortOrder
+    creer_le?: SortOrder
+    mod_le?: SortOrder
   }
 
   export type CommuneCreateNestedOneWithoutUserInput = {
@@ -8978,11 +9064,17 @@ export namespace Prisma {
   }
 
   export type AssignationCreateWithoutUserInput = {
+    createdBy: string
+    creer_le?: Date | string
+    mod_le?: Date | string
     signalement: SignalemmentCreateNestedOneWithoutAssignationInput
   }
 
   export type AssignationUncheckedCreateWithoutUserInput = {
     signalementId: string
+    createdBy: string
+    creer_le?: Date | string
+    mod_le?: Date | string
   }
 
   export type AssignationCreateOrConnectWithoutUserInput = {
@@ -9082,6 +9174,9 @@ export namespace Prisma {
     NOT?: AssignationScalarWhereInput | AssignationScalarWhereInput[]
     userId?: StringFilter<"Assignation"> | string
     signalementId?: StringFilter<"Assignation"> | string
+    createdBy?: StringFilter<"Assignation"> | string
+    creer_le?: DateTimeFilter<"Assignation"> | Date | string
+    mod_le?: DateTimeFilter<"Assignation"> | Date | string
   }
 
   export type SignalemmentCreateWithoutCommuneidInput = {
@@ -9294,11 +9389,17 @@ export namespace Prisma {
   }
 
   export type AssignationCreateWithoutSignalementInput = {
+    createdBy: string
+    creer_le?: Date | string
+    mod_le?: Date | string
     user: UserCreateNestedOneWithoutAssignationInput
   }
 
   export type AssignationUncheckedCreateWithoutSignalementInput = {
     userId: string
+    createdBy: string
+    creer_le?: Date | string
+    mod_le?: Date | string
   }
 
   export type AssignationCreateOrConnectWithoutSignalementInput = {
@@ -9650,6 +9751,9 @@ export namespace Prisma {
 
   export type AssignationCreateManyUserInput = {
     signalementId: string
+    createdBy: string
+    creer_le?: Date | string
+    mod_le?: Date | string
   }
 
   export type SignalemmentUpdateWithoutUderIdInput = {
@@ -9697,15 +9801,24 @@ export namespace Prisma {
   }
 
   export type AssignationUpdateWithoutUserInput = {
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     signalement?: SignalemmentUpdateOneRequiredWithoutAssignationNestedInput
   }
 
   export type AssignationUncheckedUpdateWithoutUserInput = {
     signalementId?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssignationUncheckedUpdateManyWithoutUserInput = {
     signalementId?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SignalemmentCreateManyCommuneidInput = {
@@ -9828,18 +9941,30 @@ export namespace Prisma {
 
   export type AssignationCreateManySignalementInput = {
     userId: string
+    createdBy: string
+    creer_le?: Date | string
+    mod_le?: Date | string
   }
 
   export type AssignationUpdateWithoutSignalementInput = {
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAssignationNestedInput
   }
 
   export type AssignationUncheckedUpdateWithoutSignalementInput = {
     userId?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssignationUncheckedUpdateManyWithoutSignalementInput = {
     userId?: StringFieldUpdateOperationsInput | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SignalemmentCreateManyCategorieIdInput = {

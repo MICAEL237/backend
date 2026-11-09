@@ -10,6 +10,7 @@ import signRouter from './features/signalements/routers/router.signalement'
 import { UPLOADS_DIR } from './config/multers/multer.config'
 import categorieRouter from './features/categories/routers/router.cat'
 import adminRouter from './features/admin/routers/admin.router'
+import assignationRoute from './features/assignation/routers/assigner.route'
 
 dotenv.config()
 
@@ -44,6 +45,7 @@ app.use('/api/v1/users', UserRoute)
 
 app.use(VerifyRoleadmin)
 app.use('/api/v1/admin', adminRouter)
+app.use('/api/v1/assigner', assignationRoute)
 
 
 
