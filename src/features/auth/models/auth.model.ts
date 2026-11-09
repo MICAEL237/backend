@@ -6,21 +6,19 @@ export class ModelAuth {
     try {
       const create = await prisma.user.create({
         data: {
-            first_name: data.first_name,
-            last_name: data.last_name,
-            password: data.password,
-            tel: data.tel,
-            email: data.email,
-            commune: {
-              connect:{
-                id:  data.communeId,
-
-              }
-            }
-        }
-        
+          first_name: data.first_name,
+          last_name: data.last_name,
+          password: data.password,
+          tel: data.tel,
+          email: data.email,
+          commune: {
+            connect: {
+              id: data.communeId,
+            },
+          },
+        },
       });
-      console.log(data.first_name)
+      console.log(data.first_name);
       return create;
     } catch (error) {
       console.log("Prisma createUser", error);
@@ -29,7 +27,10 @@ export class ModelAuth {
 
   static async list() {
     try {
-      const List = await prisma.user.findMany();
+      const List = await prisma.user.findMany({
+        omit:{password: true}
+      }
+      );
       return List;
     } catch (error) {
       console.log(error);
@@ -53,7 +54,7 @@ export class ModelAuth {
         where: { id: id },
         omit: { password: true },
       });
-      console.log(User)
+      console.log(User);
       return User;
     } catch (error) {
       console.log("user", error);
@@ -69,6 +70,19 @@ export class ModelAuth {
       return update;
     } catch (error) {
       console.log("UpdatePassword", error);
+    }
+  }
+
+  static async UpdateRole(email: string, role: any) {
+    try {
+      const update = await prisma.user.update({
+        where: { email: email },
+        data: { role: role },
+      });
+
+      return update
+    } catch (error) {
+      console.log("UpdateRole", error);
     }
   }
 }

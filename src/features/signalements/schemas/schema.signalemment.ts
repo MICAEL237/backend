@@ -1,14 +1,18 @@
 import z from "zod";
 
 export const SchemaSigna = z.object({
-  description: z.string(),
+  description: z.string().min(4),
   categorie: z.string(),
+  lieu: z.string().min(1),
   image: z.string("imge absente").optional(),
-  latitude: z.number().min(-90).max(90).optional(),
-  longitude: z.number().min(-180).max(180).optional(),
+  latitude: z.coerce
+    .number("pas de latitude")
+    .min(-90, "minimun depasser")
+    .max(90, "maximum depasser")
+    .optional(),
+  longitude: z.coerce.number().min(-180).max(180).optional(),
   user: z.string("pas de user").optional(),
   commune: z.string("pas de commune"),
 });
 
-export type TypeSigna = z.infer<typeof SchemaSigna>
-
+export type TypeSigna = z.infer<typeof SchemaSigna>;

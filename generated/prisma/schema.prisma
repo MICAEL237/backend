@@ -54,7 +54,8 @@ model Commune {
 
 model Signalemment {
   id          String        @id @default(uuid())
-  description String?
+  description String
+  lieu        String?
   categorie   String
   image       String?
   latitude    Int?

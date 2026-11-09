@@ -147,6 +147,7 @@ exports.Prisma.CommuneScalarFieldEnum = {
 exports.Prisma.SignalemmentScalarFieldEnum = {
   id: 'id',
   description: 'description',
+  lieu: 'lieu',
   categorie: 'categorie',
   image: 'image',
   latitude: 'latitude',

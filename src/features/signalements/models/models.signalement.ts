@@ -13,22 +13,21 @@ export class ModelSignalemment {
 
           communeid: {
             connect: {
-                id: data.commune 
-            }
+              id: data.commune,
+            },
           },
 
           UderId: {
-            connect:{
-                id: data.user
-            }
+            connect: {
+              id: data.user,
+            },
           },
 
-          categorieId:{
-            connect:{
-                id: data.categorie
-            }
-
-          }
+          categorieId: {
+            connect: {
+              id: data.categorie,
+            },
+          },
         },
       });
       return create;
@@ -37,18 +36,60 @@ export class ModelSignalemment {
     }
   }
 
-
-  static async ReadSign(){
+  static async ReadSign() {
     try {
-      const read = await prisma.signalemment.findMany()
-      return read
+      const read = await prisma.signalemment.findMany();
+      return read;
     } catch (error) {
-      console.log(error)
+      console.log(error);
+    }
+  }
+
+  static async ReadSignBycat(categorie: string) {
+    try {
+      const read = await prisma.signalemment.findMany({
+        where: { categorie: categorie },
+      });
+      return read;
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  static async ReadSignByTime() {
+    try {
+      const read = await prisma.signalemment.findMany({
+        orderBy: { creer_le: "desc" },
       
+      });
+      return read;
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  static async ReadSignBySattus(status: any) {
+    console.log(status)
+    try {
+      const read = await prisma.signalemment.findMany({
+        where: { status: status },
+        orderBy: { creer_le: "desc" },
+      });
+      return read;
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  static async ReadSignByComune(commune: string) {
+    try {
+      const read = await prisma.signalemment.findMany({
+        where: { commune: commune },
+        orderBy: { creer_le: "asc" },
+      });
+      return read;
+    } catch (error) {
+      console.log(error);
     }
   }
 }
-
-
-
-

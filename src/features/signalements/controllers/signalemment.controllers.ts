@@ -1,8 +1,7 @@
 import { Request, Response } from "express";
 import { ModelSignalemment } from "../models/models.signalement";
 import { CheminFichier } from "../../../config/multers/multer.config";
-import { success } from "zod";
-import { tr } from "zod/v4/locales";
+
 
 export class signalementControlleur {
   static async create(req: Request, res: Response) {
@@ -31,6 +30,7 @@ export class signalementControlleur {
     console.log(idUser)
     const data = {
       description: body.description,
+      lieu: body.lieu,
       categorie: body.categorie,
       image: chemin,
       status: body.status,
@@ -55,6 +55,63 @@ export class signalementControlleur {
 
   static async ReadSign(req: Request, res: Response){
     const resuslt = await ModelSignalemment.ReadSign()
+    if(!resuslt){
+      return res.status(404).json({success:true, message: "pas de signalemment trouver"})
+    }
+
+
+    return res.status(200).json({success: true, data: resuslt})
+  }
+
+
+  static async ReadSignBycat(req: Request, res: Response){
+    const cat = req.params.categorie
+    if(!cat || Array.isArray(cat)){
+      return res.status(400).json({success: false, message: "mauvaise donnee"})
+    }
+    const resuslt = await ModelSignalemment.ReadSignBycat(cat)
+    if(!resuslt){
+      return res.status(404).json({success:true, message: "pas de signalemment trouver"})
+    }
+
+
+    return res.status(200).json({success: true, data: resuslt})
+  }
+
+
+  static async ReadSignByTime(req: Request, res: Response){
+  
+    const resuslt = await ModelSignalemment.ReadSignByTime()
+    if(!resuslt){
+      return res.status(404).json({success:true, message: "pas de signalemment trouver"})
+    }
+
+
+    return res.status(200).json({success: true, data: resuslt})
+  }
+
+
+  static async ReadSignBySattus(req: Request, res: Response){
+    const status = req.params.status
+    if(!status || Array.isArray(status)){
+      return res.status(400).json({success: false, message: "mauvaise donnee"})
+    }
+    const resuslt = await ModelSignalemment.ReadSignBySattus(status)
+    if(!resuslt){
+      return res.status(404).json({success:true, message: "pas de signalemment trouver"})
+    }
+
+
+    return res.status(200).json({success: true, data: resuslt})
+  }
+
+
+    static async ReadSignByComune(req: Request, res: Response){
+    const communeId = req.params.communeId
+    if(!communeId || Array.isArray(communeId)){
+      return res.status(400).json({success: false, message: "mauvaise donnee"})
+    }
+    const resuslt = await ModelSignalemment.ReadSignByComune(communeId)
     if(!resuslt){
       return res.status(404).json({success:true, message: "pas de signalemment trouver"})
     }

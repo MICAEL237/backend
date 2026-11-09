@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { ServiceAuth } from "../services/auth.service";
 import { ModelAuth } from "../models/auth.model";
+import { flattenError, success } from "zod";
 
 export class AuthControllers {
   static async CreateUser(req: Request, res: Response) {
@@ -49,11 +50,18 @@ export class AuthControllers {
       return res.status(500).json({ success: false, message: error });
     }
 
-    const Cookie = res.cookie("cookie_token", token.token, {
+    const Cookie = res.cookie("access_token", token.token, {
       httpOnly: true,
       secure: true,
       sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 7,
+      maxAge: 60 * 60 * 24 * 7 * 1000,
+    });
+
+     const Cookie1 = res.cookie("refresh_token", token.Refreshtoken, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      maxAge: 60 * 60 * 24 * 7 * 1000,
     });
 
     return res
@@ -98,5 +106,25 @@ export class AuthControllers {
     }
 
     return res.status(200)
+  }
+
+  static async UpdateRole(req:Request, res: Response){
+    const{ email, role} = req.body
+
+    if (!email || !role){
+      return res.status(400).json({success:false, message: "pas de donnees"})
+    }
+
+    try {
+      const update = await ServiceAuth.UpdateRole(email, role)
+      return res.status(200).json({success:true})
+    } catch (error) {
+
+      return res.status(500).json({success: false, error})
+      
+    }
+
+    return res.status(404).json({success: false, message: "cet user existe pas"})
+
   }
 }

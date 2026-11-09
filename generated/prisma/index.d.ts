@@ -3818,6 +3818,7 @@ export namespace Prisma {
   export type SignalemmentMinAggregateOutputType = {
     id: string | null
     description: string | null
+    lieu: string | null
     categorie: string | null
     image: string | null
     latitude: number | null
@@ -3832,6 +3833,7 @@ export namespace Prisma {
   export type SignalemmentMaxAggregateOutputType = {
     id: string | null
     description: string | null
+    lieu: string | null
     categorie: string | null
     image: string | null
     latitude: number | null
@@ -3846,6 +3848,7 @@ export namespace Prisma {
   export type SignalemmentCountAggregateOutputType = {
     id: number
     description: number
+    lieu: number
     categorie: number
     image: number
     latitude: number
@@ -3872,6 +3875,7 @@ export namespace Prisma {
   export type SignalemmentMinAggregateInputType = {
     id?: true
     description?: true
+    lieu?: true
     categorie?: true
     image?: true
     latitude?: true
@@ -3886,6 +3890,7 @@ export namespace Prisma {
   export type SignalemmentMaxAggregateInputType = {
     id?: true
     description?: true
+    lieu?: true
     categorie?: true
     image?: true
     latitude?: true
@@ -3900,6 +3905,7 @@ export namespace Prisma {
   export type SignalemmentCountAggregateInputType = {
     id?: true
     description?: true
+    lieu?: true
     categorie?: true
     image?: true
     latitude?: true
@@ -4000,7 +4006,8 @@ export namespace Prisma {
 
   export type SignalemmentGroupByOutputType = {
     id: string
-    description: string | null
+    description: string
+    lieu: string | null
     categorie: string
     image: string | null
     latitude: number | null
@@ -4034,6 +4041,7 @@ export namespace Prisma {
   export type SignalemmentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     description?: boolean
+    lieu?: boolean
     categorie?: boolean
     image?: boolean
     latitude?: boolean
@@ -4053,6 +4061,7 @@ export namespace Prisma {
   export type SignalemmentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     description?: boolean
+    lieu?: boolean
     categorie?: boolean
     image?: boolean
     latitude?: boolean
@@ -4070,6 +4079,7 @@ export namespace Prisma {
   export type SignalemmentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     description?: boolean
+    lieu?: boolean
     categorie?: boolean
     image?: boolean
     latitude?: boolean
@@ -4087,6 +4097,7 @@ export namespace Prisma {
   export type SignalemmentSelectScalar = {
     id?: boolean
     description?: boolean
+    lieu?: boolean
     categorie?: boolean
     image?: boolean
     latitude?: boolean
@@ -4098,7 +4109,7 @@ export namespace Prisma {
     mod_lw?: boolean
   }
 
-  export type SignalemmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "description" | "categorie" | "image" | "latitude" | "longitude" | "status" | "user" | "commune" | "creer_le" | "mod_lw", ExtArgs["result"]["signalemment"]>
+  export type SignalemmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "description" | "lieu" | "categorie" | "image" | "latitude" | "longitude" | "status" | "user" | "commune" | "creer_le" | "mod_lw", ExtArgs["result"]["signalemment"]>
   export type SignalemmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     UderId?: boolean | UserDefaultArgs<ExtArgs>
     categorieId?: boolean | CategorieDefaultArgs<ExtArgs>
@@ -4127,7 +4138,8 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      description: string | null
+      description: string
+      lieu: string | null
       categorie: string
       image: string | null
       latitude: number | null
@@ -4566,6 +4578,7 @@ export namespace Prisma {
   interface SignalemmentFieldRefs {
     readonly id: FieldRef<"Signalemment", 'String'>
     readonly description: FieldRef<"Signalemment", 'String'>
+    readonly lieu: FieldRef<"Signalemment", 'String'>
     readonly categorie: FieldRef<"Signalemment", 'String'>
     readonly image: FieldRef<"Signalemment", 'String'>
     readonly latitude: FieldRef<"Signalemment", 'Int'>
@@ -7133,6 +7146,7 @@ export namespace Prisma {
   export const SignalemmentScalarFieldEnum: {
     id: 'id',
     description: 'description',
+    lieu: 'lieu',
     categorie: 'categorie',
     image: 'image',
     latitude: 'latitude',
@@ -7445,7 +7459,8 @@ export namespace Prisma {
     OR?: SignalemmentWhereInput[]
     NOT?: SignalemmentWhereInput | SignalemmentWhereInput[]
     id?: StringFilter<"Signalemment"> | string
-    description?: StringNullableFilter<"Signalemment"> | string | null
+    description?: StringFilter<"Signalemment"> | string
+    lieu?: StringNullableFilter<"Signalemment"> | string | null
     categorie?: StringFilter<"Signalemment"> | string
     image?: StringNullableFilter<"Signalemment"> | string | null
     latitude?: IntNullableFilter<"Signalemment"> | number | null
@@ -7463,7 +7478,8 @@ export namespace Prisma {
 
   export type SignalemmentOrderByWithRelationInput = {
     id?: SortOrder
-    description?: SortOrderInput | SortOrder
+    description?: SortOrder
+    lieu?: SortOrderInput | SortOrder
     categorie?: SortOrder
     image?: SortOrderInput | SortOrder
     latitude?: SortOrderInput | SortOrder
@@ -7484,7 +7500,8 @@ export namespace Prisma {
     AND?: SignalemmentWhereInput | SignalemmentWhereInput[]
     OR?: SignalemmentWhereInput[]
     NOT?: SignalemmentWhereInput | SignalemmentWhereInput[]
-    description?: StringNullableFilter<"Signalemment"> | string | null
+    description?: StringFilter<"Signalemment"> | string
+    lieu?: StringNullableFilter<"Signalemment"> | string | null
     categorie?: StringFilter<"Signalemment"> | string
     image?: StringNullableFilter<"Signalemment"> | string | null
     latitude?: IntNullableFilter<"Signalemment"> | number | null
@@ -7502,7 +7519,8 @@ export namespace Prisma {
 
   export type SignalemmentOrderByWithAggregationInput = {
     id?: SortOrder
-    description?: SortOrderInput | SortOrder
+    description?: SortOrder
+    lieu?: SortOrderInput | SortOrder
     categorie?: SortOrder
     image?: SortOrderInput | SortOrder
     latitude?: SortOrderInput | SortOrder
@@ -7524,7 +7542,8 @@ export namespace Prisma {
     OR?: SignalemmentScalarWhereWithAggregatesInput[]
     NOT?: SignalemmentScalarWhereWithAggregatesInput | SignalemmentScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Signalemment"> | string
-    description?: StringNullableWithAggregatesFilter<"Signalemment"> | string | null
+    description?: StringWithAggregatesFilter<"Signalemment"> | string
+    lieu?: StringNullableWithAggregatesFilter<"Signalemment"> | string | null
     categorie?: StringWithAggregatesFilter<"Signalemment"> | string
     image?: StringNullableWithAggregatesFilter<"Signalemment"> | string | null
     latitude?: IntNullableWithAggregatesFilter<"Signalemment"> | number | null
@@ -7805,7 +7824,8 @@ export namespace Prisma {
 
   export type SignalemmentCreateInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     image?: string | null
     latitude?: number | null
     longitude?: number | null
@@ -7820,7 +7840,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedCreateInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     categorie: string
     image?: string | null
     latitude?: number | null
@@ -7835,7 +7856,8 @@ export namespace Prisma {
 
   export type SignalemmentUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -7850,7 +7872,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -7865,7 +7888,8 @@ export namespace Prisma {
 
   export type SignalemmentCreateManyInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     categorie: string
     image?: string | null
     latitude?: number | null
@@ -7879,7 +7903,8 @@ export namespace Prisma {
 
   export type SignalemmentUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -7890,7 +7915,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -8250,6 +8276,7 @@ export namespace Prisma {
   export type SignalemmentCountOrderByAggregateInput = {
     id?: SortOrder
     description?: SortOrder
+    lieu?: SortOrder
     categorie?: SortOrder
     image?: SortOrder
     latitude?: SortOrder
@@ -8269,6 +8296,7 @@ export namespace Prisma {
   export type SignalemmentMaxOrderByAggregateInput = {
     id?: SortOrder
     description?: SortOrder
+    lieu?: SortOrder
     categorie?: SortOrder
     image?: SortOrder
     latitude?: SortOrder
@@ -8283,6 +8311,7 @@ export namespace Prisma {
   export type SignalemmentMinOrderByAggregateInput = {
     id?: SortOrder
     description?: SortOrder
+    lieu?: SortOrder
     categorie?: SortOrder
     image?: SortOrder
     latitude?: SortOrder
@@ -8910,7 +8939,8 @@ export namespace Prisma {
 
   export type SignalemmentCreateWithoutUderIdInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     image?: string | null
     latitude?: number | null
     longitude?: number | null
@@ -8924,7 +8954,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedCreateWithoutUderIdInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     categorie: string
     image?: string | null
     latitude?: number | null
@@ -9016,7 +9047,8 @@ export namespace Prisma {
     OR?: SignalemmentScalarWhereInput[]
     NOT?: SignalemmentScalarWhereInput | SignalemmentScalarWhereInput[]
     id?: StringFilter<"Signalemment"> | string
-    description?: StringNullableFilter<"Signalemment"> | string | null
+    description?: StringFilter<"Signalemment"> | string
+    lieu?: StringNullableFilter<"Signalemment"> | string | null
     categorie?: StringFilter<"Signalemment"> | string
     image?: StringNullableFilter<"Signalemment"> | string | null
     latitude?: IntNullableFilter<"Signalemment"> | number | null
@@ -9054,7 +9086,8 @@ export namespace Prisma {
 
   export type SignalemmentCreateWithoutCommuneidInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     image?: string | null
     latitude?: number | null
     longitude?: number | null
@@ -9068,7 +9101,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedCreateWithoutCommuneidInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     categorie: string
     image?: string | null
     latitude?: number | null
@@ -9390,7 +9424,8 @@ export namespace Prisma {
 
   export type SignalemmentCreateWithoutCategorieIdInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     image?: string | null
     latitude?: number | null
     longitude?: number | null
@@ -9404,7 +9439,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedCreateWithoutCategorieIdInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     image?: string | null
     latitude?: number | null
     longitude?: number | null
@@ -9481,7 +9517,8 @@ export namespace Prisma {
 
   export type SignalemmentCreateWithoutAssignationInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     image?: string | null
     latitude?: number | null
     longitude?: number | null
@@ -9495,7 +9532,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedCreateWithoutAssignationInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     categorie: string
     image?: string | null
     latitude?: number | null
@@ -9568,7 +9606,8 @@ export namespace Prisma {
 
   export type SignalemmentUpdateWithoutAssignationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9582,7 +9621,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedUpdateWithoutAssignationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9596,7 +9636,8 @@ export namespace Prisma {
 
   export type SignalemmentCreateManyUderIdInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     categorie: string
     image?: string | null
     latitude?: number | null
@@ -9613,7 +9654,8 @@ export namespace Prisma {
 
   export type SignalemmentUpdateWithoutUderIdInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9627,7 +9669,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedUpdateWithoutUderIdInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9641,7 +9684,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedUpdateManyWithoutUderIdInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9666,7 +9710,8 @@ export namespace Prisma {
 
   export type SignalemmentCreateManyCommuneidInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     categorie: string
     image?: string | null
     latitude?: number | null
@@ -9693,7 +9738,8 @@ export namespace Prisma {
 
   export type SignalemmentUpdateWithoutCommuneidInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9707,7 +9753,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedUpdateWithoutCommuneidInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9721,7 +9768,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedUpdateManyWithoutCommuneidInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9796,7 +9844,8 @@ export namespace Prisma {
 
   export type SignalemmentCreateManyCategorieIdInput = {
     id?: string
-    description?: string | null
+    description: string
+    lieu?: string | null
     image?: string | null
     latitude?: number | null
     longitude?: number | null
@@ -9809,7 +9858,8 @@ export namespace Prisma {
 
   export type SignalemmentUpdateWithoutCategorieIdInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9823,7 +9873,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedUpdateWithoutCategorieIdInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
@@ -9837,7 +9888,8 @@ export namespace Prisma {
 
   export type SignalemmentUncheckedUpdateManyWithoutCategorieIdInput = {
     id?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
