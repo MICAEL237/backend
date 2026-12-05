@@ -4,6 +4,27 @@ import { ModelAssignation } from "../models/assigner.sign";
 import { assignerType } from "../schemas/assigner.schema";
 
 export class ServiceAssignation {
+  static async ReadAgentsByCommune(communeId: string) {
+    const commune = await ModelAssignation.ReadAgentsByCommune(communeId);
+
+    if (!commune) {
+      return null;
+    }
+
+    return {
+      id: commune.id,
+      nom: commune.nom,
+      agents: commune.user.map(({ assignation, ...agent }) => ({
+        ...agent,
+        signalements: assignation.map(({ signalement, creer_le, createdBy }) => ({
+          ...signalement,
+          affecteLe: creer_le,
+          affectePar: createdBy,
+        })),
+      })),
+    };
+  }
+
   static async Create(data: assignerType) {
     try {
       const create = await ModelAssignation.Create(data);

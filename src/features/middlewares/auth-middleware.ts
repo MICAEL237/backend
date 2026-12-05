@@ -1,35 +1,50 @@
 import { NextFunction, Request, Response } from "express";
 import  jwt  from "jsonwebtoken";
 import dotenv from 'dotenv'
-import { success } from "zod";
+import prisma from "../../config/prisma";
 dotenv.config()
 
 
-export const VerrifyUser = (req: Request, res: Response, next: NextFunction) =>{
+export const VerrifyUser = async (req: Request, res: Response, next: NextFunction) =>{
+  const token = req.cookies["access_token"];
+  const secret = process.env.SECRET_KEY_JWT;
 
+  if (!token) {
+    return res.status(401).json({ success: false, message: "pas de token" });
+  }
 
-       try {
-         const token = req.cookies["access_token"]
-        const SECRET_KEY_JWT = process.env.SECRET_KEY_JWT 
+  let payload: jwt.JwtPayload;
+  try {
+    const decoded = jwt.verify(token, secret!);
+    if (typeof decoded === "string" || typeof decoded.id !== "string") {
+      return res.status(401).json({ success: false, message: "token invalide" });
+    }
+    payload = decoded;
+  } catch (error) {
+    console.error("VerrifyUser token", error);
+    return res.status(401).json({ success: false, message: "token invalide" });
+  }
 
+  let user;
+  try {
+    user = await prisma.user.findUnique({
+      where: { id: payload.id },
+      select: { isActive: true },
+    });
+  } catch (error) {
+    console.error("VerrifyUser user lookup", error);
+    return res.status(500).json({
+      success: false,
+      message: "Échec de la vérification du compte",
+    });
+  }
 
-        if(!token){
-            return res.status(401).json({success:false, message:"pas de token"})
-        }
+  if (!user || !user.isActive) {
+    return res.status(403).json({ success: false, message: "compte désactivé" });
+  }
 
-        const payload = jwt.verify(token,SECRET_KEY_JWT! )
-
-        if(typeof payload === "string" || !payload){
-            return
-        }
-
-       req.user = {id: payload.id, email: payload.email, role: payload.role} 
-
-       next()
-       } catch (error) {
-        res.status(500).json({success:true, error})
-        
-       }
+  req.user = { id: payload.id, email: payload.email, role: payload.role };
+  return next();
 }
 
 

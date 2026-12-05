@@ -29,6 +29,16 @@ export type Commune = $Result.DefaultSelection<Prisma.$CommunePayload>
  */
 export type Signalemment = $Result.DefaultSelection<Prisma.$SignalemmentPayload>
 /**
+ * Model SignalementRejet
+ * 
+ */
+export type SignalementRejet = $Result.DefaultSelection<Prisma.$SignalementRejetPayload>
+/**
+ * Model AvertissementRejet
+ * 
+ */
+export type AvertissementRejet = $Result.DefaultSelection<Prisma.$AvertissementRejetPayload>
+/**
  * Model Categorie
  * 
  */
@@ -38,6 +48,11 @@ export type Categorie = $Result.DefaultSelection<Prisma.$CategoriePayload>
  * 
  */
 export type Assignation = $Result.DefaultSelection<Prisma.$AssignationPayload>
+/**
+ * Model Vote
+ * 
+ */
+export type Vote = $Result.DefaultSelection<Prisma.$VotePayload>
 
 /**
  * Enums
@@ -55,7 +70,7 @@ export type role = (typeof role)[keyof typeof role]
 export const status: {
   reçus: 'reçus',
   en_cours: 'en_cours',
-  rejetter: 'rejetter',
+  refusé: 'refusé',
   resolus: 'resolus'
 };
 
@@ -223,6 +238,26 @@ export class PrismaClient<
   get signalemment(): Prisma.SignalemmentDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.signalementRejet`: Exposes CRUD operations for the **SignalementRejet** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SignalementRejets
+    * const signalementRejets = await prisma.signalementRejet.findMany()
+    * ```
+    */
+  get signalementRejet(): Prisma.SignalementRejetDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.avertissementRejet`: Exposes CRUD operations for the **AvertissementRejet** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AvertissementRejets
+    * const avertissementRejets = await prisma.avertissementRejet.findMany()
+    * ```
+    */
+  get avertissementRejet(): Prisma.AvertissementRejetDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.categorie`: Exposes CRUD operations for the **Categorie** model.
     * Example usage:
     * ```ts
@@ -241,6 +276,16 @@ export class PrismaClient<
     * ```
     */
   get assignation(): Prisma.AssignationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.vote`: Exposes CRUD operations for the **Vote** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Votes
+    * const votes = await prisma.vote.findMany()
+    * ```
+    */
+  get vote(): Prisma.VoteDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -691,8 +736,11 @@ export namespace Prisma {
     User: 'User',
     Commune: 'Commune',
     Signalemment: 'Signalemment',
+    SignalementRejet: 'SignalementRejet',
+    AvertissementRejet: 'AvertissementRejet',
     Categorie: 'Categorie',
-    Assignation: 'Assignation'
+    Assignation: 'Assignation',
+    Vote: 'Vote'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -708,7 +756,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "commune" | "signalemment" | "categorie" | "assignation"
+      modelProps: "user" | "commune" | "signalemment" | "signalementRejet" | "avertissementRejet" | "categorie" | "assignation" | "vote"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -934,6 +982,154 @@ export namespace Prisma {
           }
         }
       }
+      SignalementRejet: {
+        payload: Prisma.$SignalementRejetPayload<ExtArgs>
+        fields: Prisma.SignalementRejetFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SignalementRejetFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SignalementRejetFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload>
+          }
+          findFirst: {
+            args: Prisma.SignalementRejetFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SignalementRejetFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload>
+          }
+          findMany: {
+            args: Prisma.SignalementRejetFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload>[]
+          }
+          create: {
+            args: Prisma.SignalementRejetCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload>
+          }
+          createMany: {
+            args: Prisma.SignalementRejetCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SignalementRejetCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload>[]
+          }
+          delete: {
+            args: Prisma.SignalementRejetDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload>
+          }
+          update: {
+            args: Prisma.SignalementRejetUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload>
+          }
+          deleteMany: {
+            args: Prisma.SignalementRejetDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SignalementRejetUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SignalementRejetUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload>[]
+          }
+          upsert: {
+            args: Prisma.SignalementRejetUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SignalementRejetPayload>
+          }
+          aggregate: {
+            args: Prisma.SignalementRejetAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSignalementRejet>
+          }
+          groupBy: {
+            args: Prisma.SignalementRejetGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SignalementRejetGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SignalementRejetCountArgs<ExtArgs>
+            result: $Utils.Optional<SignalementRejetCountAggregateOutputType> | number
+          }
+        }
+      }
+      AvertissementRejet: {
+        payload: Prisma.$AvertissementRejetPayload<ExtArgs>
+        fields: Prisma.AvertissementRejetFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AvertissementRejetFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AvertissementRejetFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload>
+          }
+          findFirst: {
+            args: Prisma.AvertissementRejetFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AvertissementRejetFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload>
+          }
+          findMany: {
+            args: Prisma.AvertissementRejetFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload>[]
+          }
+          create: {
+            args: Prisma.AvertissementRejetCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload>
+          }
+          createMany: {
+            args: Prisma.AvertissementRejetCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AvertissementRejetCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload>[]
+          }
+          delete: {
+            args: Prisma.AvertissementRejetDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload>
+          }
+          update: {
+            args: Prisma.AvertissementRejetUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload>
+          }
+          deleteMany: {
+            args: Prisma.AvertissementRejetDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AvertissementRejetUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AvertissementRejetUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload>[]
+          }
+          upsert: {
+            args: Prisma.AvertissementRejetUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvertissementRejetPayload>
+          }
+          aggregate: {
+            args: Prisma.AvertissementRejetAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAvertissementRejet>
+          }
+          groupBy: {
+            args: Prisma.AvertissementRejetGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AvertissementRejetGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AvertissementRejetCountArgs<ExtArgs>
+            result: $Utils.Optional<AvertissementRejetCountAggregateOutputType> | number
+          }
+        }
+      }
       Categorie: {
         payload: Prisma.$CategoriePayload<ExtArgs>
         fields: Prisma.CategorieFieldRefs
@@ -1082,6 +1278,80 @@ export namespace Prisma {
           }
         }
       }
+      Vote: {
+        payload: Prisma.$VotePayload<ExtArgs>
+        fields: Prisma.VoteFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VoteFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VoteFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload>
+          }
+          findFirst: {
+            args: Prisma.VoteFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VoteFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload>
+          }
+          findMany: {
+            args: Prisma.VoteFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload>[]
+          }
+          create: {
+            args: Prisma.VoteCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload>
+          }
+          createMany: {
+            args: Prisma.VoteCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VoteCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload>[]
+          }
+          delete: {
+            args: Prisma.VoteDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload>
+          }
+          update: {
+            args: Prisma.VoteUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload>
+          }
+          deleteMany: {
+            args: Prisma.VoteDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VoteUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VoteUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload>[]
+          }
+          upsert: {
+            args: Prisma.VoteUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VotePayload>
+          }
+          aggregate: {
+            args: Prisma.VoteAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVote>
+          }
+          groupBy: {
+            args: Prisma.VoteGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VoteGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VoteCountArgs<ExtArgs>
+            result: $Utils.Optional<VoteCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1208,8 +1478,11 @@ export namespace Prisma {
     user?: UserOmit
     commune?: CommuneOmit
     signalemment?: SignalemmentOmit
+    signalementRejet?: SignalementRejetOmit
+    avertissementRejet?: AvertissementRejetOmit
     categorie?: CategorieOmit
     assignation?: AssignationOmit
+    vote?: VoteOmit
   }
 
   /* Types for Logging */
@@ -1292,11 +1565,17 @@ export namespace Prisma {
   export type UserCountOutputType = {
     signalement: number
     assignation: number
+    votes: number
+    rejets: number
+    avertissements: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     signalement?: boolean | UserCountOutputTypeCountSignalementArgs
     assignation?: boolean | UserCountOutputTypeCountAssignationArgs
+    votes?: boolean | UserCountOutputTypeCountVotesArgs
+    rejets?: boolean | UserCountOutputTypeCountRejetsArgs
+    avertissements?: boolean | UserCountOutputTypeCountAvertissementsArgs
   }
 
   // Custom InputTypes
@@ -1322,6 +1601,27 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountAssignationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AssignationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountVotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VoteWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountRejetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SignalementRejetWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAvertissementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AvertissementRejetWhereInput
   }
 
 
@@ -1371,10 +1671,12 @@ export namespace Prisma {
 
   export type SignalemmentCountOutputType = {
     assignation: number
+    votes: number
   }
 
   export type SignalemmentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assignation?: boolean | SignalemmentCountOutputTypeCountAssignationArgs
+    votes?: boolean | SignalemmentCountOutputTypeCountVotesArgs
   }
 
   // Custom InputTypes
@@ -1393,6 +1695,13 @@ export namespace Prisma {
    */
   export type SignalemmentCountOutputTypeCountAssignationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AssignationWhereInput
+  }
+
+  /**
+   * SignalemmentCountOutputType without action
+   */
+  export type SignalemmentCountOutputTypeCountVotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VoteWhereInput
   }
 
 
@@ -1448,6 +1757,7 @@ export namespace Prisma {
     email: string | null
     tel: string | null
     password: string | null
+    isActive: boolean | null
     role: $Enums.role | null
     profil_picture: string | null
     otpTpken: string | null
@@ -1463,6 +1773,7 @@ export namespace Prisma {
     email: string | null
     tel: string | null
     password: string | null
+    isActive: boolean | null
     role: $Enums.role | null
     profil_picture: string | null
     otpTpken: string | null
@@ -1478,6 +1789,7 @@ export namespace Prisma {
     email: number
     tel: number
     password: number
+    isActive: number
     role: number
     profil_picture: number
     otpTpken: number
@@ -1495,6 +1807,7 @@ export namespace Prisma {
     email?: true
     tel?: true
     password?: true
+    isActive?: true
     role?: true
     profil_picture?: true
     otpTpken?: true
@@ -1510,6 +1823,7 @@ export namespace Prisma {
     email?: true
     tel?: true
     password?: true
+    isActive?: true
     role?: true
     profil_picture?: true
     otpTpken?: true
@@ -1525,6 +1839,7 @@ export namespace Prisma {
     email?: true
     tel?: true
     password?: true
+    isActive?: true
     role?: true
     profil_picture?: true
     otpTpken?: true
@@ -1613,6 +1928,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive: boolean
     role: $Enums.role
     profil_picture: string | null
     otpTpken: string | null
@@ -1645,6 +1961,7 @@ export namespace Prisma {
     email?: boolean
     tel?: boolean
     password?: boolean
+    isActive?: boolean
     role?: boolean
     profil_picture?: boolean
     otpTpken?: boolean
@@ -1654,6 +1971,9 @@ export namespace Prisma {
     commune?: boolean | CommuneDefaultArgs<ExtArgs>
     signalement?: boolean | User$signalementArgs<ExtArgs>
     assignation?: boolean | User$assignationArgs<ExtArgs>
+    votes?: boolean | User$votesArgs<ExtArgs>
+    rejets?: boolean | User$rejetsArgs<ExtArgs>
+    avertissements?: boolean | User$avertissementsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1664,6 +1984,7 @@ export namespace Prisma {
     email?: boolean
     tel?: boolean
     password?: boolean
+    isActive?: boolean
     role?: boolean
     profil_picture?: boolean
     otpTpken?: boolean
@@ -1680,6 +2001,7 @@ export namespace Prisma {
     email?: boolean
     tel?: boolean
     password?: boolean
+    isActive?: boolean
     role?: boolean
     profil_picture?: boolean
     otpTpken?: boolean
@@ -1696,6 +2018,7 @@ export namespace Prisma {
     email?: boolean
     tel?: boolean
     password?: boolean
+    isActive?: boolean
     role?: boolean
     profil_picture?: boolean
     otpTpken?: boolean
@@ -1704,11 +2027,14 @@ export namespace Prisma {
     communeId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "first_name" | "last_name" | "email" | "tel" | "password" | "role" | "profil_picture" | "otpTpken" | "cree_le" | "mod_le" | "communeId", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "first_name" | "last_name" | "email" | "tel" | "password" | "isActive" | "role" | "profil_picture" | "otpTpken" | "cree_le" | "mod_le" | "communeId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     commune?: boolean | CommuneDefaultArgs<ExtArgs>
     signalement?: boolean | User$signalementArgs<ExtArgs>
     assignation?: boolean | User$assignationArgs<ExtArgs>
+    votes?: boolean | User$votesArgs<ExtArgs>
+    rejets?: boolean | User$rejetsArgs<ExtArgs>
+    avertissements?: boolean | User$avertissementsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1724,6 +2050,9 @@ export namespace Prisma {
       commune: Prisma.$CommunePayload<ExtArgs>
       signalement: Prisma.$SignalemmentPayload<ExtArgs>[]
       assignation: Prisma.$AssignationPayload<ExtArgs>[]
+      votes: Prisma.$VotePayload<ExtArgs>[]
+      rejets: Prisma.$SignalementRejetPayload<ExtArgs>[]
+      avertissements: Prisma.$AvertissementRejetPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -1732,6 +2061,7 @@ export namespace Prisma {
       email: string
       tel: string
       password: string
+      isActive: boolean
       role: $Enums.role
       profil_picture: string | null
       otpTpken: string | null
@@ -2135,6 +2465,9 @@ export namespace Prisma {
     commune<T extends CommuneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CommuneDefaultArgs<ExtArgs>>): Prisma__CommuneClient<$Result.GetResult<Prisma.$CommunePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     signalement<T extends User$signalementArgs<ExtArgs> = {}>(args?: Subset<T, User$signalementArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SignalemmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assignation<T extends User$assignationArgs<ExtArgs> = {}>(args?: Subset<T, User$assignationArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssignationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    votes<T extends User$votesArgs<ExtArgs> = {}>(args?: Subset<T, User$votesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    rejets<T extends User$rejetsArgs<ExtArgs> = {}>(args?: Subset<T, User$rejetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    avertissements<T extends User$avertissementsArgs<ExtArgs> = {}>(args?: Subset<T, User$avertissementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2170,6 +2503,7 @@ export namespace Prisma {
     readonly email: FieldRef<"User", 'String'>
     readonly tel: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
+    readonly isActive: FieldRef<"User", 'Boolean'>
     readonly role: FieldRef<"User", 'role'>
     readonly profil_picture: FieldRef<"User", 'String'>
     readonly otpTpken: FieldRef<"User", 'String'>
@@ -2622,6 +2956,78 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AssignationScalarFieldEnum | AssignationScalarFieldEnum[]
+  }
+
+  /**
+   * User.votes
+   */
+  export type User$votesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    where?: VoteWhereInput
+    orderBy?: VoteOrderByWithRelationInput | VoteOrderByWithRelationInput[]
+    cursor?: VoteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VoteScalarFieldEnum | VoteScalarFieldEnum[]
+  }
+
+  /**
+   * User.rejets
+   */
+  export type User$rejetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    where?: SignalementRejetWhereInput
+    orderBy?: SignalementRejetOrderByWithRelationInput | SignalementRejetOrderByWithRelationInput[]
+    cursor?: SignalementRejetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SignalementRejetScalarFieldEnum | SignalementRejetScalarFieldEnum[]
+  }
+
+  /**
+   * User.avertissements
+   */
+  export type User$avertissementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    where?: AvertissementRejetWhereInput
+    orderBy?: AvertissementRejetOrderByWithRelationInput | AvertissementRejetOrderByWithRelationInput[]
+    cursor?: AvertissementRejetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AvertissementRejetScalarFieldEnum | AvertissementRejetScalarFieldEnum[]
   }
 
   /**
@@ -3824,6 +4230,7 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     status: $Enums.status | null
+    motif: string | null
     user: string | null
     commune: string | null
     creer_le: Date | null
@@ -3839,6 +4246,7 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     status: $Enums.status | null
+    motif: string | null
     user: string | null
     commune: string | null
     creer_le: Date | null
@@ -3854,6 +4262,7 @@ export namespace Prisma {
     latitude: number
     longitude: number
     status: number
+    motif: number
     user: number
     commune: number
     creer_le: number
@@ -3881,6 +4290,7 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     status?: true
+    motif?: true
     user?: true
     commune?: true
     creer_le?: true
@@ -3896,6 +4306,7 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     status?: true
+    motif?: true
     user?: true
     commune?: true
     creer_le?: true
@@ -3911,6 +4322,7 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     status?: true
+    motif?: true
     user?: true
     commune?: true
     creer_le?: true
@@ -4013,6 +4425,7 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     status: $Enums.status
+    motif: string | null
     user: string
     commune: string
     creer_le: Date
@@ -4047,6 +4460,7 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     status?: boolean
+    motif?: boolean
     user?: boolean
     commune?: boolean
     creer_le?: boolean
@@ -4055,6 +4469,8 @@ export namespace Prisma {
     categorieId?: boolean | CategorieDefaultArgs<ExtArgs>
     communeid?: boolean | CommuneDefaultArgs<ExtArgs>
     assignation?: boolean | Signalemment$assignationArgs<ExtArgs>
+    votes?: boolean | Signalemment$votesArgs<ExtArgs>
+    rejet?: boolean | Signalemment$rejetArgs<ExtArgs>
     _count?: boolean | SignalemmentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["signalemment"]>
 
@@ -4067,6 +4483,7 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     status?: boolean
+    motif?: boolean
     user?: boolean
     commune?: boolean
     creer_le?: boolean
@@ -4085,6 +4502,7 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     status?: boolean
+    motif?: boolean
     user?: boolean
     commune?: boolean
     creer_le?: boolean
@@ -4103,18 +4521,21 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     status?: boolean
+    motif?: boolean
     user?: boolean
     commune?: boolean
     creer_le?: boolean
     mod_lw?: boolean
   }
 
-  export type SignalemmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "description" | "lieu" | "categorie" | "image" | "latitude" | "longitude" | "status" | "user" | "commune" | "creer_le" | "mod_lw", ExtArgs["result"]["signalemment"]>
+  export type SignalemmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "description" | "lieu" | "categorie" | "image" | "latitude" | "longitude" | "status" | "motif" | "user" | "commune" | "creer_le" | "mod_lw", ExtArgs["result"]["signalemment"]>
   export type SignalemmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     UderId?: boolean | UserDefaultArgs<ExtArgs>
     categorieId?: boolean | CategorieDefaultArgs<ExtArgs>
     communeid?: boolean | CommuneDefaultArgs<ExtArgs>
     assignation?: boolean | Signalemment$assignationArgs<ExtArgs>
+    votes?: boolean | Signalemment$votesArgs<ExtArgs>
+    rejet?: boolean | Signalemment$rejetArgs<ExtArgs>
     _count?: boolean | SignalemmentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SignalemmentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4135,6 +4556,8 @@ export namespace Prisma {
       categorieId: Prisma.$CategoriePayload<ExtArgs>
       communeid: Prisma.$CommunePayload<ExtArgs>
       assignation: Prisma.$AssignationPayload<ExtArgs>[]
+      votes: Prisma.$VotePayload<ExtArgs>[]
+      rejet: Prisma.$SignalementRejetPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4145,6 +4568,7 @@ export namespace Prisma {
       latitude: number | null
       longitude: number | null
       status: $Enums.status
+      motif: string | null
       user: string
       commune: string
       creer_le: Date
@@ -4547,6 +4971,8 @@ export namespace Prisma {
     categorieId<T extends CategorieDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CategorieDefaultArgs<ExtArgs>>): Prisma__CategorieClient<$Result.GetResult<Prisma.$CategoriePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     communeid<T extends CommuneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CommuneDefaultArgs<ExtArgs>>): Prisma__CommuneClient<$Result.GetResult<Prisma.$CommunePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     assignation<T extends Signalemment$assignationArgs<ExtArgs> = {}>(args?: Subset<T, Signalemment$assignationArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssignationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    votes<T extends Signalemment$votesArgs<ExtArgs> = {}>(args?: Subset<T, Signalemment$votesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    rejet<T extends Signalemment$rejetArgs<ExtArgs> = {}>(args?: Subset<T, Signalemment$rejetArgs<ExtArgs>>): Prisma__SignalementRejetClient<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4584,6 +5010,7 @@ export namespace Prisma {
     readonly latitude: FieldRef<"Signalemment", 'Int'>
     readonly longitude: FieldRef<"Signalemment", 'Int'>
     readonly status: FieldRef<"Signalemment", 'status'>
+    readonly motif: FieldRef<"Signalemment", 'String'>
     readonly user: FieldRef<"Signalemment", 'String'>
     readonly commune: FieldRef<"Signalemment", 'String'>
     readonly creer_le: FieldRef<"Signalemment", 'DateTime'>
@@ -5013,6 +5440,49 @@ export namespace Prisma {
   }
 
   /**
+   * Signalemment.votes
+   */
+  export type Signalemment$votesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    where?: VoteWhereInput
+    orderBy?: VoteOrderByWithRelationInput | VoteOrderByWithRelationInput[]
+    cursor?: VoteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VoteScalarFieldEnum | VoteScalarFieldEnum[]
+  }
+
+  /**
+   * Signalemment.rejet
+   */
+  export type Signalemment$rejetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    where?: SignalementRejetWhereInput
+  }
+
+  /**
    * Signalemment without action
    */
   export type SignalemmentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5028,6 +5498,2088 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: SignalemmentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SignalementRejet
+   */
+
+  export type AggregateSignalementRejet = {
+    _count: SignalementRejetCountAggregateOutputType | null
+    _min: SignalementRejetMinAggregateOutputType | null
+    _max: SignalementRejetMaxAggregateOutputType | null
+  }
+
+  export type SignalementRejetMinAggregateOutputType = {
+    signalementId: string | null
+    userId: string | null
+    rejeteLe: Date | null
+  }
+
+  export type SignalementRejetMaxAggregateOutputType = {
+    signalementId: string | null
+    userId: string | null
+    rejeteLe: Date | null
+  }
+
+  export type SignalementRejetCountAggregateOutputType = {
+    signalementId: number
+    userId: number
+    rejeteLe: number
+    _all: number
+  }
+
+
+  export type SignalementRejetMinAggregateInputType = {
+    signalementId?: true
+    userId?: true
+    rejeteLe?: true
+  }
+
+  export type SignalementRejetMaxAggregateInputType = {
+    signalementId?: true
+    userId?: true
+    rejeteLe?: true
+  }
+
+  export type SignalementRejetCountAggregateInputType = {
+    signalementId?: true
+    userId?: true
+    rejeteLe?: true
+    _all?: true
+  }
+
+  export type SignalementRejetAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SignalementRejet to aggregate.
+     */
+    where?: SignalementRejetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SignalementRejets to fetch.
+     */
+    orderBy?: SignalementRejetOrderByWithRelationInput | SignalementRejetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SignalementRejetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SignalementRejets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SignalementRejets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SignalementRejets
+    **/
+    _count?: true | SignalementRejetCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SignalementRejetMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SignalementRejetMaxAggregateInputType
+  }
+
+  export type GetSignalementRejetAggregateType<T extends SignalementRejetAggregateArgs> = {
+        [P in keyof T & keyof AggregateSignalementRejet]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSignalementRejet[P]>
+      : GetScalarType<T[P], AggregateSignalementRejet[P]>
+  }
+
+
+
+
+  export type SignalementRejetGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SignalementRejetWhereInput
+    orderBy?: SignalementRejetOrderByWithAggregationInput | SignalementRejetOrderByWithAggregationInput[]
+    by: SignalementRejetScalarFieldEnum[] | SignalementRejetScalarFieldEnum
+    having?: SignalementRejetScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SignalementRejetCountAggregateInputType | true
+    _min?: SignalementRejetMinAggregateInputType
+    _max?: SignalementRejetMaxAggregateInputType
+  }
+
+  export type SignalementRejetGroupByOutputType = {
+    signalementId: string
+    userId: string
+    rejeteLe: Date
+    _count: SignalementRejetCountAggregateOutputType | null
+    _min: SignalementRejetMinAggregateOutputType | null
+    _max: SignalementRejetMaxAggregateOutputType | null
+  }
+
+  type GetSignalementRejetGroupByPayload<T extends SignalementRejetGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SignalementRejetGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SignalementRejetGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SignalementRejetGroupByOutputType[P]>
+            : GetScalarType<T[P], SignalementRejetGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SignalementRejetSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    signalementId?: boolean
+    userId?: boolean
+    rejeteLe?: boolean
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["signalementRejet"]>
+
+  export type SignalementRejetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    signalementId?: boolean
+    userId?: boolean
+    rejeteLe?: boolean
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["signalementRejet"]>
+
+  export type SignalementRejetSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    signalementId?: boolean
+    userId?: boolean
+    rejeteLe?: boolean
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["signalementRejet"]>
+
+  export type SignalementRejetSelectScalar = {
+    signalementId?: boolean
+    userId?: boolean
+    rejeteLe?: boolean
+  }
+
+  export type SignalementRejetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"signalementId" | "userId" | "rejeteLe", ExtArgs["result"]["signalementRejet"]>
+  export type SignalementRejetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SignalementRejetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type SignalementRejetIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $SignalementRejetPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SignalementRejet"
+    objects: {
+      signalement: Prisma.$SignalemmentPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      signalementId: string
+      userId: string
+      rejeteLe: Date
+    }, ExtArgs["result"]["signalementRejet"]>
+    composites: {}
+  }
+
+  type SignalementRejetGetPayload<S extends boolean | null | undefined | SignalementRejetDefaultArgs> = $Result.GetResult<Prisma.$SignalementRejetPayload, S>
+
+  type SignalementRejetCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SignalementRejetFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SignalementRejetCountAggregateInputType | true
+    }
+
+  export interface SignalementRejetDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SignalementRejet'], meta: { name: 'SignalementRejet' } }
+    /**
+     * Find zero or one SignalementRejet that matches the filter.
+     * @param {SignalementRejetFindUniqueArgs} args - Arguments to find a SignalementRejet
+     * @example
+     * // Get one SignalementRejet
+     * const signalementRejet = await prisma.signalementRejet.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SignalementRejetFindUniqueArgs>(args: SelectSubset<T, SignalementRejetFindUniqueArgs<ExtArgs>>): Prisma__SignalementRejetClient<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SignalementRejet that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SignalementRejetFindUniqueOrThrowArgs} args - Arguments to find a SignalementRejet
+     * @example
+     * // Get one SignalementRejet
+     * const signalementRejet = await prisma.signalementRejet.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SignalementRejetFindUniqueOrThrowArgs>(args: SelectSubset<T, SignalementRejetFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SignalementRejetClient<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SignalementRejet that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SignalementRejetFindFirstArgs} args - Arguments to find a SignalementRejet
+     * @example
+     * // Get one SignalementRejet
+     * const signalementRejet = await prisma.signalementRejet.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SignalementRejetFindFirstArgs>(args?: SelectSubset<T, SignalementRejetFindFirstArgs<ExtArgs>>): Prisma__SignalementRejetClient<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SignalementRejet that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SignalementRejetFindFirstOrThrowArgs} args - Arguments to find a SignalementRejet
+     * @example
+     * // Get one SignalementRejet
+     * const signalementRejet = await prisma.signalementRejet.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SignalementRejetFindFirstOrThrowArgs>(args?: SelectSubset<T, SignalementRejetFindFirstOrThrowArgs<ExtArgs>>): Prisma__SignalementRejetClient<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SignalementRejets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SignalementRejetFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SignalementRejets
+     * const signalementRejets = await prisma.signalementRejet.findMany()
+     * 
+     * // Get first 10 SignalementRejets
+     * const signalementRejets = await prisma.signalementRejet.findMany({ take: 10 })
+     * 
+     * // Only select the `signalementId`
+     * const signalementRejetWithSignalementIdOnly = await prisma.signalementRejet.findMany({ select: { signalementId: true } })
+     * 
+     */
+    findMany<T extends SignalementRejetFindManyArgs>(args?: SelectSubset<T, SignalementRejetFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SignalementRejet.
+     * @param {SignalementRejetCreateArgs} args - Arguments to create a SignalementRejet.
+     * @example
+     * // Create one SignalementRejet
+     * const SignalementRejet = await prisma.signalementRejet.create({
+     *   data: {
+     *     // ... data to create a SignalementRejet
+     *   }
+     * })
+     * 
+     */
+    create<T extends SignalementRejetCreateArgs>(args: SelectSubset<T, SignalementRejetCreateArgs<ExtArgs>>): Prisma__SignalementRejetClient<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SignalementRejets.
+     * @param {SignalementRejetCreateManyArgs} args - Arguments to create many SignalementRejets.
+     * @example
+     * // Create many SignalementRejets
+     * const signalementRejet = await prisma.signalementRejet.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SignalementRejetCreateManyArgs>(args?: SelectSubset<T, SignalementRejetCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SignalementRejets and returns the data saved in the database.
+     * @param {SignalementRejetCreateManyAndReturnArgs} args - Arguments to create many SignalementRejets.
+     * @example
+     * // Create many SignalementRejets
+     * const signalementRejet = await prisma.signalementRejet.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SignalementRejets and only return the `signalementId`
+     * const signalementRejetWithSignalementIdOnly = await prisma.signalementRejet.createManyAndReturn({
+     *   select: { signalementId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SignalementRejetCreateManyAndReturnArgs>(args?: SelectSubset<T, SignalementRejetCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SignalementRejet.
+     * @param {SignalementRejetDeleteArgs} args - Arguments to delete one SignalementRejet.
+     * @example
+     * // Delete one SignalementRejet
+     * const SignalementRejet = await prisma.signalementRejet.delete({
+     *   where: {
+     *     // ... filter to delete one SignalementRejet
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SignalementRejetDeleteArgs>(args: SelectSubset<T, SignalementRejetDeleteArgs<ExtArgs>>): Prisma__SignalementRejetClient<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SignalementRejet.
+     * @param {SignalementRejetUpdateArgs} args - Arguments to update one SignalementRejet.
+     * @example
+     * // Update one SignalementRejet
+     * const signalementRejet = await prisma.signalementRejet.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SignalementRejetUpdateArgs>(args: SelectSubset<T, SignalementRejetUpdateArgs<ExtArgs>>): Prisma__SignalementRejetClient<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SignalementRejets.
+     * @param {SignalementRejetDeleteManyArgs} args - Arguments to filter SignalementRejets to delete.
+     * @example
+     * // Delete a few SignalementRejets
+     * const { count } = await prisma.signalementRejet.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SignalementRejetDeleteManyArgs>(args?: SelectSubset<T, SignalementRejetDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SignalementRejets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SignalementRejetUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SignalementRejets
+     * const signalementRejet = await prisma.signalementRejet.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SignalementRejetUpdateManyArgs>(args: SelectSubset<T, SignalementRejetUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SignalementRejets and returns the data updated in the database.
+     * @param {SignalementRejetUpdateManyAndReturnArgs} args - Arguments to update many SignalementRejets.
+     * @example
+     * // Update many SignalementRejets
+     * const signalementRejet = await prisma.signalementRejet.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SignalementRejets and only return the `signalementId`
+     * const signalementRejetWithSignalementIdOnly = await prisma.signalementRejet.updateManyAndReturn({
+     *   select: { signalementId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SignalementRejetUpdateManyAndReturnArgs>(args: SelectSubset<T, SignalementRejetUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SignalementRejet.
+     * @param {SignalementRejetUpsertArgs} args - Arguments to update or create a SignalementRejet.
+     * @example
+     * // Update or create a SignalementRejet
+     * const signalementRejet = await prisma.signalementRejet.upsert({
+     *   create: {
+     *     // ... data to create a SignalementRejet
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SignalementRejet we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SignalementRejetUpsertArgs>(args: SelectSubset<T, SignalementRejetUpsertArgs<ExtArgs>>): Prisma__SignalementRejetClient<$Result.GetResult<Prisma.$SignalementRejetPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SignalementRejets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SignalementRejetCountArgs} args - Arguments to filter SignalementRejets to count.
+     * @example
+     * // Count the number of SignalementRejets
+     * const count = await prisma.signalementRejet.count({
+     *   where: {
+     *     // ... the filter for the SignalementRejets we want to count
+     *   }
+     * })
+    **/
+    count<T extends SignalementRejetCountArgs>(
+      args?: Subset<T, SignalementRejetCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SignalementRejetCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SignalementRejet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SignalementRejetAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SignalementRejetAggregateArgs>(args: Subset<T, SignalementRejetAggregateArgs>): Prisma.PrismaPromise<GetSignalementRejetAggregateType<T>>
+
+    /**
+     * Group by SignalementRejet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SignalementRejetGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SignalementRejetGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SignalementRejetGroupByArgs['orderBy'] }
+        : { orderBy?: SignalementRejetGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SignalementRejetGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSignalementRejetGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SignalementRejet model
+   */
+  readonly fields: SignalementRejetFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SignalementRejet.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SignalementRejetClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    signalement<T extends SignalemmentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SignalemmentDefaultArgs<ExtArgs>>): Prisma__SignalemmentClient<$Result.GetResult<Prisma.$SignalemmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SignalementRejet model
+   */
+  interface SignalementRejetFieldRefs {
+    readonly signalementId: FieldRef<"SignalementRejet", 'String'>
+    readonly userId: FieldRef<"SignalementRejet", 'String'>
+    readonly rejeteLe: FieldRef<"SignalementRejet", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SignalementRejet findUnique
+   */
+  export type SignalementRejetFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which SignalementRejet to fetch.
+     */
+    where: SignalementRejetWhereUniqueInput
+  }
+
+  /**
+   * SignalementRejet findUniqueOrThrow
+   */
+  export type SignalementRejetFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which SignalementRejet to fetch.
+     */
+    where: SignalementRejetWhereUniqueInput
+  }
+
+  /**
+   * SignalementRejet findFirst
+   */
+  export type SignalementRejetFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which SignalementRejet to fetch.
+     */
+    where?: SignalementRejetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SignalementRejets to fetch.
+     */
+    orderBy?: SignalementRejetOrderByWithRelationInput | SignalementRejetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SignalementRejets.
+     */
+    cursor?: SignalementRejetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SignalementRejets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SignalementRejets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SignalementRejets.
+     */
+    distinct?: SignalementRejetScalarFieldEnum | SignalementRejetScalarFieldEnum[]
+  }
+
+  /**
+   * SignalementRejet findFirstOrThrow
+   */
+  export type SignalementRejetFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which SignalementRejet to fetch.
+     */
+    where?: SignalementRejetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SignalementRejets to fetch.
+     */
+    orderBy?: SignalementRejetOrderByWithRelationInput | SignalementRejetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SignalementRejets.
+     */
+    cursor?: SignalementRejetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SignalementRejets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SignalementRejets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SignalementRejets.
+     */
+    distinct?: SignalementRejetScalarFieldEnum | SignalementRejetScalarFieldEnum[]
+  }
+
+  /**
+   * SignalementRejet findMany
+   */
+  export type SignalementRejetFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which SignalementRejets to fetch.
+     */
+    where?: SignalementRejetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SignalementRejets to fetch.
+     */
+    orderBy?: SignalementRejetOrderByWithRelationInput | SignalementRejetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SignalementRejets.
+     */
+    cursor?: SignalementRejetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SignalementRejets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SignalementRejets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SignalementRejets.
+     */
+    distinct?: SignalementRejetScalarFieldEnum | SignalementRejetScalarFieldEnum[]
+  }
+
+  /**
+   * SignalementRejet create
+   */
+  export type SignalementRejetCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SignalementRejet.
+     */
+    data: XOR<SignalementRejetCreateInput, SignalementRejetUncheckedCreateInput>
+  }
+
+  /**
+   * SignalementRejet createMany
+   */
+  export type SignalementRejetCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SignalementRejets.
+     */
+    data: SignalementRejetCreateManyInput | SignalementRejetCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SignalementRejet createManyAndReturn
+   */
+  export type SignalementRejetCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * The data used to create many SignalementRejets.
+     */
+    data: SignalementRejetCreateManyInput | SignalementRejetCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SignalementRejet update
+   */
+  export type SignalementRejetUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SignalementRejet.
+     */
+    data: XOR<SignalementRejetUpdateInput, SignalementRejetUncheckedUpdateInput>
+    /**
+     * Choose, which SignalementRejet to update.
+     */
+    where: SignalementRejetWhereUniqueInput
+  }
+
+  /**
+   * SignalementRejet updateMany
+   */
+  export type SignalementRejetUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SignalementRejets.
+     */
+    data: XOR<SignalementRejetUpdateManyMutationInput, SignalementRejetUncheckedUpdateManyInput>
+    /**
+     * Filter which SignalementRejets to update
+     */
+    where?: SignalementRejetWhereInput
+    /**
+     * Limit how many SignalementRejets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SignalementRejet updateManyAndReturn
+   */
+  export type SignalementRejetUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * The data used to update SignalementRejets.
+     */
+    data: XOR<SignalementRejetUpdateManyMutationInput, SignalementRejetUncheckedUpdateManyInput>
+    /**
+     * Filter which SignalementRejets to update
+     */
+    where?: SignalementRejetWhereInput
+    /**
+     * Limit how many SignalementRejets to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SignalementRejet upsert
+   */
+  export type SignalementRejetUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SignalementRejet to update in case it exists.
+     */
+    where: SignalementRejetWhereUniqueInput
+    /**
+     * In case the SignalementRejet found by the `where` argument doesn't exist, create a new SignalementRejet with this data.
+     */
+    create: XOR<SignalementRejetCreateInput, SignalementRejetUncheckedCreateInput>
+    /**
+     * In case the SignalementRejet was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SignalementRejetUpdateInput, SignalementRejetUncheckedUpdateInput>
+  }
+
+  /**
+   * SignalementRejet delete
+   */
+  export type SignalementRejetDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+    /**
+     * Filter which SignalementRejet to delete.
+     */
+    where: SignalementRejetWhereUniqueInput
+  }
+
+  /**
+   * SignalementRejet deleteMany
+   */
+  export type SignalementRejetDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SignalementRejets to delete
+     */
+    where?: SignalementRejetWhereInput
+    /**
+     * Limit how many SignalementRejets to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SignalementRejet without action
+   */
+  export type SignalementRejetDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SignalementRejet
+     */
+    select?: SignalementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SignalementRejet
+     */
+    omit?: SignalementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SignalementRejetInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AvertissementRejet
+   */
+
+  export type AggregateAvertissementRejet = {
+    _count: AvertissementRejetCountAggregateOutputType | null
+    _min: AvertissementRejetMinAggregateOutputType | null
+    _max: AvertissementRejetMaxAggregateOutputType | null
+  }
+
+  export type AvertissementRejetMinAggregateOutputType = {
+    userId: string | null
+    jour: string | null
+    creeLe: Date | null
+  }
+
+  export type AvertissementRejetMaxAggregateOutputType = {
+    userId: string | null
+    jour: string | null
+    creeLe: Date | null
+  }
+
+  export type AvertissementRejetCountAggregateOutputType = {
+    userId: number
+    jour: number
+    creeLe: number
+    _all: number
+  }
+
+
+  export type AvertissementRejetMinAggregateInputType = {
+    userId?: true
+    jour?: true
+    creeLe?: true
+  }
+
+  export type AvertissementRejetMaxAggregateInputType = {
+    userId?: true
+    jour?: true
+    creeLe?: true
+  }
+
+  export type AvertissementRejetCountAggregateInputType = {
+    userId?: true
+    jour?: true
+    creeLe?: true
+    _all?: true
+  }
+
+  export type AvertissementRejetAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AvertissementRejet to aggregate.
+     */
+    where?: AvertissementRejetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AvertissementRejets to fetch.
+     */
+    orderBy?: AvertissementRejetOrderByWithRelationInput | AvertissementRejetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AvertissementRejetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AvertissementRejets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AvertissementRejets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AvertissementRejets
+    **/
+    _count?: true | AvertissementRejetCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AvertissementRejetMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AvertissementRejetMaxAggregateInputType
+  }
+
+  export type GetAvertissementRejetAggregateType<T extends AvertissementRejetAggregateArgs> = {
+        [P in keyof T & keyof AggregateAvertissementRejet]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAvertissementRejet[P]>
+      : GetScalarType<T[P], AggregateAvertissementRejet[P]>
+  }
+
+
+
+
+  export type AvertissementRejetGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AvertissementRejetWhereInput
+    orderBy?: AvertissementRejetOrderByWithAggregationInput | AvertissementRejetOrderByWithAggregationInput[]
+    by: AvertissementRejetScalarFieldEnum[] | AvertissementRejetScalarFieldEnum
+    having?: AvertissementRejetScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AvertissementRejetCountAggregateInputType | true
+    _min?: AvertissementRejetMinAggregateInputType
+    _max?: AvertissementRejetMaxAggregateInputType
+  }
+
+  export type AvertissementRejetGroupByOutputType = {
+    userId: string
+    jour: string
+    creeLe: Date
+    _count: AvertissementRejetCountAggregateOutputType | null
+    _min: AvertissementRejetMinAggregateOutputType | null
+    _max: AvertissementRejetMaxAggregateOutputType | null
+  }
+
+  type GetAvertissementRejetGroupByPayload<T extends AvertissementRejetGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AvertissementRejetGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AvertissementRejetGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AvertissementRejetGroupByOutputType[P]>
+            : GetScalarType<T[P], AvertissementRejetGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AvertissementRejetSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    userId?: boolean
+    jour?: boolean
+    creeLe?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["avertissementRejet"]>
+
+  export type AvertissementRejetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    userId?: boolean
+    jour?: boolean
+    creeLe?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["avertissementRejet"]>
+
+  export type AvertissementRejetSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    userId?: boolean
+    jour?: boolean
+    creeLe?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["avertissementRejet"]>
+
+  export type AvertissementRejetSelectScalar = {
+    userId?: boolean
+    jour?: boolean
+    creeLe?: boolean
+  }
+
+  export type AvertissementRejetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "jour" | "creeLe", ExtArgs["result"]["avertissementRejet"]>
+  export type AvertissementRejetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AvertissementRejetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AvertissementRejetIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AvertissementRejetPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AvertissementRejet"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      userId: string
+      jour: string
+      creeLe: Date
+    }, ExtArgs["result"]["avertissementRejet"]>
+    composites: {}
+  }
+
+  type AvertissementRejetGetPayload<S extends boolean | null | undefined | AvertissementRejetDefaultArgs> = $Result.GetResult<Prisma.$AvertissementRejetPayload, S>
+
+  type AvertissementRejetCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AvertissementRejetFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AvertissementRejetCountAggregateInputType | true
+    }
+
+  export interface AvertissementRejetDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AvertissementRejet'], meta: { name: 'AvertissementRejet' } }
+    /**
+     * Find zero or one AvertissementRejet that matches the filter.
+     * @param {AvertissementRejetFindUniqueArgs} args - Arguments to find a AvertissementRejet
+     * @example
+     * // Get one AvertissementRejet
+     * const avertissementRejet = await prisma.avertissementRejet.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AvertissementRejetFindUniqueArgs>(args: SelectSubset<T, AvertissementRejetFindUniqueArgs<ExtArgs>>): Prisma__AvertissementRejetClient<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AvertissementRejet that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AvertissementRejetFindUniqueOrThrowArgs} args - Arguments to find a AvertissementRejet
+     * @example
+     * // Get one AvertissementRejet
+     * const avertissementRejet = await prisma.avertissementRejet.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AvertissementRejetFindUniqueOrThrowArgs>(args: SelectSubset<T, AvertissementRejetFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AvertissementRejetClient<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AvertissementRejet that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvertissementRejetFindFirstArgs} args - Arguments to find a AvertissementRejet
+     * @example
+     * // Get one AvertissementRejet
+     * const avertissementRejet = await prisma.avertissementRejet.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AvertissementRejetFindFirstArgs>(args?: SelectSubset<T, AvertissementRejetFindFirstArgs<ExtArgs>>): Prisma__AvertissementRejetClient<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AvertissementRejet that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvertissementRejetFindFirstOrThrowArgs} args - Arguments to find a AvertissementRejet
+     * @example
+     * // Get one AvertissementRejet
+     * const avertissementRejet = await prisma.avertissementRejet.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AvertissementRejetFindFirstOrThrowArgs>(args?: SelectSubset<T, AvertissementRejetFindFirstOrThrowArgs<ExtArgs>>): Prisma__AvertissementRejetClient<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AvertissementRejets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvertissementRejetFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AvertissementRejets
+     * const avertissementRejets = await prisma.avertissementRejet.findMany()
+     * 
+     * // Get first 10 AvertissementRejets
+     * const avertissementRejets = await prisma.avertissementRejet.findMany({ take: 10 })
+     * 
+     * // Only select the `userId`
+     * const avertissementRejetWithUserIdOnly = await prisma.avertissementRejet.findMany({ select: { userId: true } })
+     * 
+     */
+    findMany<T extends AvertissementRejetFindManyArgs>(args?: SelectSubset<T, AvertissementRejetFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AvertissementRejet.
+     * @param {AvertissementRejetCreateArgs} args - Arguments to create a AvertissementRejet.
+     * @example
+     * // Create one AvertissementRejet
+     * const AvertissementRejet = await prisma.avertissementRejet.create({
+     *   data: {
+     *     // ... data to create a AvertissementRejet
+     *   }
+     * })
+     * 
+     */
+    create<T extends AvertissementRejetCreateArgs>(args: SelectSubset<T, AvertissementRejetCreateArgs<ExtArgs>>): Prisma__AvertissementRejetClient<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AvertissementRejets.
+     * @param {AvertissementRejetCreateManyArgs} args - Arguments to create many AvertissementRejets.
+     * @example
+     * // Create many AvertissementRejets
+     * const avertissementRejet = await prisma.avertissementRejet.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AvertissementRejetCreateManyArgs>(args?: SelectSubset<T, AvertissementRejetCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AvertissementRejets and returns the data saved in the database.
+     * @param {AvertissementRejetCreateManyAndReturnArgs} args - Arguments to create many AvertissementRejets.
+     * @example
+     * // Create many AvertissementRejets
+     * const avertissementRejet = await prisma.avertissementRejet.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AvertissementRejets and only return the `userId`
+     * const avertissementRejetWithUserIdOnly = await prisma.avertissementRejet.createManyAndReturn({
+     *   select: { userId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AvertissementRejetCreateManyAndReturnArgs>(args?: SelectSubset<T, AvertissementRejetCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AvertissementRejet.
+     * @param {AvertissementRejetDeleteArgs} args - Arguments to delete one AvertissementRejet.
+     * @example
+     * // Delete one AvertissementRejet
+     * const AvertissementRejet = await prisma.avertissementRejet.delete({
+     *   where: {
+     *     // ... filter to delete one AvertissementRejet
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AvertissementRejetDeleteArgs>(args: SelectSubset<T, AvertissementRejetDeleteArgs<ExtArgs>>): Prisma__AvertissementRejetClient<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AvertissementRejet.
+     * @param {AvertissementRejetUpdateArgs} args - Arguments to update one AvertissementRejet.
+     * @example
+     * // Update one AvertissementRejet
+     * const avertissementRejet = await prisma.avertissementRejet.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AvertissementRejetUpdateArgs>(args: SelectSubset<T, AvertissementRejetUpdateArgs<ExtArgs>>): Prisma__AvertissementRejetClient<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AvertissementRejets.
+     * @param {AvertissementRejetDeleteManyArgs} args - Arguments to filter AvertissementRejets to delete.
+     * @example
+     * // Delete a few AvertissementRejets
+     * const { count } = await prisma.avertissementRejet.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AvertissementRejetDeleteManyArgs>(args?: SelectSubset<T, AvertissementRejetDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AvertissementRejets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvertissementRejetUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AvertissementRejets
+     * const avertissementRejet = await prisma.avertissementRejet.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AvertissementRejetUpdateManyArgs>(args: SelectSubset<T, AvertissementRejetUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AvertissementRejets and returns the data updated in the database.
+     * @param {AvertissementRejetUpdateManyAndReturnArgs} args - Arguments to update many AvertissementRejets.
+     * @example
+     * // Update many AvertissementRejets
+     * const avertissementRejet = await prisma.avertissementRejet.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AvertissementRejets and only return the `userId`
+     * const avertissementRejetWithUserIdOnly = await prisma.avertissementRejet.updateManyAndReturn({
+     *   select: { userId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AvertissementRejetUpdateManyAndReturnArgs>(args: SelectSubset<T, AvertissementRejetUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AvertissementRejet.
+     * @param {AvertissementRejetUpsertArgs} args - Arguments to update or create a AvertissementRejet.
+     * @example
+     * // Update or create a AvertissementRejet
+     * const avertissementRejet = await prisma.avertissementRejet.upsert({
+     *   create: {
+     *     // ... data to create a AvertissementRejet
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AvertissementRejet we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AvertissementRejetUpsertArgs>(args: SelectSubset<T, AvertissementRejetUpsertArgs<ExtArgs>>): Prisma__AvertissementRejetClient<$Result.GetResult<Prisma.$AvertissementRejetPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AvertissementRejets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvertissementRejetCountArgs} args - Arguments to filter AvertissementRejets to count.
+     * @example
+     * // Count the number of AvertissementRejets
+     * const count = await prisma.avertissementRejet.count({
+     *   where: {
+     *     // ... the filter for the AvertissementRejets we want to count
+     *   }
+     * })
+    **/
+    count<T extends AvertissementRejetCountArgs>(
+      args?: Subset<T, AvertissementRejetCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AvertissementRejetCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AvertissementRejet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvertissementRejetAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AvertissementRejetAggregateArgs>(args: Subset<T, AvertissementRejetAggregateArgs>): Prisma.PrismaPromise<GetAvertissementRejetAggregateType<T>>
+
+    /**
+     * Group by AvertissementRejet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvertissementRejetGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AvertissementRejetGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AvertissementRejetGroupByArgs['orderBy'] }
+        : { orderBy?: AvertissementRejetGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AvertissementRejetGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAvertissementRejetGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AvertissementRejet model
+   */
+  readonly fields: AvertissementRejetFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AvertissementRejet.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AvertissementRejetClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AvertissementRejet model
+   */
+  interface AvertissementRejetFieldRefs {
+    readonly userId: FieldRef<"AvertissementRejet", 'String'>
+    readonly jour: FieldRef<"AvertissementRejet", 'String'>
+    readonly creeLe: FieldRef<"AvertissementRejet", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AvertissementRejet findUnique
+   */
+  export type AvertissementRejetFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which AvertissementRejet to fetch.
+     */
+    where: AvertissementRejetWhereUniqueInput
+  }
+
+  /**
+   * AvertissementRejet findUniqueOrThrow
+   */
+  export type AvertissementRejetFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which AvertissementRejet to fetch.
+     */
+    where: AvertissementRejetWhereUniqueInput
+  }
+
+  /**
+   * AvertissementRejet findFirst
+   */
+  export type AvertissementRejetFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which AvertissementRejet to fetch.
+     */
+    where?: AvertissementRejetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AvertissementRejets to fetch.
+     */
+    orderBy?: AvertissementRejetOrderByWithRelationInput | AvertissementRejetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AvertissementRejets.
+     */
+    cursor?: AvertissementRejetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AvertissementRejets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AvertissementRejets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AvertissementRejets.
+     */
+    distinct?: AvertissementRejetScalarFieldEnum | AvertissementRejetScalarFieldEnum[]
+  }
+
+  /**
+   * AvertissementRejet findFirstOrThrow
+   */
+  export type AvertissementRejetFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which AvertissementRejet to fetch.
+     */
+    where?: AvertissementRejetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AvertissementRejets to fetch.
+     */
+    orderBy?: AvertissementRejetOrderByWithRelationInput | AvertissementRejetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AvertissementRejets.
+     */
+    cursor?: AvertissementRejetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AvertissementRejets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AvertissementRejets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AvertissementRejets.
+     */
+    distinct?: AvertissementRejetScalarFieldEnum | AvertissementRejetScalarFieldEnum[]
+  }
+
+  /**
+   * AvertissementRejet findMany
+   */
+  export type AvertissementRejetFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    /**
+     * Filter, which AvertissementRejets to fetch.
+     */
+    where?: AvertissementRejetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AvertissementRejets to fetch.
+     */
+    orderBy?: AvertissementRejetOrderByWithRelationInput | AvertissementRejetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AvertissementRejets.
+     */
+    cursor?: AvertissementRejetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AvertissementRejets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AvertissementRejets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AvertissementRejets.
+     */
+    distinct?: AvertissementRejetScalarFieldEnum | AvertissementRejetScalarFieldEnum[]
+  }
+
+  /**
+   * AvertissementRejet create
+   */
+  export type AvertissementRejetCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AvertissementRejet.
+     */
+    data: XOR<AvertissementRejetCreateInput, AvertissementRejetUncheckedCreateInput>
+  }
+
+  /**
+   * AvertissementRejet createMany
+   */
+  export type AvertissementRejetCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AvertissementRejets.
+     */
+    data: AvertissementRejetCreateManyInput | AvertissementRejetCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AvertissementRejet createManyAndReturn
+   */
+  export type AvertissementRejetCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * The data used to create many AvertissementRejets.
+     */
+    data: AvertissementRejetCreateManyInput | AvertissementRejetCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AvertissementRejet update
+   */
+  export type AvertissementRejetUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AvertissementRejet.
+     */
+    data: XOR<AvertissementRejetUpdateInput, AvertissementRejetUncheckedUpdateInput>
+    /**
+     * Choose, which AvertissementRejet to update.
+     */
+    where: AvertissementRejetWhereUniqueInput
+  }
+
+  /**
+   * AvertissementRejet updateMany
+   */
+  export type AvertissementRejetUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AvertissementRejets.
+     */
+    data: XOR<AvertissementRejetUpdateManyMutationInput, AvertissementRejetUncheckedUpdateManyInput>
+    /**
+     * Filter which AvertissementRejets to update
+     */
+    where?: AvertissementRejetWhereInput
+    /**
+     * Limit how many AvertissementRejets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AvertissementRejet updateManyAndReturn
+   */
+  export type AvertissementRejetUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * The data used to update AvertissementRejets.
+     */
+    data: XOR<AvertissementRejetUpdateManyMutationInput, AvertissementRejetUncheckedUpdateManyInput>
+    /**
+     * Filter which AvertissementRejets to update
+     */
+    where?: AvertissementRejetWhereInput
+    /**
+     * Limit how many AvertissementRejets to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AvertissementRejet upsert
+   */
+  export type AvertissementRejetUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AvertissementRejet to update in case it exists.
+     */
+    where: AvertissementRejetWhereUniqueInput
+    /**
+     * In case the AvertissementRejet found by the `where` argument doesn't exist, create a new AvertissementRejet with this data.
+     */
+    create: XOR<AvertissementRejetCreateInput, AvertissementRejetUncheckedCreateInput>
+    /**
+     * In case the AvertissementRejet was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AvertissementRejetUpdateInput, AvertissementRejetUncheckedUpdateInput>
+  }
+
+  /**
+   * AvertissementRejet delete
+   */
+  export type AvertissementRejetDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
+    /**
+     * Filter which AvertissementRejet to delete.
+     */
+    where: AvertissementRejetWhereUniqueInput
+  }
+
+  /**
+   * AvertissementRejet deleteMany
+   */
+  export type AvertissementRejetDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AvertissementRejets to delete
+     */
+    where?: AvertissementRejetWhereInput
+    /**
+     * Limit how many AvertissementRejets to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AvertissementRejet without action
+   */
+  export type AvertissementRejetDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AvertissementRejet
+     */
+    select?: AvertissementRejetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AvertissementRejet
+     */
+    omit?: AvertissementRejetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvertissementRejetInclude<ExtArgs> | null
   }
 
 
@@ -7139,6 +9691,1064 @@ export namespace Prisma {
 
 
   /**
+   * Model Vote
+   */
+
+  export type AggregateVote = {
+    _count: VoteCountAggregateOutputType | null
+    _min: VoteMinAggregateOutputType | null
+    _max: VoteMaxAggregateOutputType | null
+  }
+
+  export type VoteMinAggregateOutputType = {
+    userId: string | null
+    signalementId: string | null
+    vote: boolean | null
+    dateVote: Date | null
+  }
+
+  export type VoteMaxAggregateOutputType = {
+    userId: string | null
+    signalementId: string | null
+    vote: boolean | null
+    dateVote: Date | null
+  }
+
+  export type VoteCountAggregateOutputType = {
+    userId: number
+    signalementId: number
+    vote: number
+    dateVote: number
+    _all: number
+  }
+
+
+  export type VoteMinAggregateInputType = {
+    userId?: true
+    signalementId?: true
+    vote?: true
+    dateVote?: true
+  }
+
+  export type VoteMaxAggregateInputType = {
+    userId?: true
+    signalementId?: true
+    vote?: true
+    dateVote?: true
+  }
+
+  export type VoteCountAggregateInputType = {
+    userId?: true
+    signalementId?: true
+    vote?: true
+    dateVote?: true
+    _all?: true
+  }
+
+  export type VoteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Vote to aggregate.
+     */
+    where?: VoteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Votes to fetch.
+     */
+    orderBy?: VoteOrderByWithRelationInput | VoteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VoteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Votes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Votes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Votes
+    **/
+    _count?: true | VoteCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VoteMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VoteMaxAggregateInputType
+  }
+
+  export type GetVoteAggregateType<T extends VoteAggregateArgs> = {
+        [P in keyof T & keyof AggregateVote]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVote[P]>
+      : GetScalarType<T[P], AggregateVote[P]>
+  }
+
+
+
+
+  export type VoteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VoteWhereInput
+    orderBy?: VoteOrderByWithAggregationInput | VoteOrderByWithAggregationInput[]
+    by: VoteScalarFieldEnum[] | VoteScalarFieldEnum
+    having?: VoteScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VoteCountAggregateInputType | true
+    _min?: VoteMinAggregateInputType
+    _max?: VoteMaxAggregateInputType
+  }
+
+  export type VoteGroupByOutputType = {
+    userId: string
+    signalementId: string
+    vote: boolean
+    dateVote: Date
+    _count: VoteCountAggregateOutputType | null
+    _min: VoteMinAggregateOutputType | null
+    _max: VoteMaxAggregateOutputType | null
+  }
+
+  type GetVoteGroupByPayload<T extends VoteGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VoteGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VoteGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VoteGroupByOutputType[P]>
+            : GetScalarType<T[P], VoteGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VoteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    userId?: boolean
+    signalementId?: boolean
+    vote?: boolean
+    dateVote?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["vote"]>
+
+  export type VoteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    userId?: boolean
+    signalementId?: boolean
+    vote?: boolean
+    dateVote?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["vote"]>
+
+  export type VoteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    userId?: boolean
+    signalementId?: boolean
+    vote?: boolean
+    dateVote?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["vote"]>
+
+  export type VoteSelectScalar = {
+    userId?: boolean
+    signalementId?: boolean
+    vote?: boolean
+    dateVote?: boolean
+  }
+
+  export type VoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"userId" | "signalementId" | "vote" | "dateVote", ExtArgs["result"]["vote"]>
+  export type VoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+  }
+  export type VoteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+  }
+  export type VoteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    signalement?: boolean | SignalemmentDefaultArgs<ExtArgs>
+  }
+
+  export type $VotePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Vote"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      signalement: Prisma.$SignalemmentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      userId: string
+      signalementId: string
+      vote: boolean
+      dateVote: Date
+    }, ExtArgs["result"]["vote"]>
+    composites: {}
+  }
+
+  type VoteGetPayload<S extends boolean | null | undefined | VoteDefaultArgs> = $Result.GetResult<Prisma.$VotePayload, S>
+
+  type VoteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VoteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VoteCountAggregateInputType | true
+    }
+
+  export interface VoteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Vote'], meta: { name: 'Vote' } }
+    /**
+     * Find zero or one Vote that matches the filter.
+     * @param {VoteFindUniqueArgs} args - Arguments to find a Vote
+     * @example
+     * // Get one Vote
+     * const vote = await prisma.vote.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VoteFindUniqueArgs>(args: SelectSubset<T, VoteFindUniqueArgs<ExtArgs>>): Prisma__VoteClient<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Vote that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VoteFindUniqueOrThrowArgs} args - Arguments to find a Vote
+     * @example
+     * // Get one Vote
+     * const vote = await prisma.vote.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VoteFindUniqueOrThrowArgs>(args: SelectSubset<T, VoteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VoteClient<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Vote that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoteFindFirstArgs} args - Arguments to find a Vote
+     * @example
+     * // Get one Vote
+     * const vote = await prisma.vote.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VoteFindFirstArgs>(args?: SelectSubset<T, VoteFindFirstArgs<ExtArgs>>): Prisma__VoteClient<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Vote that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoteFindFirstOrThrowArgs} args - Arguments to find a Vote
+     * @example
+     * // Get one Vote
+     * const vote = await prisma.vote.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VoteFindFirstOrThrowArgs>(args?: SelectSubset<T, VoteFindFirstOrThrowArgs<ExtArgs>>): Prisma__VoteClient<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Votes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Votes
+     * const votes = await prisma.vote.findMany()
+     * 
+     * // Get first 10 Votes
+     * const votes = await prisma.vote.findMany({ take: 10 })
+     * 
+     * // Only select the `userId`
+     * const voteWithUserIdOnly = await prisma.vote.findMany({ select: { userId: true } })
+     * 
+     */
+    findMany<T extends VoteFindManyArgs>(args?: SelectSubset<T, VoteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Vote.
+     * @param {VoteCreateArgs} args - Arguments to create a Vote.
+     * @example
+     * // Create one Vote
+     * const Vote = await prisma.vote.create({
+     *   data: {
+     *     // ... data to create a Vote
+     *   }
+     * })
+     * 
+     */
+    create<T extends VoteCreateArgs>(args: SelectSubset<T, VoteCreateArgs<ExtArgs>>): Prisma__VoteClient<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Votes.
+     * @param {VoteCreateManyArgs} args - Arguments to create many Votes.
+     * @example
+     * // Create many Votes
+     * const vote = await prisma.vote.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VoteCreateManyArgs>(args?: SelectSubset<T, VoteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Votes and returns the data saved in the database.
+     * @param {VoteCreateManyAndReturnArgs} args - Arguments to create many Votes.
+     * @example
+     * // Create many Votes
+     * const vote = await prisma.vote.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Votes and only return the `userId`
+     * const voteWithUserIdOnly = await prisma.vote.createManyAndReturn({
+     *   select: { userId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VoteCreateManyAndReturnArgs>(args?: SelectSubset<T, VoteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Vote.
+     * @param {VoteDeleteArgs} args - Arguments to delete one Vote.
+     * @example
+     * // Delete one Vote
+     * const Vote = await prisma.vote.delete({
+     *   where: {
+     *     // ... filter to delete one Vote
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VoteDeleteArgs>(args: SelectSubset<T, VoteDeleteArgs<ExtArgs>>): Prisma__VoteClient<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Vote.
+     * @param {VoteUpdateArgs} args - Arguments to update one Vote.
+     * @example
+     * // Update one Vote
+     * const vote = await prisma.vote.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VoteUpdateArgs>(args: SelectSubset<T, VoteUpdateArgs<ExtArgs>>): Prisma__VoteClient<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Votes.
+     * @param {VoteDeleteManyArgs} args - Arguments to filter Votes to delete.
+     * @example
+     * // Delete a few Votes
+     * const { count } = await prisma.vote.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VoteDeleteManyArgs>(args?: SelectSubset<T, VoteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Votes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Votes
+     * const vote = await prisma.vote.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VoteUpdateManyArgs>(args: SelectSubset<T, VoteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Votes and returns the data updated in the database.
+     * @param {VoteUpdateManyAndReturnArgs} args - Arguments to update many Votes.
+     * @example
+     * // Update many Votes
+     * const vote = await prisma.vote.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Votes and only return the `userId`
+     * const voteWithUserIdOnly = await prisma.vote.updateManyAndReturn({
+     *   select: { userId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VoteUpdateManyAndReturnArgs>(args: SelectSubset<T, VoteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Vote.
+     * @param {VoteUpsertArgs} args - Arguments to update or create a Vote.
+     * @example
+     * // Update or create a Vote
+     * const vote = await prisma.vote.upsert({
+     *   create: {
+     *     // ... data to create a Vote
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Vote we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VoteUpsertArgs>(args: SelectSubset<T, VoteUpsertArgs<ExtArgs>>): Prisma__VoteClient<$Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Votes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoteCountArgs} args - Arguments to filter Votes to count.
+     * @example
+     * // Count the number of Votes
+     * const count = await prisma.vote.count({
+     *   where: {
+     *     // ... the filter for the Votes we want to count
+     *   }
+     * })
+    **/
+    count<T extends VoteCountArgs>(
+      args?: Subset<T, VoteCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VoteCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Vote.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VoteAggregateArgs>(args: Subset<T, VoteAggregateArgs>): Prisma.PrismaPromise<GetVoteAggregateType<T>>
+
+    /**
+     * Group by Vote.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoteGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VoteGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VoteGroupByArgs['orderBy'] }
+        : { orderBy?: VoteGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VoteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVoteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Vote model
+   */
+  readonly fields: VoteFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Vote.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VoteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    signalement<T extends SignalemmentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SignalemmentDefaultArgs<ExtArgs>>): Prisma__SignalemmentClient<$Result.GetResult<Prisma.$SignalemmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Vote model
+   */
+  interface VoteFieldRefs {
+    readonly userId: FieldRef<"Vote", 'String'>
+    readonly signalementId: FieldRef<"Vote", 'String'>
+    readonly vote: FieldRef<"Vote", 'Boolean'>
+    readonly dateVote: FieldRef<"Vote", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Vote findUnique
+   */
+  export type VoteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    /**
+     * Filter, which Vote to fetch.
+     */
+    where: VoteWhereUniqueInput
+  }
+
+  /**
+   * Vote findUniqueOrThrow
+   */
+  export type VoteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    /**
+     * Filter, which Vote to fetch.
+     */
+    where: VoteWhereUniqueInput
+  }
+
+  /**
+   * Vote findFirst
+   */
+  export type VoteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    /**
+     * Filter, which Vote to fetch.
+     */
+    where?: VoteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Votes to fetch.
+     */
+    orderBy?: VoteOrderByWithRelationInput | VoteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Votes.
+     */
+    cursor?: VoteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Votes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Votes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Votes.
+     */
+    distinct?: VoteScalarFieldEnum | VoteScalarFieldEnum[]
+  }
+
+  /**
+   * Vote findFirstOrThrow
+   */
+  export type VoteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    /**
+     * Filter, which Vote to fetch.
+     */
+    where?: VoteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Votes to fetch.
+     */
+    orderBy?: VoteOrderByWithRelationInput | VoteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Votes.
+     */
+    cursor?: VoteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Votes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Votes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Votes.
+     */
+    distinct?: VoteScalarFieldEnum | VoteScalarFieldEnum[]
+  }
+
+  /**
+   * Vote findMany
+   */
+  export type VoteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    /**
+     * Filter, which Votes to fetch.
+     */
+    where?: VoteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Votes to fetch.
+     */
+    orderBy?: VoteOrderByWithRelationInput | VoteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Votes.
+     */
+    cursor?: VoteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Votes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Votes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Votes.
+     */
+    distinct?: VoteScalarFieldEnum | VoteScalarFieldEnum[]
+  }
+
+  /**
+   * Vote create
+   */
+  export type VoteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Vote.
+     */
+    data: XOR<VoteCreateInput, VoteUncheckedCreateInput>
+  }
+
+  /**
+   * Vote createMany
+   */
+  export type VoteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Votes.
+     */
+    data: VoteCreateManyInput | VoteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Vote createManyAndReturn
+   */
+  export type VoteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * The data used to create many Votes.
+     */
+    data: VoteCreateManyInput | VoteCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Vote update
+   */
+  export type VoteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Vote.
+     */
+    data: XOR<VoteUpdateInput, VoteUncheckedUpdateInput>
+    /**
+     * Choose, which Vote to update.
+     */
+    where: VoteWhereUniqueInput
+  }
+
+  /**
+   * Vote updateMany
+   */
+  export type VoteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Votes.
+     */
+    data: XOR<VoteUpdateManyMutationInput, VoteUncheckedUpdateManyInput>
+    /**
+     * Filter which Votes to update
+     */
+    where?: VoteWhereInput
+    /**
+     * Limit how many Votes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Vote updateManyAndReturn
+   */
+  export type VoteUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * The data used to update Votes.
+     */
+    data: XOR<VoteUpdateManyMutationInput, VoteUncheckedUpdateManyInput>
+    /**
+     * Filter which Votes to update
+     */
+    where?: VoteWhereInput
+    /**
+     * Limit how many Votes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Vote upsert
+   */
+  export type VoteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Vote to update in case it exists.
+     */
+    where: VoteWhereUniqueInput
+    /**
+     * In case the Vote found by the `where` argument doesn't exist, create a new Vote with this data.
+     */
+    create: XOR<VoteCreateInput, VoteUncheckedCreateInput>
+    /**
+     * In case the Vote was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VoteUpdateInput, VoteUncheckedUpdateInput>
+  }
+
+  /**
+   * Vote delete
+   */
+  export type VoteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+    /**
+     * Filter which Vote to delete.
+     */
+    where: VoteWhereUniqueInput
+  }
+
+  /**
+   * Vote deleteMany
+   */
+  export type VoteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Votes to delete
+     */
+    where?: VoteWhereInput
+    /**
+     * Limit how many Votes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Vote without action
+   */
+  export type VoteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vote
+     */
+    select?: VoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vote
+     */
+    omit?: VoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VoteInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -7159,6 +10769,7 @@ export namespace Prisma {
     email: 'email',
     tel: 'tel',
     password: 'password',
+    isActive: 'isActive',
     role: 'role',
     profil_picture: 'profil_picture',
     otpTpken: 'otpTpken',
@@ -7191,6 +10802,7 @@ export namespace Prisma {
     latitude: 'latitude',
     longitude: 'longitude',
     status: 'status',
+    motif: 'motif',
     user: 'user',
     commune: 'commune',
     creer_le: 'creer_le',
@@ -7198,6 +10810,24 @@ export namespace Prisma {
   };
 
   export type SignalemmentScalarFieldEnum = (typeof SignalemmentScalarFieldEnum)[keyof typeof SignalemmentScalarFieldEnum]
+
+
+  export const SignalementRejetScalarFieldEnum: {
+    signalementId: 'signalementId',
+    userId: 'userId',
+    rejeteLe: 'rejeteLe'
+  };
+
+  export type SignalementRejetScalarFieldEnum = (typeof SignalementRejetScalarFieldEnum)[keyof typeof SignalementRejetScalarFieldEnum]
+
+
+  export const AvertissementRejetScalarFieldEnum: {
+    userId: 'userId',
+    jour: 'jour',
+    creeLe: 'creeLe'
+  };
+
+  export type AvertissementRejetScalarFieldEnum = (typeof AvertissementRejetScalarFieldEnum)[keyof typeof AvertissementRejetScalarFieldEnum]
 
 
   export const CategorieScalarFieldEnum: {
@@ -7217,6 +10847,16 @@ export namespace Prisma {
   };
 
   export type AssignationScalarFieldEnum = (typeof AssignationScalarFieldEnum)[keyof typeof AssignationScalarFieldEnum]
+
+
+  export const VoteScalarFieldEnum: {
+    userId: 'userId',
+    signalementId: 'signalementId',
+    vote: 'vote',
+    dateVote: 'dateVote'
+  };
+
+  export type VoteScalarFieldEnum = (typeof VoteScalarFieldEnum)[keyof typeof VoteScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -7259,6 +10899,13 @@ export namespace Prisma {
    * Reference to a field of type 'String[]'
    */
   export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -7345,6 +10992,7 @@ export namespace Prisma {
     email?: StringFilter<"User"> | string
     tel?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
+    isActive?: BoolFilter<"User"> | boolean
     role?: EnumroleFilter<"User"> | $Enums.role
     profil_picture?: StringNullableFilter<"User"> | string | null
     otpTpken?: StringNullableFilter<"User"> | string | null
@@ -7354,6 +11002,9 @@ export namespace Prisma {
     commune?: XOR<CommuneScalarRelationFilter, CommuneWhereInput>
     signalement?: SignalemmentListRelationFilter
     assignation?: AssignationListRelationFilter
+    votes?: VoteListRelationFilter
+    rejets?: SignalementRejetListRelationFilter
+    avertissements?: AvertissementRejetListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -7363,6 +11014,7 @@ export namespace Prisma {
     email?: SortOrder
     tel?: SortOrder
     password?: SortOrder
+    isActive?: SortOrder
     role?: SortOrder
     profil_picture?: SortOrderInput | SortOrder
     otpTpken?: SortOrderInput | SortOrder
@@ -7372,6 +11024,9 @@ export namespace Prisma {
     commune?: CommuneOrderByWithRelationInput
     signalement?: SignalemmentOrderByRelationAggregateInput
     assignation?: AssignationOrderByRelationAggregateInput
+    votes?: VoteOrderByRelationAggregateInput
+    rejets?: SignalementRejetOrderByRelationAggregateInput
+    avertissements?: AvertissementRejetOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -7384,6 +11039,7 @@ export namespace Prisma {
     first_name?: StringFilter<"User"> | string
     last_name?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
+    isActive?: BoolFilter<"User"> | boolean
     role?: EnumroleFilter<"User"> | $Enums.role
     profil_picture?: StringNullableFilter<"User"> | string | null
     otpTpken?: StringNullableFilter<"User"> | string | null
@@ -7393,6 +11049,9 @@ export namespace Prisma {
     commune?: XOR<CommuneScalarRelationFilter, CommuneWhereInput>
     signalement?: SignalemmentListRelationFilter
     assignation?: AssignationListRelationFilter
+    votes?: VoteListRelationFilter
+    rejets?: SignalementRejetListRelationFilter
+    avertissements?: AvertissementRejetListRelationFilter
   }, "id" | "email" | "tel">
 
   export type UserOrderByWithAggregationInput = {
@@ -7402,6 +11061,7 @@ export namespace Prisma {
     email?: SortOrder
     tel?: SortOrder
     password?: SortOrder
+    isActive?: SortOrder
     role?: SortOrder
     profil_picture?: SortOrderInput | SortOrder
     otpTpken?: SortOrderInput | SortOrder
@@ -7423,6 +11083,7 @@ export namespace Prisma {
     email?: StringWithAggregatesFilter<"User"> | string
     tel?: StringWithAggregatesFilter<"User"> | string
     password?: StringWithAggregatesFilter<"User"> | string
+    isActive?: BoolWithAggregatesFilter<"User"> | boolean
     role?: EnumroleWithAggregatesFilter<"User"> | $Enums.role
     profil_picture?: StringNullableWithAggregatesFilter<"User"> | string | null
     otpTpken?: StringNullableWithAggregatesFilter<"User"> | string | null
@@ -7508,6 +11169,7 @@ export namespace Prisma {
     latitude?: IntNullableFilter<"Signalemment"> | number | null
     longitude?: IntNullableFilter<"Signalemment"> | number | null
     status?: EnumstatusFilter<"Signalemment"> | $Enums.status
+    motif?: StringNullableFilter<"Signalemment"> | string | null
     user?: StringFilter<"Signalemment"> | string
     commune?: StringFilter<"Signalemment"> | string
     creer_le?: DateTimeFilter<"Signalemment"> | Date | string
@@ -7516,6 +11178,8 @@ export namespace Prisma {
     categorieId?: XOR<CategorieScalarRelationFilter, CategorieWhereInput>
     communeid?: XOR<CommuneScalarRelationFilter, CommuneWhereInput>
     assignation?: AssignationListRelationFilter
+    votes?: VoteListRelationFilter
+    rejet?: XOR<SignalementRejetNullableScalarRelationFilter, SignalementRejetWhereInput> | null
   }
 
   export type SignalemmentOrderByWithRelationInput = {
@@ -7527,6 +11191,7 @@ export namespace Prisma {
     latitude?: SortOrderInput | SortOrder
     longitude?: SortOrderInput | SortOrder
     status?: SortOrder
+    motif?: SortOrderInput | SortOrder
     user?: SortOrder
     commune?: SortOrder
     creer_le?: SortOrder
@@ -7535,6 +11200,8 @@ export namespace Prisma {
     categorieId?: CategorieOrderByWithRelationInput
     communeid?: CommuneOrderByWithRelationInput
     assignation?: AssignationOrderByRelationAggregateInput
+    votes?: VoteOrderByRelationAggregateInput
+    rejet?: SignalementRejetOrderByWithRelationInput
   }
 
   export type SignalemmentWhereUniqueInput = Prisma.AtLeast<{
@@ -7549,6 +11216,7 @@ export namespace Prisma {
     latitude?: IntNullableFilter<"Signalemment"> | number | null
     longitude?: IntNullableFilter<"Signalemment"> | number | null
     status?: EnumstatusFilter<"Signalemment"> | $Enums.status
+    motif?: StringNullableFilter<"Signalemment"> | string | null
     user?: StringFilter<"Signalemment"> | string
     commune?: StringFilter<"Signalemment"> | string
     creer_le?: DateTimeFilter<"Signalemment"> | Date | string
@@ -7557,6 +11225,8 @@ export namespace Prisma {
     categorieId?: XOR<CategorieScalarRelationFilter, CategorieWhereInput>
     communeid?: XOR<CommuneScalarRelationFilter, CommuneWhereInput>
     assignation?: AssignationListRelationFilter
+    votes?: VoteListRelationFilter
+    rejet?: XOR<SignalementRejetNullableScalarRelationFilter, SignalementRejetWhereInput> | null
   }, "id">
 
   export type SignalemmentOrderByWithAggregationInput = {
@@ -7568,6 +11238,7 @@ export namespace Prisma {
     latitude?: SortOrderInput | SortOrder
     longitude?: SortOrderInput | SortOrder
     status?: SortOrder
+    motif?: SortOrderInput | SortOrder
     user?: SortOrder
     commune?: SortOrder
     creer_le?: SortOrder
@@ -7591,10 +11262,105 @@ export namespace Prisma {
     latitude?: IntNullableWithAggregatesFilter<"Signalemment"> | number | null
     longitude?: IntNullableWithAggregatesFilter<"Signalemment"> | number | null
     status?: EnumstatusWithAggregatesFilter<"Signalemment"> | $Enums.status
+    motif?: StringNullableWithAggregatesFilter<"Signalemment"> | string | null
     user?: StringWithAggregatesFilter<"Signalemment"> | string
     commune?: StringWithAggregatesFilter<"Signalemment"> | string
     creer_le?: DateTimeWithAggregatesFilter<"Signalemment"> | Date | string
     mod_lw?: DateTimeWithAggregatesFilter<"Signalemment"> | Date | string
+  }
+
+  export type SignalementRejetWhereInput = {
+    AND?: SignalementRejetWhereInput | SignalementRejetWhereInput[]
+    OR?: SignalementRejetWhereInput[]
+    NOT?: SignalementRejetWhereInput | SignalementRejetWhereInput[]
+    signalementId?: StringFilter<"SignalementRejet"> | string
+    userId?: StringFilter<"SignalementRejet"> | string
+    rejeteLe?: DateTimeFilter<"SignalementRejet"> | Date | string
+    signalement?: XOR<SignalemmentScalarRelationFilter, SignalemmentWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type SignalementRejetOrderByWithRelationInput = {
+    signalementId?: SortOrder
+    userId?: SortOrder
+    rejeteLe?: SortOrder
+    signalement?: SignalemmentOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type SignalementRejetWhereUniqueInput = Prisma.AtLeast<{
+    signalementId?: string
+    AND?: SignalementRejetWhereInput | SignalementRejetWhereInput[]
+    OR?: SignalementRejetWhereInput[]
+    NOT?: SignalementRejetWhereInput | SignalementRejetWhereInput[]
+    userId?: StringFilter<"SignalementRejet"> | string
+    rejeteLe?: DateTimeFilter<"SignalementRejet"> | Date | string
+    signalement?: XOR<SignalemmentScalarRelationFilter, SignalemmentWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "signalementId">
+
+  export type SignalementRejetOrderByWithAggregationInput = {
+    signalementId?: SortOrder
+    userId?: SortOrder
+    rejeteLe?: SortOrder
+    _count?: SignalementRejetCountOrderByAggregateInput
+    _max?: SignalementRejetMaxOrderByAggregateInput
+    _min?: SignalementRejetMinOrderByAggregateInput
+  }
+
+  export type SignalementRejetScalarWhereWithAggregatesInput = {
+    AND?: SignalementRejetScalarWhereWithAggregatesInput | SignalementRejetScalarWhereWithAggregatesInput[]
+    OR?: SignalementRejetScalarWhereWithAggregatesInput[]
+    NOT?: SignalementRejetScalarWhereWithAggregatesInput | SignalementRejetScalarWhereWithAggregatesInput[]
+    signalementId?: StringWithAggregatesFilter<"SignalementRejet"> | string
+    userId?: StringWithAggregatesFilter<"SignalementRejet"> | string
+    rejeteLe?: DateTimeWithAggregatesFilter<"SignalementRejet"> | Date | string
+  }
+
+  export type AvertissementRejetWhereInput = {
+    AND?: AvertissementRejetWhereInput | AvertissementRejetWhereInput[]
+    OR?: AvertissementRejetWhereInput[]
+    NOT?: AvertissementRejetWhereInput | AvertissementRejetWhereInput[]
+    userId?: StringFilter<"AvertissementRejet"> | string
+    jour?: StringFilter<"AvertissementRejet"> | string
+    creeLe?: DateTimeFilter<"AvertissementRejet"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AvertissementRejetOrderByWithRelationInput = {
+    userId?: SortOrder
+    jour?: SortOrder
+    creeLe?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type AvertissementRejetWhereUniqueInput = Prisma.AtLeast<{
+    userId_jour?: AvertissementRejetUserIdJourCompoundUniqueInput
+    AND?: AvertissementRejetWhereInput | AvertissementRejetWhereInput[]
+    OR?: AvertissementRejetWhereInput[]
+    NOT?: AvertissementRejetWhereInput | AvertissementRejetWhereInput[]
+    userId?: StringFilter<"AvertissementRejet"> | string
+    jour?: StringFilter<"AvertissementRejet"> | string
+    creeLe?: DateTimeFilter<"AvertissementRejet"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "userId_jour">
+
+  export type AvertissementRejetOrderByWithAggregationInput = {
+    userId?: SortOrder
+    jour?: SortOrder
+    creeLe?: SortOrder
+    _count?: AvertissementRejetCountOrderByAggregateInput
+    _max?: AvertissementRejetMaxOrderByAggregateInput
+    _min?: AvertissementRejetMinOrderByAggregateInput
+  }
+
+  export type AvertissementRejetScalarWhereWithAggregatesInput = {
+    AND?: AvertissementRejetScalarWhereWithAggregatesInput | AvertissementRejetScalarWhereWithAggregatesInput[]
+    OR?: AvertissementRejetScalarWhereWithAggregatesInput[]
+    NOT?: AvertissementRejetScalarWhereWithAggregatesInput | AvertissementRejetScalarWhereWithAggregatesInput[]
+    userId?: StringWithAggregatesFilter<"AvertissementRejet"> | string
+    jour?: StringWithAggregatesFilter<"AvertissementRejet"> | string
+    creeLe?: DateTimeWithAggregatesFilter<"AvertissementRejet"> | Date | string
   }
 
   export type CategorieWhereInput = {
@@ -7696,6 +11462,60 @@ export namespace Prisma {
     mod_le?: DateTimeWithAggregatesFilter<"Assignation"> | Date | string
   }
 
+  export type VoteWhereInput = {
+    AND?: VoteWhereInput | VoteWhereInput[]
+    OR?: VoteWhereInput[]
+    NOT?: VoteWhereInput | VoteWhereInput[]
+    userId?: StringFilter<"Vote"> | string
+    signalementId?: StringFilter<"Vote"> | string
+    vote?: BoolFilter<"Vote"> | boolean
+    dateVote?: DateTimeFilter<"Vote"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    signalement?: XOR<SignalemmentScalarRelationFilter, SignalemmentWhereInput>
+  }
+
+  export type VoteOrderByWithRelationInput = {
+    userId?: SortOrder
+    signalementId?: SortOrder
+    vote?: SortOrder
+    dateVote?: SortOrder
+    user?: UserOrderByWithRelationInput
+    signalement?: SignalemmentOrderByWithRelationInput
+  }
+
+  export type VoteWhereUniqueInput = Prisma.AtLeast<{
+    userId_signalementId?: VoteUserIdSignalementIdCompoundUniqueInput
+    AND?: VoteWhereInput | VoteWhereInput[]
+    OR?: VoteWhereInput[]
+    NOT?: VoteWhereInput | VoteWhereInput[]
+    userId?: StringFilter<"Vote"> | string
+    signalementId?: StringFilter<"Vote"> | string
+    vote?: BoolFilter<"Vote"> | boolean
+    dateVote?: DateTimeFilter<"Vote"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    signalement?: XOR<SignalemmentScalarRelationFilter, SignalemmentWhereInput>
+  }, "userId_signalementId">
+
+  export type VoteOrderByWithAggregationInput = {
+    userId?: SortOrder
+    signalementId?: SortOrder
+    vote?: SortOrder
+    dateVote?: SortOrder
+    _count?: VoteCountOrderByAggregateInput
+    _max?: VoteMaxOrderByAggregateInput
+    _min?: VoteMinOrderByAggregateInput
+  }
+
+  export type VoteScalarWhereWithAggregatesInput = {
+    AND?: VoteScalarWhereWithAggregatesInput | VoteScalarWhereWithAggregatesInput[]
+    OR?: VoteScalarWhereWithAggregatesInput[]
+    NOT?: VoteScalarWhereWithAggregatesInput | VoteScalarWhereWithAggregatesInput[]
+    userId?: StringWithAggregatesFilter<"Vote"> | string
+    signalementId?: StringWithAggregatesFilter<"Vote"> | string
+    vote?: BoolWithAggregatesFilter<"Vote"> | boolean
+    dateVote?: DateTimeWithAggregatesFilter<"Vote"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     first_name: string
@@ -7703,6 +11523,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -7711,6 +11532,9 @@ export namespace Prisma {
     commune: CommuneCreateNestedOneWithoutUserInput
     signalement?: SignalemmentCreateNestedManyWithoutUderIdInput
     assignation?: AssignationCreateNestedManyWithoutUserInput
+    votes?: VoteCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -7720,6 +11544,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -7728,6 +11553,9 @@ export namespace Prisma {
     communeId: string
     signalement?: SignalemmentUncheckedCreateNestedManyWithoutUderIdInput
     assignation?: AssignationUncheckedCreateNestedManyWithoutUserInput
+    votes?: VoteUncheckedCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetUncheckedCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -7737,6 +11565,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -7745,6 +11574,9 @@ export namespace Prisma {
     commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
     signalement?: SignalemmentUpdateManyWithoutUderIdNestedInput
     assignation?: AssignationUpdateManyWithoutUserNestedInput
+    votes?: VoteUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -7754,6 +11586,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -7762,6 +11595,9 @@ export namespace Prisma {
     communeId?: StringFieldUpdateOperationsInput | string
     signalement?: SignalemmentUncheckedUpdateManyWithoutUderIdNestedInput
     assignation?: AssignationUncheckedUpdateManyWithoutUserNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUncheckedUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -7771,6 +11607,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -7786,6 +11623,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -7800,6 +11638,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -7887,12 +11726,15 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     creer_le?: Date | string
     mod_lw?: Date | string
     UderId: UserCreateNestedOneWithoutSignalementInput
     categorieId: CategorieCreateNestedOneWithoutSignalementInput
     communeid: CommuneCreateNestedOneWithoutSignalementInput
     assignation?: AssignationCreateNestedManyWithoutSignalementInput
+    votes?: VoteCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentUncheckedCreateInput = {
@@ -7904,11 +11746,14 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     user: string
     commune: string
     creer_le?: Date | string
     mod_lw?: Date | string
     assignation?: AssignationUncheckedCreateNestedManyWithoutSignalementInput
+    votes?: VoteUncheckedCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetUncheckedCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentUpdateInput = {
@@ -7919,12 +11764,15 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
     UderId?: UserUpdateOneRequiredWithoutSignalementNestedInput
     categorieId?: CategorieUpdateOneRequiredWithoutSignalementNestedInput
     communeid?: CommuneUpdateOneRequiredWithoutSignalementNestedInput
     assignation?: AssignationUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentUncheckedUpdateInput = {
@@ -7936,11 +11784,14 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     user?: StringFieldUpdateOperationsInput | string
     commune?: StringFieldUpdateOperationsInput | string
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
     assignation?: AssignationUncheckedUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUncheckedUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentCreateManyInput = {
@@ -7952,6 +11803,7 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     user: string
     commune: string
     creer_le?: Date | string
@@ -7966,6 +11818,7 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7979,10 +11832,92 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     user?: StringFieldUpdateOperationsInput | string
     commune?: StringFieldUpdateOperationsInput | string
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SignalementRejetCreateInput = {
+    rejeteLe?: Date | string
+    signalement: SignalemmentCreateNestedOneWithoutRejetInput
+    user: UserCreateNestedOneWithoutRejetsInput
+  }
+
+  export type SignalementRejetUncheckedCreateInput = {
+    signalementId: string
+    userId: string
+    rejeteLe?: Date | string
+  }
+
+  export type SignalementRejetUpdateInput = {
+    rejeteLe?: DateTimeFieldUpdateOperationsInput | Date | string
+    signalement?: SignalemmentUpdateOneRequiredWithoutRejetNestedInput
+    user?: UserUpdateOneRequiredWithoutRejetsNestedInput
+  }
+
+  export type SignalementRejetUncheckedUpdateInput = {
+    signalementId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    rejeteLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SignalementRejetCreateManyInput = {
+    signalementId: string
+    userId: string
+    rejeteLe?: Date | string
+  }
+
+  export type SignalementRejetUpdateManyMutationInput = {
+    rejeteLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SignalementRejetUncheckedUpdateManyInput = {
+    signalementId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    rejeteLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvertissementRejetCreateInput = {
+    jour: string
+    creeLe?: Date | string
+    user: UserCreateNestedOneWithoutAvertissementsInput
+  }
+
+  export type AvertissementRejetUncheckedCreateInput = {
+    userId: string
+    jour: string
+    creeLe?: Date | string
+  }
+
+  export type AvertissementRejetUpdateInput = {
+    jour?: StringFieldUpdateOperationsInput | string
+    creeLe?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAvertissementsNestedInput
+  }
+
+  export type AvertissementRejetUncheckedUpdateInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    jour?: StringFieldUpdateOperationsInput | string
+    creeLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvertissementRejetCreateManyInput = {
+    userId: string
+    jour: string
+    creeLe?: Date | string
+  }
+
+  export type AvertissementRejetUpdateManyMutationInput = {
+    jour?: StringFieldUpdateOperationsInput | string
+    creeLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvertissementRejetUncheckedUpdateManyInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    jour?: StringFieldUpdateOperationsInput | string
+    creeLe?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CategorieCreateInput = {
@@ -8078,6 +12013,53 @@ export namespace Prisma {
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type VoteCreateInput = {
+    vote: boolean
+    dateVote?: Date | string
+    user: UserCreateNestedOneWithoutVotesInput
+    signalement: SignalemmentCreateNestedOneWithoutVotesInput
+  }
+
+  export type VoteUncheckedCreateInput = {
+    userId: string
+    signalementId: string
+    vote: boolean
+    dateVote?: Date | string
+  }
+
+  export type VoteUpdateInput = {
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutVotesNestedInput
+    signalement?: SignalemmentUpdateOneRequiredWithoutVotesNestedInput
+  }
+
+  export type VoteUncheckedUpdateInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    signalementId?: StringFieldUpdateOperationsInput | string
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VoteCreateManyInput = {
+    userId: string
+    signalementId: string
+    vote: boolean
+    dateVote?: Date | string
+  }
+
+  export type VoteUpdateManyMutationInput = {
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VoteUncheckedUpdateManyInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    signalementId?: StringFieldUpdateOperationsInput | string
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -8091,6 +12073,11 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedStringFilter<$PrismaModel> | string
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type EnumroleFilter<$PrismaModel = never> = {
@@ -8143,6 +12130,24 @@ export namespace Prisma {
     none?: AssignationWhereInput
   }
 
+  export type VoteListRelationFilter = {
+    every?: VoteWhereInput
+    some?: VoteWhereInput
+    none?: VoteWhereInput
+  }
+
+  export type SignalementRejetListRelationFilter = {
+    every?: SignalementRejetWhereInput
+    some?: SignalementRejetWhereInput
+    none?: SignalementRejetWhereInput
+  }
+
+  export type AvertissementRejetListRelationFilter = {
+    every?: AvertissementRejetWhereInput
+    some?: AvertissementRejetWhereInput
+    none?: AvertissementRejetWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -8156,6 +12161,18 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type VoteOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SignalementRejetOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AvertissementRejetOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     first_name?: SortOrder
@@ -8163,6 +12180,7 @@ export namespace Prisma {
     email?: SortOrder
     tel?: SortOrder
     password?: SortOrder
+    isActive?: SortOrder
     role?: SortOrder
     profil_picture?: SortOrder
     otpTpken?: SortOrder
@@ -8178,6 +12196,7 @@ export namespace Prisma {
     email?: SortOrder
     tel?: SortOrder
     password?: SortOrder
+    isActive?: SortOrder
     role?: SortOrder
     profil_picture?: SortOrder
     otpTpken?: SortOrder
@@ -8193,6 +12212,7 @@ export namespace Prisma {
     email?: SortOrder
     tel?: SortOrder
     password?: SortOrder
+    isActive?: SortOrder
     role?: SortOrder
     profil_picture?: SortOrder
     otpTpken?: SortOrder
@@ -8217,6 +12237,14 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type EnumroleWithAggregatesFilter<$PrismaModel = never> = {
@@ -8350,6 +12378,11 @@ export namespace Prisma {
     isNot?: CategorieWhereInput
   }
 
+  export type SignalementRejetNullableScalarRelationFilter = {
+    is?: SignalementRejetWhereInput | null
+    isNot?: SignalementRejetWhereInput | null
+  }
+
   export type SignalemmentCountOrderByAggregateInput = {
     id?: SortOrder
     description?: SortOrder
@@ -8359,6 +12392,7 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     status?: SortOrder
+    motif?: SortOrder
     user?: SortOrder
     commune?: SortOrder
     creer_le?: SortOrder
@@ -8379,6 +12413,7 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     status?: SortOrder
+    motif?: SortOrder
     user?: SortOrder
     commune?: SortOrder
     creer_le?: SortOrder
@@ -8394,6 +12429,7 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     status?: SortOrder
+    motif?: SortOrder
     user?: SortOrder
     commune?: SortOrder
     creer_le?: SortOrder
@@ -8415,6 +12451,52 @@ export namespace Prisma {
     _max?: NestedEnumstatusFilter<$PrismaModel>
   }
 
+  export type SignalemmentScalarRelationFilter = {
+    is?: SignalemmentWhereInput
+    isNot?: SignalemmentWhereInput
+  }
+
+  export type SignalementRejetCountOrderByAggregateInput = {
+    signalementId?: SortOrder
+    userId?: SortOrder
+    rejeteLe?: SortOrder
+  }
+
+  export type SignalementRejetMaxOrderByAggregateInput = {
+    signalementId?: SortOrder
+    userId?: SortOrder
+    rejeteLe?: SortOrder
+  }
+
+  export type SignalementRejetMinOrderByAggregateInput = {
+    signalementId?: SortOrder
+    userId?: SortOrder
+    rejeteLe?: SortOrder
+  }
+
+  export type AvertissementRejetUserIdJourCompoundUniqueInput = {
+    userId: string
+    jour: string
+  }
+
+  export type AvertissementRejetCountOrderByAggregateInput = {
+    userId?: SortOrder
+    jour?: SortOrder
+    creeLe?: SortOrder
+  }
+
+  export type AvertissementRejetMaxOrderByAggregateInput = {
+    userId?: SortOrder
+    jour?: SortOrder
+    creeLe?: SortOrder
+  }
+
+  export type AvertissementRejetMinOrderByAggregateInput = {
+    userId?: SortOrder
+    jour?: SortOrder
+    creeLe?: SortOrder
+  }
+
   export type CategorieCountOrderByAggregateInput = {
     id?: SortOrder
     nom?: SortOrder
@@ -8428,11 +12510,6 @@ export namespace Prisma {
   export type CategorieMinOrderByAggregateInput = {
     id?: SortOrder
     nom?: SortOrder
-  }
-
-  export type SignalemmentScalarRelationFilter = {
-    is?: SignalemmentWhereInput
-    isNot?: SignalemmentWhereInput
   }
 
   export type AssignationUserIdSignalementIdCompoundUniqueInput = {
@@ -8464,6 +12541,32 @@ export namespace Prisma {
     mod_le?: SortOrder
   }
 
+  export type VoteUserIdSignalementIdCompoundUniqueInput = {
+    userId: string
+    signalementId: string
+  }
+
+  export type VoteCountOrderByAggregateInput = {
+    userId?: SortOrder
+    signalementId?: SortOrder
+    vote?: SortOrder
+    dateVote?: SortOrder
+  }
+
+  export type VoteMaxOrderByAggregateInput = {
+    userId?: SortOrder
+    signalementId?: SortOrder
+    vote?: SortOrder
+    dateVote?: SortOrder
+  }
+
+  export type VoteMinOrderByAggregateInput = {
+    userId?: SortOrder
+    signalementId?: SortOrder
+    vote?: SortOrder
+    dateVote?: SortOrder
+  }
+
   export type CommuneCreateNestedOneWithoutUserInput = {
     create?: XOR<CommuneCreateWithoutUserInput, CommuneUncheckedCreateWithoutUserInput>
     connectOrCreate?: CommuneCreateOrConnectWithoutUserInput
@@ -8484,6 +12587,27 @@ export namespace Prisma {
     connect?: AssignationWhereUniqueInput | AssignationWhereUniqueInput[]
   }
 
+  export type VoteCreateNestedManyWithoutUserInput = {
+    create?: XOR<VoteCreateWithoutUserInput, VoteUncheckedCreateWithoutUserInput> | VoteCreateWithoutUserInput[] | VoteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VoteCreateOrConnectWithoutUserInput | VoteCreateOrConnectWithoutUserInput[]
+    createMany?: VoteCreateManyUserInputEnvelope
+    connect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+  }
+
+  export type SignalementRejetCreateNestedManyWithoutUserInput = {
+    create?: XOR<SignalementRejetCreateWithoutUserInput, SignalementRejetUncheckedCreateWithoutUserInput> | SignalementRejetCreateWithoutUserInput[] | SignalementRejetUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SignalementRejetCreateOrConnectWithoutUserInput | SignalementRejetCreateOrConnectWithoutUserInput[]
+    createMany?: SignalementRejetCreateManyUserInputEnvelope
+    connect?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+  }
+
+  export type AvertissementRejetCreateNestedManyWithoutUserInput = {
+    create?: XOR<AvertissementRejetCreateWithoutUserInput, AvertissementRejetUncheckedCreateWithoutUserInput> | AvertissementRejetCreateWithoutUserInput[] | AvertissementRejetUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AvertissementRejetCreateOrConnectWithoutUserInput | AvertissementRejetCreateOrConnectWithoutUserInput[]
+    createMany?: AvertissementRejetCreateManyUserInputEnvelope
+    connect?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+  }
+
   export type SignalemmentUncheckedCreateNestedManyWithoutUderIdInput = {
     create?: XOR<SignalemmentCreateWithoutUderIdInput, SignalemmentUncheckedCreateWithoutUderIdInput> | SignalemmentCreateWithoutUderIdInput[] | SignalemmentUncheckedCreateWithoutUderIdInput[]
     connectOrCreate?: SignalemmentCreateOrConnectWithoutUderIdInput | SignalemmentCreateOrConnectWithoutUderIdInput[]
@@ -8498,8 +12622,33 @@ export namespace Prisma {
     connect?: AssignationWhereUniqueInput | AssignationWhereUniqueInput[]
   }
 
+  export type VoteUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<VoteCreateWithoutUserInput, VoteUncheckedCreateWithoutUserInput> | VoteCreateWithoutUserInput[] | VoteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VoteCreateOrConnectWithoutUserInput | VoteCreateOrConnectWithoutUserInput[]
+    createMany?: VoteCreateManyUserInputEnvelope
+    connect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+  }
+
+  export type SignalementRejetUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SignalementRejetCreateWithoutUserInput, SignalementRejetUncheckedCreateWithoutUserInput> | SignalementRejetCreateWithoutUserInput[] | SignalementRejetUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SignalementRejetCreateOrConnectWithoutUserInput | SignalementRejetCreateOrConnectWithoutUserInput[]
+    createMany?: SignalementRejetCreateManyUserInputEnvelope
+    connect?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+  }
+
+  export type AvertissementRejetUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AvertissementRejetCreateWithoutUserInput, AvertissementRejetUncheckedCreateWithoutUserInput> | AvertissementRejetCreateWithoutUserInput[] | AvertissementRejetUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AvertissementRejetCreateOrConnectWithoutUserInput | AvertissementRejetCreateOrConnectWithoutUserInput[]
+    createMany?: AvertissementRejetCreateManyUserInputEnvelope
+    connect?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
   }
 
   export type EnumroleFieldUpdateOperationsInput = {
@@ -8550,6 +12699,48 @@ export namespace Prisma {
     deleteMany?: AssignationScalarWhereInput | AssignationScalarWhereInput[]
   }
 
+  export type VoteUpdateManyWithoutUserNestedInput = {
+    create?: XOR<VoteCreateWithoutUserInput, VoteUncheckedCreateWithoutUserInput> | VoteCreateWithoutUserInput[] | VoteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VoteCreateOrConnectWithoutUserInput | VoteCreateOrConnectWithoutUserInput[]
+    upsert?: VoteUpsertWithWhereUniqueWithoutUserInput | VoteUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: VoteCreateManyUserInputEnvelope
+    set?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    disconnect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    delete?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    connect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    update?: VoteUpdateWithWhereUniqueWithoutUserInput | VoteUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: VoteUpdateManyWithWhereWithoutUserInput | VoteUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: VoteScalarWhereInput | VoteScalarWhereInput[]
+  }
+
+  export type SignalementRejetUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SignalementRejetCreateWithoutUserInput, SignalementRejetUncheckedCreateWithoutUserInput> | SignalementRejetCreateWithoutUserInput[] | SignalementRejetUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SignalementRejetCreateOrConnectWithoutUserInput | SignalementRejetCreateOrConnectWithoutUserInput[]
+    upsert?: SignalementRejetUpsertWithWhereUniqueWithoutUserInput | SignalementRejetUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SignalementRejetCreateManyUserInputEnvelope
+    set?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+    disconnect?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+    delete?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+    connect?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+    update?: SignalementRejetUpdateWithWhereUniqueWithoutUserInput | SignalementRejetUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SignalementRejetUpdateManyWithWhereWithoutUserInput | SignalementRejetUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SignalementRejetScalarWhereInput | SignalementRejetScalarWhereInput[]
+  }
+
+  export type AvertissementRejetUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AvertissementRejetCreateWithoutUserInput, AvertissementRejetUncheckedCreateWithoutUserInput> | AvertissementRejetCreateWithoutUserInput[] | AvertissementRejetUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AvertissementRejetCreateOrConnectWithoutUserInput | AvertissementRejetCreateOrConnectWithoutUserInput[]
+    upsert?: AvertissementRejetUpsertWithWhereUniqueWithoutUserInput | AvertissementRejetUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AvertissementRejetCreateManyUserInputEnvelope
+    set?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+    disconnect?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+    delete?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+    connect?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+    update?: AvertissementRejetUpdateWithWhereUniqueWithoutUserInput | AvertissementRejetUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AvertissementRejetUpdateManyWithWhereWithoutUserInput | AvertissementRejetUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AvertissementRejetScalarWhereInput | AvertissementRejetScalarWhereInput[]
+  }
+
   export type SignalemmentUncheckedUpdateManyWithoutUderIdNestedInput = {
     create?: XOR<SignalemmentCreateWithoutUderIdInput, SignalemmentUncheckedCreateWithoutUderIdInput> | SignalemmentCreateWithoutUderIdInput[] | SignalemmentUncheckedCreateWithoutUderIdInput[]
     connectOrCreate?: SignalemmentCreateOrConnectWithoutUderIdInput | SignalemmentCreateOrConnectWithoutUderIdInput[]
@@ -8576,6 +12767,48 @@ export namespace Prisma {
     update?: AssignationUpdateWithWhereUniqueWithoutUserInput | AssignationUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: AssignationUpdateManyWithWhereWithoutUserInput | AssignationUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: AssignationScalarWhereInput | AssignationScalarWhereInput[]
+  }
+
+  export type VoteUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<VoteCreateWithoutUserInput, VoteUncheckedCreateWithoutUserInput> | VoteCreateWithoutUserInput[] | VoteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: VoteCreateOrConnectWithoutUserInput | VoteCreateOrConnectWithoutUserInput[]
+    upsert?: VoteUpsertWithWhereUniqueWithoutUserInput | VoteUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: VoteCreateManyUserInputEnvelope
+    set?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    disconnect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    delete?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    connect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    update?: VoteUpdateWithWhereUniqueWithoutUserInput | VoteUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: VoteUpdateManyWithWhereWithoutUserInput | VoteUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: VoteScalarWhereInput | VoteScalarWhereInput[]
+  }
+
+  export type SignalementRejetUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SignalementRejetCreateWithoutUserInput, SignalementRejetUncheckedCreateWithoutUserInput> | SignalementRejetCreateWithoutUserInput[] | SignalementRejetUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SignalementRejetCreateOrConnectWithoutUserInput | SignalementRejetCreateOrConnectWithoutUserInput[]
+    upsert?: SignalementRejetUpsertWithWhereUniqueWithoutUserInput | SignalementRejetUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SignalementRejetCreateManyUserInputEnvelope
+    set?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+    disconnect?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+    delete?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+    connect?: SignalementRejetWhereUniqueInput | SignalementRejetWhereUniqueInput[]
+    update?: SignalementRejetUpdateWithWhereUniqueWithoutUserInput | SignalementRejetUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SignalementRejetUpdateManyWithWhereWithoutUserInput | SignalementRejetUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SignalementRejetScalarWhereInput | SignalementRejetScalarWhereInput[]
+  }
+
+  export type AvertissementRejetUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AvertissementRejetCreateWithoutUserInput, AvertissementRejetUncheckedCreateWithoutUserInput> | AvertissementRejetCreateWithoutUserInput[] | AvertissementRejetUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AvertissementRejetCreateOrConnectWithoutUserInput | AvertissementRejetCreateOrConnectWithoutUserInput[]
+    upsert?: AvertissementRejetUpsertWithWhereUniqueWithoutUserInput | AvertissementRejetUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AvertissementRejetCreateManyUserInputEnvelope
+    set?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+    disconnect?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+    delete?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+    connect?: AvertissementRejetWhereUniqueInput | AvertissementRejetWhereUniqueInput[]
+    update?: AvertissementRejetUpdateWithWhereUniqueWithoutUserInput | AvertissementRejetUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AvertissementRejetUpdateManyWithWhereWithoutUserInput | AvertissementRejetUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AvertissementRejetScalarWhereInput | AvertissementRejetScalarWhereInput[]
   }
 
   export type SignalemmentCreateNestedManyWithoutCommuneidInput = {
@@ -8695,11 +12928,37 @@ export namespace Prisma {
     connect?: AssignationWhereUniqueInput | AssignationWhereUniqueInput[]
   }
 
+  export type VoteCreateNestedManyWithoutSignalementInput = {
+    create?: XOR<VoteCreateWithoutSignalementInput, VoteUncheckedCreateWithoutSignalementInput> | VoteCreateWithoutSignalementInput[] | VoteUncheckedCreateWithoutSignalementInput[]
+    connectOrCreate?: VoteCreateOrConnectWithoutSignalementInput | VoteCreateOrConnectWithoutSignalementInput[]
+    createMany?: VoteCreateManySignalementInputEnvelope
+    connect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+  }
+
+  export type SignalementRejetCreateNestedOneWithoutSignalementInput = {
+    create?: XOR<SignalementRejetCreateWithoutSignalementInput, SignalementRejetUncheckedCreateWithoutSignalementInput>
+    connectOrCreate?: SignalementRejetCreateOrConnectWithoutSignalementInput
+    connect?: SignalementRejetWhereUniqueInput
+  }
+
   export type AssignationUncheckedCreateNestedManyWithoutSignalementInput = {
     create?: XOR<AssignationCreateWithoutSignalementInput, AssignationUncheckedCreateWithoutSignalementInput> | AssignationCreateWithoutSignalementInput[] | AssignationUncheckedCreateWithoutSignalementInput[]
     connectOrCreate?: AssignationCreateOrConnectWithoutSignalementInput | AssignationCreateOrConnectWithoutSignalementInput[]
     createMany?: AssignationCreateManySignalementInputEnvelope
     connect?: AssignationWhereUniqueInput | AssignationWhereUniqueInput[]
+  }
+
+  export type VoteUncheckedCreateNestedManyWithoutSignalementInput = {
+    create?: XOR<VoteCreateWithoutSignalementInput, VoteUncheckedCreateWithoutSignalementInput> | VoteCreateWithoutSignalementInput[] | VoteUncheckedCreateWithoutSignalementInput[]
+    connectOrCreate?: VoteCreateOrConnectWithoutSignalementInput | VoteCreateOrConnectWithoutSignalementInput[]
+    createMany?: VoteCreateManySignalementInputEnvelope
+    connect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+  }
+
+  export type SignalementRejetUncheckedCreateNestedOneWithoutSignalementInput = {
+    create?: XOR<SignalementRejetCreateWithoutSignalementInput, SignalementRejetUncheckedCreateWithoutSignalementInput>
+    connectOrCreate?: SignalementRejetCreateOrConnectWithoutSignalementInput
+    connect?: SignalementRejetWhereUniqueInput
   }
 
   export type EnumstatusFieldUpdateOperationsInput = {
@@ -8744,6 +13003,30 @@ export namespace Prisma {
     deleteMany?: AssignationScalarWhereInput | AssignationScalarWhereInput[]
   }
 
+  export type VoteUpdateManyWithoutSignalementNestedInput = {
+    create?: XOR<VoteCreateWithoutSignalementInput, VoteUncheckedCreateWithoutSignalementInput> | VoteCreateWithoutSignalementInput[] | VoteUncheckedCreateWithoutSignalementInput[]
+    connectOrCreate?: VoteCreateOrConnectWithoutSignalementInput | VoteCreateOrConnectWithoutSignalementInput[]
+    upsert?: VoteUpsertWithWhereUniqueWithoutSignalementInput | VoteUpsertWithWhereUniqueWithoutSignalementInput[]
+    createMany?: VoteCreateManySignalementInputEnvelope
+    set?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    disconnect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    delete?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    connect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    update?: VoteUpdateWithWhereUniqueWithoutSignalementInput | VoteUpdateWithWhereUniqueWithoutSignalementInput[]
+    updateMany?: VoteUpdateManyWithWhereWithoutSignalementInput | VoteUpdateManyWithWhereWithoutSignalementInput[]
+    deleteMany?: VoteScalarWhereInput | VoteScalarWhereInput[]
+  }
+
+  export type SignalementRejetUpdateOneWithoutSignalementNestedInput = {
+    create?: XOR<SignalementRejetCreateWithoutSignalementInput, SignalementRejetUncheckedCreateWithoutSignalementInput>
+    connectOrCreate?: SignalementRejetCreateOrConnectWithoutSignalementInput
+    upsert?: SignalementRejetUpsertWithoutSignalementInput
+    disconnect?: SignalementRejetWhereInput | boolean
+    delete?: SignalementRejetWhereInput | boolean
+    connect?: SignalementRejetWhereUniqueInput
+    update?: XOR<XOR<SignalementRejetUpdateToOneWithWhereWithoutSignalementInput, SignalementRejetUpdateWithoutSignalementInput>, SignalementRejetUncheckedUpdateWithoutSignalementInput>
+  }
+
   export type AssignationUncheckedUpdateManyWithoutSignalementNestedInput = {
     create?: XOR<AssignationCreateWithoutSignalementInput, AssignationUncheckedCreateWithoutSignalementInput> | AssignationCreateWithoutSignalementInput[] | AssignationUncheckedCreateWithoutSignalementInput[]
     connectOrCreate?: AssignationCreateOrConnectWithoutSignalementInput | AssignationCreateOrConnectWithoutSignalementInput[]
@@ -8756,6 +13039,72 @@ export namespace Prisma {
     update?: AssignationUpdateWithWhereUniqueWithoutSignalementInput | AssignationUpdateWithWhereUniqueWithoutSignalementInput[]
     updateMany?: AssignationUpdateManyWithWhereWithoutSignalementInput | AssignationUpdateManyWithWhereWithoutSignalementInput[]
     deleteMany?: AssignationScalarWhereInput | AssignationScalarWhereInput[]
+  }
+
+  export type VoteUncheckedUpdateManyWithoutSignalementNestedInput = {
+    create?: XOR<VoteCreateWithoutSignalementInput, VoteUncheckedCreateWithoutSignalementInput> | VoteCreateWithoutSignalementInput[] | VoteUncheckedCreateWithoutSignalementInput[]
+    connectOrCreate?: VoteCreateOrConnectWithoutSignalementInput | VoteCreateOrConnectWithoutSignalementInput[]
+    upsert?: VoteUpsertWithWhereUniqueWithoutSignalementInput | VoteUpsertWithWhereUniqueWithoutSignalementInput[]
+    createMany?: VoteCreateManySignalementInputEnvelope
+    set?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    disconnect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    delete?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    connect?: VoteWhereUniqueInput | VoteWhereUniqueInput[]
+    update?: VoteUpdateWithWhereUniqueWithoutSignalementInput | VoteUpdateWithWhereUniqueWithoutSignalementInput[]
+    updateMany?: VoteUpdateManyWithWhereWithoutSignalementInput | VoteUpdateManyWithWhereWithoutSignalementInput[]
+    deleteMany?: VoteScalarWhereInput | VoteScalarWhereInput[]
+  }
+
+  export type SignalementRejetUncheckedUpdateOneWithoutSignalementNestedInput = {
+    create?: XOR<SignalementRejetCreateWithoutSignalementInput, SignalementRejetUncheckedCreateWithoutSignalementInput>
+    connectOrCreate?: SignalementRejetCreateOrConnectWithoutSignalementInput
+    upsert?: SignalementRejetUpsertWithoutSignalementInput
+    disconnect?: SignalementRejetWhereInput | boolean
+    delete?: SignalementRejetWhereInput | boolean
+    connect?: SignalementRejetWhereUniqueInput
+    update?: XOR<XOR<SignalementRejetUpdateToOneWithWhereWithoutSignalementInput, SignalementRejetUpdateWithoutSignalementInput>, SignalementRejetUncheckedUpdateWithoutSignalementInput>
+  }
+
+  export type SignalemmentCreateNestedOneWithoutRejetInput = {
+    create?: XOR<SignalemmentCreateWithoutRejetInput, SignalemmentUncheckedCreateWithoutRejetInput>
+    connectOrCreate?: SignalemmentCreateOrConnectWithoutRejetInput
+    connect?: SignalemmentWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutRejetsInput = {
+    create?: XOR<UserCreateWithoutRejetsInput, UserUncheckedCreateWithoutRejetsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRejetsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type SignalemmentUpdateOneRequiredWithoutRejetNestedInput = {
+    create?: XOR<SignalemmentCreateWithoutRejetInput, SignalemmentUncheckedCreateWithoutRejetInput>
+    connectOrCreate?: SignalemmentCreateOrConnectWithoutRejetInput
+    upsert?: SignalemmentUpsertWithoutRejetInput
+    connect?: SignalemmentWhereUniqueInput
+    update?: XOR<XOR<SignalemmentUpdateToOneWithWhereWithoutRejetInput, SignalemmentUpdateWithoutRejetInput>, SignalemmentUncheckedUpdateWithoutRejetInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutRejetsNestedInput = {
+    create?: XOR<UserCreateWithoutRejetsInput, UserUncheckedCreateWithoutRejetsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRejetsInput
+    upsert?: UserUpsertWithoutRejetsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutRejetsInput, UserUpdateWithoutRejetsInput>, UserUncheckedUpdateWithoutRejetsInput>
+  }
+
+  export type UserCreateNestedOneWithoutAvertissementsInput = {
+    create?: XOR<UserCreateWithoutAvertissementsInput, UserUncheckedCreateWithoutAvertissementsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAvertissementsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAvertissementsNestedInput = {
+    create?: XOR<UserCreateWithoutAvertissementsInput, UserUncheckedCreateWithoutAvertissementsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAvertissementsInput
+    upsert?: UserUpsertWithoutAvertissementsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAvertissementsInput, UserUpdateWithoutAvertissementsInput>, UserUncheckedUpdateWithoutAvertissementsInput>
   }
 
   export type SignalemmentCreateNestedManyWithoutCategorieIdInput = {
@@ -8828,6 +13177,34 @@ export namespace Prisma {
     update?: XOR<XOR<SignalemmentUpdateToOneWithWhereWithoutAssignationInput, SignalemmentUpdateWithoutAssignationInput>, SignalemmentUncheckedUpdateWithoutAssignationInput>
   }
 
+  export type UserCreateNestedOneWithoutVotesInput = {
+    create?: XOR<UserCreateWithoutVotesInput, UserUncheckedCreateWithoutVotesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutVotesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type SignalemmentCreateNestedOneWithoutVotesInput = {
+    create?: XOR<SignalemmentCreateWithoutVotesInput, SignalemmentUncheckedCreateWithoutVotesInput>
+    connectOrCreate?: SignalemmentCreateOrConnectWithoutVotesInput
+    connect?: SignalemmentWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutVotesNestedInput = {
+    create?: XOR<UserCreateWithoutVotesInput, UserUncheckedCreateWithoutVotesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutVotesInput
+    upsert?: UserUpsertWithoutVotesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutVotesInput, UserUpdateWithoutVotesInput>, UserUncheckedUpdateWithoutVotesInput>
+  }
+
+  export type SignalemmentUpdateOneRequiredWithoutVotesNestedInput = {
+    create?: XOR<SignalemmentCreateWithoutVotesInput, SignalemmentUncheckedCreateWithoutVotesInput>
+    connectOrCreate?: SignalemmentCreateOrConnectWithoutVotesInput
+    upsert?: SignalemmentUpsertWithoutVotesInput
+    connect?: SignalemmentWhereUniqueInput
+    update?: XOR<XOR<SignalemmentUpdateToOneWithWhereWithoutVotesInput, SignalemmentUpdateWithoutVotesInput>, SignalemmentUncheckedUpdateWithoutVotesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -8840,6 +13217,11 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedStringFilter<$PrismaModel> | string
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type NestedEnumroleFilter<$PrismaModel = never> = {
@@ -8900,6 +13282,14 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedEnumroleWithAggregatesFilter<$PrismaModel = never> = {
@@ -9031,11 +13421,14 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     creer_le?: Date | string
     mod_lw?: Date | string
     categorieId: CategorieCreateNestedOneWithoutSignalementInput
     communeid: CommuneCreateNestedOneWithoutSignalementInput
     assignation?: AssignationCreateNestedManyWithoutSignalementInput
+    votes?: VoteCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentUncheckedCreateWithoutUderIdInput = {
@@ -9047,10 +13440,13 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     commune: string
     creer_le?: Date | string
     mod_lw?: Date | string
     assignation?: AssignationUncheckedCreateNestedManyWithoutSignalementInput
+    votes?: VoteUncheckedCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetUncheckedCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentCreateOrConnectWithoutUderIdInput = {
@@ -9084,6 +13480,68 @@ export namespace Prisma {
 
   export type AssignationCreateManyUserInputEnvelope = {
     data: AssignationCreateManyUserInput | AssignationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VoteCreateWithoutUserInput = {
+    vote: boolean
+    dateVote?: Date | string
+    signalement: SignalemmentCreateNestedOneWithoutVotesInput
+  }
+
+  export type VoteUncheckedCreateWithoutUserInput = {
+    signalementId: string
+    vote: boolean
+    dateVote?: Date | string
+  }
+
+  export type VoteCreateOrConnectWithoutUserInput = {
+    where: VoteWhereUniqueInput
+    create: XOR<VoteCreateWithoutUserInput, VoteUncheckedCreateWithoutUserInput>
+  }
+
+  export type VoteCreateManyUserInputEnvelope = {
+    data: VoteCreateManyUserInput | VoteCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SignalementRejetCreateWithoutUserInput = {
+    rejeteLe?: Date | string
+    signalement: SignalemmentCreateNestedOneWithoutRejetInput
+  }
+
+  export type SignalementRejetUncheckedCreateWithoutUserInput = {
+    signalementId: string
+    rejeteLe?: Date | string
+  }
+
+  export type SignalementRejetCreateOrConnectWithoutUserInput = {
+    where: SignalementRejetWhereUniqueInput
+    create: XOR<SignalementRejetCreateWithoutUserInput, SignalementRejetUncheckedCreateWithoutUserInput>
+  }
+
+  export type SignalementRejetCreateManyUserInputEnvelope = {
+    data: SignalementRejetCreateManyUserInput | SignalementRejetCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AvertissementRejetCreateWithoutUserInput = {
+    jour: string
+    creeLe?: Date | string
+  }
+
+  export type AvertissementRejetUncheckedCreateWithoutUserInput = {
+    jour: string
+    creeLe?: Date | string
+  }
+
+  export type AvertissementRejetCreateOrConnectWithoutUserInput = {
+    where: AvertissementRejetWhereUniqueInput
+    create: XOR<AvertissementRejetCreateWithoutUserInput, AvertissementRejetUncheckedCreateWithoutUserInput>
+  }
+
+  export type AvertissementRejetCreateManyUserInputEnvelope = {
+    data: AvertissementRejetCreateManyUserInput | AvertissementRejetCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -9146,6 +13604,7 @@ export namespace Prisma {
     latitude?: IntNullableFilter<"Signalemment"> | number | null
     longitude?: IntNullableFilter<"Signalemment"> | number | null
     status?: EnumstatusFilter<"Signalemment"> | $Enums.status
+    motif?: StringNullableFilter<"Signalemment"> | string | null
     user?: StringFilter<"Signalemment"> | string
     commune?: StringFilter<"Signalemment"> | string
     creer_le?: DateTimeFilter<"Signalemment"> | Date | string
@@ -9179,6 +13638,82 @@ export namespace Prisma {
     mod_le?: DateTimeFilter<"Assignation"> | Date | string
   }
 
+  export type VoteUpsertWithWhereUniqueWithoutUserInput = {
+    where: VoteWhereUniqueInput
+    update: XOR<VoteUpdateWithoutUserInput, VoteUncheckedUpdateWithoutUserInput>
+    create: XOR<VoteCreateWithoutUserInput, VoteUncheckedCreateWithoutUserInput>
+  }
+
+  export type VoteUpdateWithWhereUniqueWithoutUserInput = {
+    where: VoteWhereUniqueInput
+    data: XOR<VoteUpdateWithoutUserInput, VoteUncheckedUpdateWithoutUserInput>
+  }
+
+  export type VoteUpdateManyWithWhereWithoutUserInput = {
+    where: VoteScalarWhereInput
+    data: XOR<VoteUpdateManyMutationInput, VoteUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type VoteScalarWhereInput = {
+    AND?: VoteScalarWhereInput | VoteScalarWhereInput[]
+    OR?: VoteScalarWhereInput[]
+    NOT?: VoteScalarWhereInput | VoteScalarWhereInput[]
+    userId?: StringFilter<"Vote"> | string
+    signalementId?: StringFilter<"Vote"> | string
+    vote?: BoolFilter<"Vote"> | boolean
+    dateVote?: DateTimeFilter<"Vote"> | Date | string
+  }
+
+  export type SignalementRejetUpsertWithWhereUniqueWithoutUserInput = {
+    where: SignalementRejetWhereUniqueInput
+    update: XOR<SignalementRejetUpdateWithoutUserInput, SignalementRejetUncheckedUpdateWithoutUserInput>
+    create: XOR<SignalementRejetCreateWithoutUserInput, SignalementRejetUncheckedCreateWithoutUserInput>
+  }
+
+  export type SignalementRejetUpdateWithWhereUniqueWithoutUserInput = {
+    where: SignalementRejetWhereUniqueInput
+    data: XOR<SignalementRejetUpdateWithoutUserInput, SignalementRejetUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SignalementRejetUpdateManyWithWhereWithoutUserInput = {
+    where: SignalementRejetScalarWhereInput
+    data: XOR<SignalementRejetUpdateManyMutationInput, SignalementRejetUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SignalementRejetScalarWhereInput = {
+    AND?: SignalementRejetScalarWhereInput | SignalementRejetScalarWhereInput[]
+    OR?: SignalementRejetScalarWhereInput[]
+    NOT?: SignalementRejetScalarWhereInput | SignalementRejetScalarWhereInput[]
+    signalementId?: StringFilter<"SignalementRejet"> | string
+    userId?: StringFilter<"SignalementRejet"> | string
+    rejeteLe?: DateTimeFilter<"SignalementRejet"> | Date | string
+  }
+
+  export type AvertissementRejetUpsertWithWhereUniqueWithoutUserInput = {
+    where: AvertissementRejetWhereUniqueInput
+    update: XOR<AvertissementRejetUpdateWithoutUserInput, AvertissementRejetUncheckedUpdateWithoutUserInput>
+    create: XOR<AvertissementRejetCreateWithoutUserInput, AvertissementRejetUncheckedCreateWithoutUserInput>
+  }
+
+  export type AvertissementRejetUpdateWithWhereUniqueWithoutUserInput = {
+    where: AvertissementRejetWhereUniqueInput
+    data: XOR<AvertissementRejetUpdateWithoutUserInput, AvertissementRejetUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AvertissementRejetUpdateManyWithWhereWithoutUserInput = {
+    where: AvertissementRejetScalarWhereInput
+    data: XOR<AvertissementRejetUpdateManyMutationInput, AvertissementRejetUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type AvertissementRejetScalarWhereInput = {
+    AND?: AvertissementRejetScalarWhereInput | AvertissementRejetScalarWhereInput[]
+    OR?: AvertissementRejetScalarWhereInput[]
+    NOT?: AvertissementRejetScalarWhereInput | AvertissementRejetScalarWhereInput[]
+    userId?: StringFilter<"AvertissementRejet"> | string
+    jour?: StringFilter<"AvertissementRejet"> | string
+    creeLe?: DateTimeFilter<"AvertissementRejet"> | Date | string
+  }
+
   export type SignalemmentCreateWithoutCommuneidInput = {
     id?: string
     description: string
@@ -9187,11 +13722,14 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     creer_le?: Date | string
     mod_lw?: Date | string
     UderId: UserCreateNestedOneWithoutSignalementInput
     categorieId: CategorieCreateNestedOneWithoutSignalementInput
     assignation?: AssignationCreateNestedManyWithoutSignalementInput
+    votes?: VoteCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentUncheckedCreateWithoutCommuneidInput = {
@@ -9203,10 +13741,13 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     user: string
     creer_le?: Date | string
     mod_lw?: Date | string
     assignation?: AssignationUncheckedCreateNestedManyWithoutSignalementInput
+    votes?: VoteUncheckedCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetUncheckedCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentCreateOrConnectWithoutCommuneidInput = {
@@ -9226,6 +13767,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -9233,6 +13775,9 @@ export namespace Prisma {
     mod_le?: Date | string
     signalement?: SignalemmentCreateNestedManyWithoutUderIdInput
     assignation?: AssignationCreateNestedManyWithoutUserInput
+    votes?: VoteCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCommuneInput = {
@@ -9242,6 +13787,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -9249,6 +13795,9 @@ export namespace Prisma {
     mod_le?: Date | string
     signalement?: SignalemmentUncheckedCreateNestedManyWithoutUderIdInput
     assignation?: AssignationUncheckedCreateNestedManyWithoutUserInput
+    votes?: VoteUncheckedCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetUncheckedCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCommuneInput = {
@@ -9303,6 +13852,7 @@ export namespace Prisma {
     email?: StringFilter<"User"> | string
     tel?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
+    isActive?: BoolFilter<"User"> | boolean
     role?: EnumroleFilter<"User"> | $Enums.role
     profil_picture?: StringNullableFilter<"User"> | string | null
     otpTpken?: StringNullableFilter<"User"> | string | null
@@ -9318,6 +13868,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -9325,6 +13876,9 @@ export namespace Prisma {
     mod_le?: Date | string
     commune: CommuneCreateNestedOneWithoutUserInput
     assignation?: AssignationCreateNestedManyWithoutUserInput
+    votes?: VoteCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSignalementInput = {
@@ -9334,6 +13888,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -9341,6 +13896,9 @@ export namespace Prisma {
     mod_le?: Date | string
     communeId: string
     assignation?: AssignationUncheckedCreateNestedManyWithoutUserInput
+    votes?: VoteUncheckedCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetUncheckedCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSignalementInput = {
@@ -9412,6 +13970,43 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type VoteCreateWithoutSignalementInput = {
+    vote: boolean
+    dateVote?: Date | string
+    user: UserCreateNestedOneWithoutVotesInput
+  }
+
+  export type VoteUncheckedCreateWithoutSignalementInput = {
+    userId: string
+    vote: boolean
+    dateVote?: Date | string
+  }
+
+  export type VoteCreateOrConnectWithoutSignalementInput = {
+    where: VoteWhereUniqueInput
+    create: XOR<VoteCreateWithoutSignalementInput, VoteUncheckedCreateWithoutSignalementInput>
+  }
+
+  export type VoteCreateManySignalementInputEnvelope = {
+    data: VoteCreateManySignalementInput | VoteCreateManySignalementInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SignalementRejetCreateWithoutSignalementInput = {
+    rejeteLe?: Date | string
+    user: UserCreateNestedOneWithoutRejetsInput
+  }
+
+  export type SignalementRejetUncheckedCreateWithoutSignalementInput = {
+    userId: string
+    rejeteLe?: Date | string
+  }
+
+  export type SignalementRejetCreateOrConnectWithoutSignalementInput = {
+    where: SignalementRejetWhereUniqueInput
+    create: XOR<SignalementRejetCreateWithoutSignalementInput, SignalementRejetUncheckedCreateWithoutSignalementInput>
+  }
+
   export type UserUpsertWithoutSignalementInput = {
     update: XOR<UserUpdateWithoutSignalementInput, UserUncheckedUpdateWithoutSignalementInput>
     create: XOR<UserCreateWithoutSignalementInput, UserUncheckedCreateWithoutSignalementInput>
@@ -9430,6 +14025,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9437,6 +14033,9 @@ export namespace Prisma {
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
     assignation?: AssignationUpdateManyWithoutUserNestedInput
+    votes?: VoteUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSignalementInput = {
@@ -9446,6 +14045,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9453,6 +14053,9 @@ export namespace Prisma {
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     communeId?: StringFieldUpdateOperationsInput | string
     assignation?: AssignationUncheckedUpdateManyWithoutUserNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUncheckedUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CategorieUpsertWithoutSignalementInput = {
@@ -9523,6 +14126,323 @@ export namespace Prisma {
     data: XOR<AssignationUpdateManyMutationInput, AssignationUncheckedUpdateManyWithoutSignalementInput>
   }
 
+  export type VoteUpsertWithWhereUniqueWithoutSignalementInput = {
+    where: VoteWhereUniqueInput
+    update: XOR<VoteUpdateWithoutSignalementInput, VoteUncheckedUpdateWithoutSignalementInput>
+    create: XOR<VoteCreateWithoutSignalementInput, VoteUncheckedCreateWithoutSignalementInput>
+  }
+
+  export type VoteUpdateWithWhereUniqueWithoutSignalementInput = {
+    where: VoteWhereUniqueInput
+    data: XOR<VoteUpdateWithoutSignalementInput, VoteUncheckedUpdateWithoutSignalementInput>
+  }
+
+  export type VoteUpdateManyWithWhereWithoutSignalementInput = {
+    where: VoteScalarWhereInput
+    data: XOR<VoteUpdateManyMutationInput, VoteUncheckedUpdateManyWithoutSignalementInput>
+  }
+
+  export type SignalementRejetUpsertWithoutSignalementInput = {
+    update: XOR<SignalementRejetUpdateWithoutSignalementInput, SignalementRejetUncheckedUpdateWithoutSignalementInput>
+    create: XOR<SignalementRejetCreateWithoutSignalementInput, SignalementRejetUncheckedCreateWithoutSignalementInput>
+    where?: SignalementRejetWhereInput
+  }
+
+  export type SignalementRejetUpdateToOneWithWhereWithoutSignalementInput = {
+    where?: SignalementRejetWhereInput
+    data: XOR<SignalementRejetUpdateWithoutSignalementInput, SignalementRejetUncheckedUpdateWithoutSignalementInput>
+  }
+
+  export type SignalementRejetUpdateWithoutSignalementInput = {
+    rejeteLe?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutRejetsNestedInput
+  }
+
+  export type SignalementRejetUncheckedUpdateWithoutSignalementInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    rejeteLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SignalemmentCreateWithoutRejetInput = {
+    id?: string
+    description: string
+    lieu?: string | null
+    image?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.status
+    motif?: string | null
+    creer_le?: Date | string
+    mod_lw?: Date | string
+    UderId: UserCreateNestedOneWithoutSignalementInput
+    categorieId: CategorieCreateNestedOneWithoutSignalementInput
+    communeid: CommuneCreateNestedOneWithoutSignalementInput
+    assignation?: AssignationCreateNestedManyWithoutSignalementInput
+    votes?: VoteCreateNestedManyWithoutSignalementInput
+  }
+
+  export type SignalemmentUncheckedCreateWithoutRejetInput = {
+    id?: string
+    description: string
+    lieu?: string | null
+    categorie: string
+    image?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.status
+    motif?: string | null
+    user: string
+    commune: string
+    creer_le?: Date | string
+    mod_lw?: Date | string
+    assignation?: AssignationUncheckedCreateNestedManyWithoutSignalementInput
+    votes?: VoteUncheckedCreateNestedManyWithoutSignalementInput
+  }
+
+  export type SignalemmentCreateOrConnectWithoutRejetInput = {
+    where: SignalemmentWhereUniqueInput
+    create: XOR<SignalemmentCreateWithoutRejetInput, SignalemmentUncheckedCreateWithoutRejetInput>
+  }
+
+  export type UserCreateWithoutRejetsInput = {
+    id?: string
+    first_name: string
+    last_name: string
+    email: string
+    tel: string
+    password: string
+    isActive?: boolean
+    role?: $Enums.role
+    profil_picture?: string | null
+    otpTpken?: string | null
+    cree_le?: Date | string
+    mod_le?: Date | string
+    commune: CommuneCreateNestedOneWithoutUserInput
+    signalement?: SignalemmentCreateNestedManyWithoutUderIdInput
+    assignation?: AssignationCreateNestedManyWithoutUserInput
+    votes?: VoteCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutRejetsInput = {
+    id?: string
+    first_name: string
+    last_name: string
+    email: string
+    tel: string
+    password: string
+    isActive?: boolean
+    role?: $Enums.role
+    profil_picture?: string | null
+    otpTpken?: string | null
+    cree_le?: Date | string
+    mod_le?: Date | string
+    communeId: string
+    signalement?: SignalemmentUncheckedCreateNestedManyWithoutUderIdInput
+    assignation?: AssignationUncheckedCreateNestedManyWithoutUserInput
+    votes?: VoteUncheckedCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutRejetsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutRejetsInput, UserUncheckedCreateWithoutRejetsInput>
+  }
+
+  export type SignalemmentUpsertWithoutRejetInput = {
+    update: XOR<SignalemmentUpdateWithoutRejetInput, SignalemmentUncheckedUpdateWithoutRejetInput>
+    create: XOR<SignalemmentCreateWithoutRejetInput, SignalemmentUncheckedCreateWithoutRejetInput>
+    where?: SignalemmentWhereInput
+  }
+
+  export type SignalemmentUpdateToOneWithWhereWithoutRejetInput = {
+    where?: SignalemmentWhereInput
+    data: XOR<SignalemmentUpdateWithoutRejetInput, SignalemmentUncheckedUpdateWithoutRejetInput>
+  }
+
+  export type SignalemmentUpdateWithoutRejetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableIntFieldUpdateOperationsInput | number | null
+    longitude?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
+    UderId?: UserUpdateOneRequiredWithoutSignalementNestedInput
+    categorieId?: CategorieUpdateOneRequiredWithoutSignalementNestedInput
+    communeid?: CommuneUpdateOneRequiredWithoutSignalementNestedInput
+    assignation?: AssignationUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUpdateManyWithoutSignalementNestedInput
+  }
+
+  export type SignalemmentUncheckedUpdateWithoutRejetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableIntFieldUpdateOperationsInput | number | null
+    longitude?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    user?: StringFieldUpdateOperationsInput | string
+    commune?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignation?: AssignationUncheckedUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutSignalementNestedInput
+  }
+
+  export type UserUpsertWithoutRejetsInput = {
+    update: XOR<UserUpdateWithoutRejetsInput, UserUncheckedUpdateWithoutRejetsInput>
+    create: XOR<UserCreateWithoutRejetsInput, UserUncheckedCreateWithoutRejetsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutRejetsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutRejetsInput, UserUncheckedUpdateWithoutRejetsInput>
+  }
+
+  export type UserUpdateWithoutRejetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    first_name?: StringFieldUpdateOperationsInput | string
+    last_name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tel?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumroleFieldUpdateOperationsInput | $Enums.role
+    profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
+    signalement?: SignalemmentUpdateManyWithoutUderIdNestedInput
+    assignation?: AssignationUpdateManyWithoutUserNestedInput
+    votes?: VoteUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutRejetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    first_name?: StringFieldUpdateOperationsInput | string
+    last_name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tel?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumroleFieldUpdateOperationsInput | $Enums.role
+    profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    communeId?: StringFieldUpdateOperationsInput | string
+    signalement?: SignalemmentUncheckedUpdateManyWithoutUderIdNestedInput
+    assignation?: AssignationUncheckedUpdateManyWithoutUserNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutAvertissementsInput = {
+    id?: string
+    first_name: string
+    last_name: string
+    email: string
+    tel: string
+    password: string
+    isActive?: boolean
+    role?: $Enums.role
+    profil_picture?: string | null
+    otpTpken?: string | null
+    cree_le?: Date | string
+    mod_le?: Date | string
+    commune: CommuneCreateNestedOneWithoutUserInput
+    signalement?: SignalemmentCreateNestedManyWithoutUderIdInput
+    assignation?: AssignationCreateNestedManyWithoutUserInput
+    votes?: VoteCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAvertissementsInput = {
+    id?: string
+    first_name: string
+    last_name: string
+    email: string
+    tel: string
+    password: string
+    isActive?: boolean
+    role?: $Enums.role
+    profil_picture?: string | null
+    otpTpken?: string | null
+    cree_le?: Date | string
+    mod_le?: Date | string
+    communeId: string
+    signalement?: SignalemmentUncheckedCreateNestedManyWithoutUderIdInput
+    assignation?: AssignationUncheckedCreateNestedManyWithoutUserInput
+    votes?: VoteUncheckedCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAvertissementsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAvertissementsInput, UserUncheckedCreateWithoutAvertissementsInput>
+  }
+
+  export type UserUpsertWithoutAvertissementsInput = {
+    update: XOR<UserUpdateWithoutAvertissementsInput, UserUncheckedUpdateWithoutAvertissementsInput>
+    create: XOR<UserCreateWithoutAvertissementsInput, UserUncheckedCreateWithoutAvertissementsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAvertissementsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAvertissementsInput, UserUncheckedUpdateWithoutAvertissementsInput>
+  }
+
+  export type UserUpdateWithoutAvertissementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    first_name?: StringFieldUpdateOperationsInput | string
+    last_name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tel?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumroleFieldUpdateOperationsInput | $Enums.role
+    profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
+    signalement?: SignalemmentUpdateManyWithoutUderIdNestedInput
+    assignation?: AssignationUpdateManyWithoutUserNestedInput
+    votes?: VoteUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAvertissementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    first_name?: StringFieldUpdateOperationsInput | string
+    last_name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tel?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumroleFieldUpdateOperationsInput | $Enums.role
+    profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    communeId?: StringFieldUpdateOperationsInput | string
+    signalement?: SignalemmentUncheckedUpdateManyWithoutUderIdNestedInput
+    assignation?: AssignationUncheckedUpdateManyWithoutUserNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type SignalemmentCreateWithoutCategorieIdInput = {
     id?: string
     description: string
@@ -9531,11 +14451,14 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     creer_le?: Date | string
     mod_lw?: Date | string
     UderId: UserCreateNestedOneWithoutSignalementInput
     communeid: CommuneCreateNestedOneWithoutSignalementInput
     assignation?: AssignationCreateNestedManyWithoutSignalementInput
+    votes?: VoteCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentUncheckedCreateWithoutCategorieIdInput = {
@@ -9546,11 +14469,14 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     user: string
     commune: string
     creer_le?: Date | string
     mod_lw?: Date | string
     assignation?: AssignationUncheckedCreateNestedManyWithoutSignalementInput
+    votes?: VoteUncheckedCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetUncheckedCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentCreateOrConnectWithoutCategorieIdInput = {
@@ -9586,6 +14512,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -9593,6 +14520,9 @@ export namespace Prisma {
     mod_le?: Date | string
     commune: CommuneCreateNestedOneWithoutUserInput
     signalement?: SignalemmentCreateNestedManyWithoutUderIdInput
+    votes?: VoteCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAssignationInput = {
@@ -9602,6 +14532,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -9609,6 +14540,9 @@ export namespace Prisma {
     mod_le?: Date | string
     communeId: string
     signalement?: SignalemmentUncheckedCreateNestedManyWithoutUderIdInput
+    votes?: VoteUncheckedCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetUncheckedCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAssignationInput = {
@@ -9624,11 +14558,14 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     creer_le?: Date | string
     mod_lw?: Date | string
     UderId: UserCreateNestedOneWithoutSignalementInput
     categorieId: CategorieCreateNestedOneWithoutSignalementInput
     communeid: CommuneCreateNestedOneWithoutSignalementInput
+    votes?: VoteCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentUncheckedCreateWithoutAssignationInput = {
@@ -9640,10 +14577,13 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     user: string
     commune: string
     creer_le?: Date | string
     mod_lw?: Date | string
+    votes?: VoteUncheckedCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetUncheckedCreateNestedOneWithoutSignalementInput
   }
 
   export type SignalemmentCreateOrConnectWithoutAssignationInput = {
@@ -9669,6 +14609,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9676,6 +14617,9 @@ export namespace Prisma {
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
     signalement?: SignalemmentUpdateManyWithoutUderIdNestedInput
+    votes?: VoteUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssignationInput = {
@@ -9685,6 +14629,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9692,6 +14637,9 @@ export namespace Prisma {
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     communeId?: StringFieldUpdateOperationsInput | string
     signalement?: SignalemmentUncheckedUpdateManyWithoutUderIdNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUncheckedUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SignalemmentUpsertWithoutAssignationInput = {
@@ -9713,11 +14661,14 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
     UderId?: UserUpdateOneRequiredWithoutSignalementNestedInput
     categorieId?: CategorieUpdateOneRequiredWithoutSignalementNestedInput
     communeid?: CommuneUpdateOneRequiredWithoutSignalementNestedInput
+    votes?: VoteUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentUncheckedUpdateWithoutAssignationInput = {
@@ -9729,10 +14680,197 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     user?: StringFieldUpdateOperationsInput | string
     commune?: StringFieldUpdateOperationsInput | string
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
+    votes?: VoteUncheckedUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUncheckedUpdateOneWithoutSignalementNestedInput
+  }
+
+  export type UserCreateWithoutVotesInput = {
+    id?: string
+    first_name: string
+    last_name: string
+    email: string
+    tel: string
+    password: string
+    isActive?: boolean
+    role?: $Enums.role
+    profil_picture?: string | null
+    otpTpken?: string | null
+    cree_le?: Date | string
+    mod_le?: Date | string
+    commune: CommuneCreateNestedOneWithoutUserInput
+    signalement?: SignalemmentCreateNestedManyWithoutUderIdInput
+    assignation?: AssignationCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutVotesInput = {
+    id?: string
+    first_name: string
+    last_name: string
+    email: string
+    tel: string
+    password: string
+    isActive?: boolean
+    role?: $Enums.role
+    profil_picture?: string | null
+    otpTpken?: string | null
+    cree_le?: Date | string
+    mod_le?: Date | string
+    communeId: string
+    signalement?: SignalemmentUncheckedCreateNestedManyWithoutUderIdInput
+    assignation?: AssignationUncheckedCreateNestedManyWithoutUserInput
+    rejets?: SignalementRejetUncheckedCreateNestedManyWithoutUserInput
+    avertissements?: AvertissementRejetUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutVotesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutVotesInput, UserUncheckedCreateWithoutVotesInput>
+  }
+
+  export type SignalemmentCreateWithoutVotesInput = {
+    id?: string
+    description: string
+    lieu?: string | null
+    image?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.status
+    motif?: string | null
+    creer_le?: Date | string
+    mod_lw?: Date | string
+    UderId: UserCreateNestedOneWithoutSignalementInput
+    categorieId: CategorieCreateNestedOneWithoutSignalementInput
+    communeid: CommuneCreateNestedOneWithoutSignalementInput
+    assignation?: AssignationCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetCreateNestedOneWithoutSignalementInput
+  }
+
+  export type SignalemmentUncheckedCreateWithoutVotesInput = {
+    id?: string
+    description: string
+    lieu?: string | null
+    categorie: string
+    image?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.status
+    motif?: string | null
+    user: string
+    commune: string
+    creer_le?: Date | string
+    mod_lw?: Date | string
+    assignation?: AssignationUncheckedCreateNestedManyWithoutSignalementInput
+    rejet?: SignalementRejetUncheckedCreateNestedOneWithoutSignalementInput
+  }
+
+  export type SignalemmentCreateOrConnectWithoutVotesInput = {
+    where: SignalemmentWhereUniqueInput
+    create: XOR<SignalemmentCreateWithoutVotesInput, SignalemmentUncheckedCreateWithoutVotesInput>
+  }
+
+  export type UserUpsertWithoutVotesInput = {
+    update: XOR<UserUpdateWithoutVotesInput, UserUncheckedUpdateWithoutVotesInput>
+    create: XOR<UserCreateWithoutVotesInput, UserUncheckedCreateWithoutVotesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutVotesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutVotesInput, UserUncheckedUpdateWithoutVotesInput>
+  }
+
+  export type UserUpdateWithoutVotesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    first_name?: StringFieldUpdateOperationsInput | string
+    last_name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tel?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumroleFieldUpdateOperationsInput | $Enums.role
+    profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
+    signalement?: SignalemmentUpdateManyWithoutUderIdNestedInput
+    assignation?: AssignationUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutVotesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    first_name?: StringFieldUpdateOperationsInput | string
+    last_name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tel?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumroleFieldUpdateOperationsInput | $Enums.role
+    profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    communeId?: StringFieldUpdateOperationsInput | string
+    signalement?: SignalemmentUncheckedUpdateManyWithoutUderIdNestedInput
+    assignation?: AssignationUncheckedUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUncheckedUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type SignalemmentUpsertWithoutVotesInput = {
+    update: XOR<SignalemmentUpdateWithoutVotesInput, SignalemmentUncheckedUpdateWithoutVotesInput>
+    create: XOR<SignalemmentCreateWithoutVotesInput, SignalemmentUncheckedCreateWithoutVotesInput>
+    where?: SignalemmentWhereInput
+  }
+
+  export type SignalemmentUpdateToOneWithWhereWithoutVotesInput = {
+    where?: SignalemmentWhereInput
+    data: XOR<SignalemmentUpdateWithoutVotesInput, SignalemmentUncheckedUpdateWithoutVotesInput>
+  }
+
+  export type SignalemmentUpdateWithoutVotesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableIntFieldUpdateOperationsInput | number | null
+    longitude?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
+    UderId?: UserUpdateOneRequiredWithoutSignalementNestedInput
+    categorieId?: CategorieUpdateOneRequiredWithoutSignalementNestedInput
+    communeid?: CommuneUpdateOneRequiredWithoutSignalementNestedInput
+    assignation?: AssignationUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUpdateOneWithoutSignalementNestedInput
+  }
+
+  export type SignalemmentUncheckedUpdateWithoutVotesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    lieu?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie?: StringFieldUpdateOperationsInput | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableIntFieldUpdateOperationsInput | number | null
+    longitude?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    user?: StringFieldUpdateOperationsInput | string
+    commune?: StringFieldUpdateOperationsInput | string
+    creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
+    mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignation?: AssignationUncheckedUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUncheckedUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentCreateManyUderIdInput = {
@@ -9744,6 +14882,7 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     commune: string
     creer_le?: Date | string
     mod_lw?: Date | string
@@ -9756,6 +14895,22 @@ export namespace Prisma {
     mod_le?: Date | string
   }
 
+  export type VoteCreateManyUserInput = {
+    signalementId: string
+    vote: boolean
+    dateVote?: Date | string
+  }
+
+  export type SignalementRejetCreateManyUserInput = {
+    signalementId: string
+    rejeteLe?: Date | string
+  }
+
+  export type AvertissementRejetCreateManyUserInput = {
+    jour: string
+    creeLe?: Date | string
+  }
+
   export type SignalemmentUpdateWithoutUderIdInput = {
     id?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -9764,11 +14919,14 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
     categorieId?: CategorieUpdateOneRequiredWithoutSignalementNestedInput
     communeid?: CommuneUpdateOneRequiredWithoutSignalementNestedInput
     assignation?: AssignationUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentUncheckedUpdateWithoutUderIdInput = {
@@ -9780,10 +14938,13 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     commune?: StringFieldUpdateOperationsInput | string
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
     assignation?: AssignationUncheckedUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUncheckedUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentUncheckedUpdateManyWithoutUderIdInput = {
@@ -9795,6 +14956,7 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     commune?: StringFieldUpdateOperationsInput | string
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9821,6 +14983,54 @@ export namespace Prisma {
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type VoteUpdateWithoutUserInput = {
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+    signalement?: SignalemmentUpdateOneRequiredWithoutVotesNestedInput
+  }
+
+  export type VoteUncheckedUpdateWithoutUserInput = {
+    signalementId?: StringFieldUpdateOperationsInput | string
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VoteUncheckedUpdateManyWithoutUserInput = {
+    signalementId?: StringFieldUpdateOperationsInput | string
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SignalementRejetUpdateWithoutUserInput = {
+    rejeteLe?: DateTimeFieldUpdateOperationsInput | Date | string
+    signalement?: SignalemmentUpdateOneRequiredWithoutRejetNestedInput
+  }
+
+  export type SignalementRejetUncheckedUpdateWithoutUserInput = {
+    signalementId?: StringFieldUpdateOperationsInput | string
+    rejeteLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SignalementRejetUncheckedUpdateManyWithoutUserInput = {
+    signalementId?: StringFieldUpdateOperationsInput | string
+    rejeteLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvertissementRejetUpdateWithoutUserInput = {
+    jour?: StringFieldUpdateOperationsInput | string
+    creeLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvertissementRejetUncheckedUpdateWithoutUserInput = {
+    jour?: StringFieldUpdateOperationsInput | string
+    creeLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvertissementRejetUncheckedUpdateManyWithoutUserInput = {
+    jour?: StringFieldUpdateOperationsInput | string
+    creeLe?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SignalemmentCreateManyCommuneidInput = {
     id?: string
     description: string
@@ -9830,6 +15040,7 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     user: string
     creer_le?: Date | string
     mod_lw?: Date | string
@@ -9842,6 +15053,7 @@ export namespace Prisma {
     email: string
     tel: string
     password: string
+    isActive?: boolean
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
@@ -9857,11 +15069,14 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
     UderId?: UserUpdateOneRequiredWithoutSignalementNestedInput
     categorieId?: CategorieUpdateOneRequiredWithoutSignalementNestedInput
     assignation?: AssignationUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentUncheckedUpdateWithoutCommuneidInput = {
@@ -9873,10 +15088,13 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     user?: StringFieldUpdateOperationsInput | string
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
     assignation?: AssignationUncheckedUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUncheckedUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentUncheckedUpdateManyWithoutCommuneidInput = {
@@ -9888,6 +15106,7 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     user?: StringFieldUpdateOperationsInput | string
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9900,6 +15119,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9907,6 +15127,9 @@ export namespace Prisma {
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     signalement?: SignalemmentUpdateManyWithoutUderIdNestedInput
     assignation?: AssignationUpdateManyWithoutUserNestedInput
+    votes?: VoteUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommuneInput = {
@@ -9916,6 +15139,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9923,6 +15147,9 @@ export namespace Prisma {
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     signalement?: SignalemmentUncheckedUpdateManyWithoutUderIdNestedInput
     assignation?: AssignationUncheckedUpdateManyWithoutUserNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutUserNestedInput
+    rejets?: SignalementRejetUncheckedUpdateManyWithoutUserNestedInput
+    avertissements?: AvertissementRejetUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutCommuneInput = {
@@ -9932,6 +15159,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     tel?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
@@ -9944,6 +15172,12 @@ export namespace Prisma {
     createdBy: string
     creer_le?: Date | string
     mod_le?: Date | string
+  }
+
+  export type VoteCreateManySignalementInput = {
+    userId: string
+    vote: boolean
+    dateVote?: Date | string
   }
 
   export type AssignationUpdateWithoutSignalementInput = {
@@ -9967,6 +15201,24 @@ export namespace Prisma {
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type VoteUpdateWithoutSignalementInput = {
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutVotesNestedInput
+  }
+
+  export type VoteUncheckedUpdateWithoutSignalementInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VoteUncheckedUpdateManyWithoutSignalementInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    vote?: BoolFieldUpdateOperationsInput | boolean
+    dateVote?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SignalemmentCreateManyCategorieIdInput = {
     id?: string
     description: string
@@ -9975,6 +15227,7 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
+    motif?: string | null
     user: string
     commune: string
     creer_le?: Date | string
@@ -9989,11 +15242,14 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
     UderId?: UserUpdateOneRequiredWithoutSignalementNestedInput
     communeid?: CommuneUpdateOneRequiredWithoutSignalementNestedInput
     assignation?: AssignationUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentUncheckedUpdateWithoutCategorieIdInput = {
@@ -10004,11 +15260,14 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     user?: StringFieldUpdateOperationsInput | string
     commune?: StringFieldUpdateOperationsInput | string
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_lw?: DateTimeFieldUpdateOperationsInput | Date | string
     assignation?: AssignationUncheckedUpdateManyWithoutSignalementNestedInput
+    votes?: VoteUncheckedUpdateManyWithoutSignalementNestedInput
+    rejet?: SignalementRejetUncheckedUpdateOneWithoutSignalementNestedInput
   }
 
   export type SignalemmentUncheckedUpdateManyWithoutCategorieIdInput = {
@@ -10019,6 +15278,7 @@ export namespace Prisma {
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
     user?: StringFieldUpdateOperationsInput | string
     commune?: StringFieldUpdateOperationsInput | string
     creer_le?: DateTimeFieldUpdateOperationsInput | Date | string

@@ -2,6 +2,7 @@ import z from "zod";
 
 export const SchemaSigna = z.object({
   description: z.string().min(4),
+  motif: z.string().trim().min(1).optional(),
   categorie: z.string(),
   lieu: z.string().min(1),
   image: z.string("imge absente").optional(),

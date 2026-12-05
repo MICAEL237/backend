@@ -9,4 +9,16 @@ export class ModelCommune {
         console.log("problemeListCommune", error)
     }
   }
+
+
+   static async readListId(id: string) {
+    try {
+      const Listcommune = await prisma.commune.findFirst({
+        where: {id}
+      });
+      return Listcommune
+    } catch (error) {
+        console.log("problemeListCommune", error)
+    }
+  }
 }

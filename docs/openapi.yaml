@@ -1,0 +1,894 @@
+openapi: 3.1.0
+info:
+  title: Allô Mairie API
+  version: 1.0.0
+  description: |
+    Documentation des routes HTTP actuellement montées par le backend Allô Mairie.
+
+    **Authentification :** connectez-vous avec `POST /api/v1/auth/login`.
+    L'API renvoie un cookie `access_token` HttpOnly, utilisé pour les routes
+    protégées. Le cookie `refresh_token` est également posé à la connexion.
+    Ces cookies sont configurés `Secure` : utilisez HTTPS pour les tester dans
+    un navigateur.
+
+    Les routes d'administration et d'assignation exigent le rôle `admin`.
+servers:
+  - url: /
+    description: Même origine que le serveur API
+tags:
+  - name: Authentification
+  - name: Utilisateurs
+  - name: Communes
+  - name: Catégories
+  - name: Signalements
+  - name: Administration
+  - name: Assignations
+  - name: Votes
+paths:
+  /api/v1/auth:
+    post:
+      tags: [Authentification]
+      summary: Créer un compte citoyen
+      description: Route publique. La création utilise le rôle citoyen par défaut.
+      operationId: register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: Compte créé
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "409":
+          description: Adresse e-mail déjà utilisée
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /api/v1/auth/login:
+    post:
+      tags: [Authentification]
+      summary: Ouvrir une session
+      description: |
+        En cas de succès, la réponse inclut les jetons et pose les cookies
+        HttpOnly `access_token` et `refresh_token`.
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Connexion réussie
+          headers:
+            Set-Cookie:
+              description: Cookies HttpOnly access_token et refresh_token.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  token:
+                    type: string
+                  refreshtoken:
+                    type: string
+        "404":
+          description: Identifiants incorrects
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /api/v1/users:
+    get:
+      tags: [Utilisateurs]
+      summary: Lister les utilisateurs
+      description: Nécessite une session authentifiée.
+      operationId: listUsers
+      security:
+        - AccessTokenCookie: []
+      responses:
+        "200":
+          description: Liste des utilisateurs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  List:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/users/abusive:
+    get:
+      tags: [Utilisateurs]
+      summary: Lister les utilisateurs au seuil de signalements rejetés
+      description: |
+        Route publique. La liste retourne les noms et le nombre de signalements
+        rejetés pendant la journée calendaire en cours à Africa/Douala. À partir
+        de cinq rejets, un e-mail de prévention est envoyé une fois par jour.
+        À partir de 15 signalements distincts rejetés sur la durée du compte,
+        le compte est désactivé et un e-mail lui est envoyé.
+      operationId: listUsersAtAbuseThreshold
+      responses:
+        "200":
+          description: Utilisateurs ayant atteint au moins cinq refus aujourd'hui
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AbusiveUsersResponse"
+        "500":
+          description: Échec de la récupération de la liste publique
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/v1/users/me:
+    get:
+      tags: [Utilisateurs]
+      summary: Lire le profil connecté
+      operationId: getCurrentUser
+      security:
+        - AccessTokenCookie: []
+      responses:
+        "200":
+          description: Profil de l'utilisateur connecté
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  user:
+                    $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/votes/me:
+    get:
+      tags: [Votes]
+      summary: Lister mes votes
+      description: Retourne les votes de l'utilisateur authentifié avec leurs signalements.
+      operationId: listMyVotes
+      security:
+        - AccessTokenCookie: []
+      responses:
+        "200":
+          description: Votes de l'utilisateur connecté
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MyVotesResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "500":
+          description: Échec de la récupération des votes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/v1/users/updatepassword:
+    patch:
+      tags: [Utilisateurs]
+      summary: Modifier un mot de passe
+      description: Nécessite une session authentifiée. L'adresse e-mail identifie le compte à modifier.
+      operationId: updatePassword
+      security:
+        - AccessTokenCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Mot de passe modifié
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Utilisateur introuvable
+  /api/v1/users/updaterole:
+    patch:
+      tags: [Utilisateurs]
+      summary: Modifier le rôle d'un utilisateur
+      description: Réservé aux administrateurs.
+      operationId: updateUserRole
+      security:
+        - AccessTokenCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateRoleRequest"
+      responses:
+        "200":
+          description: Rôle modifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/users/token:
+    get:
+      tags: [Utilisateurs]
+      summary: Renouveler les jetons de session
+      description: Nécessite les cookies de session appropriés.
+      operationId: refreshToken
+      security:
+        - AccessTokenCookie: []
+      responses:
+        "200":
+          description: Valeur du cookie refresh_token renvoyée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  token:
+                    type: string
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/commune:
+    get:
+      tags: [Communes]
+      summary: Lister les communes
+      operationId: listCommunes
+      responses:
+        "200":
+          description: Liste des communes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Commune"
+  /api/v1/commune/{id}:
+    get:
+      tags: [Communes]
+      summary: Lire une commune
+      operationId: getCommune
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Commune trouvée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/Commune"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/cat:
+    get:
+      tags: [Catégories]
+      summary: Lister les catégories
+      operationId: listCategories
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: Numéro de page (taille prévue de 20 éléments).
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        "200":
+          description: Catégories retournées
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Category"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/cat/{id}:
+    get:
+      tags: [Catégories]
+      summary: Lire une catégorie
+      operationId: getCategory
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Catégorie trouvée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: "#/components/schemas/Category"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/sign:
+    get:
+      tags: [Signalements]
+      summary: Lister les signalements
+      operationId: listReports
+      responses:
+        "200":
+          description: Signalements retournés
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportListResponse"
+    post:
+      tags: [Signalements]
+      summary: Créer un signalement
+      description: Session requise. Accepte les données multipart/form-data pour joindre une image.
+      operationId: createReport
+      security:
+        - AccessTokenCookie: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/CreateReportRequest"
+      responses:
+        "201":
+          description: Signalement créé
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/sign/me:
+    get:
+      tags: [Signalements]
+      summary: Lister mes signalements
+      operationId: listMyReports
+      security:
+        - AccessTokenCookie: []
+      responses:
+        "200":
+          $ref: "#/components/responses/ReportList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/sign/time:
+    get:
+      tags: [Signalements]
+      summary: Lister les signalements par date
+      description: Retourne les signalements du plus récent au plus ancien.
+      operationId: listReportsByTime
+      responses:
+        "200":
+          $ref: "#/components/responses/ReportList"
+  /api/v1/sign/cat/{categorie}:
+    get:
+      tags: [Signalements]
+      summary: Filtrer les signalements par catégorie
+      operationId: listReportsByCategory
+      parameters:
+        - name: categorie
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/ReportList"
+  /api/v1/sign/status/{status}:
+    get:
+      tags: [Signalements]
+      summary: Filtrer les signalements par statut
+      operationId: listReportsByStatus
+      parameters:
+        - name: status
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/ReportStatus"
+      responses:
+        "200":
+          $ref: "#/components/responses/ReportList"
+  /api/v1/sign/commune/{communeId}:
+    get:
+      tags: [Signalements]
+      summary: Lister les signalements d'une commune
+      operationId: listReportsByCommune
+      parameters:
+        - name: communeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/ReportList"
+  /api/v1/sign/{id}:
+    get:
+      tags: [Signalements]
+      summary: Lire un signalement
+      operationId: getReport
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Signalement trouvé
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Signalements]
+      summary: Modifier le statut d'un signalement
+      description: Réservé aux administrateurs.
+      operationId: updateReportStatus
+      security:
+        - AccessTokenCookie: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  $ref: "#/components/schemas/ReportStatus"
+                motif:
+                  type: string
+                  minLength: 1
+                  description: Obligatoire si status vaut refusé.
+      responses:
+        "200":
+          $ref: "#/components/responses/Report"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/admin:
+    get:
+      tags: [Administration]
+      summary: Lister les utilisateurs et agents de ma commune
+      description: Réservé aux administrateurs. La commune est déduite du compte connecté.
+      operationId: getAdminUsers
+      security:
+        - AccessTokenCookie: []
+      responses:
+        "200":
+          description: Utilisateurs et agents de la commune
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  user:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/User"
+                  agent:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/assigner:
+    post:
+      tags: [Assignations]
+      summary: Affecter un signalement à un agent
+      description: Réservé aux administrateurs. L'auteur de l'affectation est déterminé depuis la session.
+      operationId: createAssignment
+      security:
+        - AccessTokenCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAssignmentRequest"
+      responses:
+        "201":
+          description: Signalement affecté
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/assigner/commune/{communeId}:
+    get:
+      tags: [Assignations]
+      summary: Lister les agents et leurs signalements affectés pour une commune
+      description: Réservé aux administrateurs.
+      operationId: listAssignmentsByCommune
+      security:
+        - AccessTokenCookie: []
+      parameters:
+        - name: communeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Agents municipaux et signalements affectés
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  commune:
+                    $ref: "#/components/schemas/CommuneAssignments"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    AccessTokenCookie:
+      type: apiKey
+      in: cookie
+      name: access_token
+      description: Cookie HttpOnly défini par la route de connexion.
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: Requête invalide ou champs manquants
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unauthorized:
+      description: Authentification requise ou invalide
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Forbidden:
+      description: Rôle admin requis
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: Ressource introuvable
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ReportList:
+      description: Signalements retournés
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ReportListResponse"
+    Report:
+      description: Signalement retourné
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ReportResponse"
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [first_name, last_name, communeId, password, email, tel]
+      properties:
+        first_name:
+          type: string
+          maxLength: 155
+        last_name:
+          type: string
+          maxLength: 255
+        communeId:
+          type: string
+        password:
+          type: string
+          format: password
+          minLength: 8
+        email:
+          type: string
+          format: email
+        tel:
+          type: string
+          minLength: 9
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+          minLength: 8
+    UpdateRoleRequest:
+      type: object
+      required: [email, role]
+      properties:
+        email:
+          type: string
+          format: email
+        role:
+          $ref: "#/components/schemas/UserRole"
+    UserRole:
+      type: string
+      enum: [citoyen, agent_municipale, admin]
+    ReportStatus:
+      type: string
+      enum: [reçus, en_cours, refusé, resolus]
+    CreateReportRequest:
+      type: object
+      required: [description, categorie, lieu, commune]
+      properties:
+        description:
+          type: string
+          minLength: 4
+        categorie:
+          type: string
+          description: Identifiant de catégorie.
+        lieu:
+          type: string
+          minLength: 1
+        commune:
+          type: string
+          description: Identifiant de commune.
+        image:
+          type: string
+          format: binary
+          description: Image téléversée sous le champ multipart `image`.
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+        motif:
+          type: string
+          minLength: 1
+    CreateAssignmentRequest:
+      type: object
+      required: [userId, signalementId]
+      properties:
+        userId:
+          type: string
+          description: Identifiant de l'agent municipal.
+        signalementId:
+          type: string
+    Commune:
+      type: object
+      properties:
+        id:
+          type: string
+        nom:
+          type: string
+        nom_ville:
+          type: string
+        population:
+          type: [integer, "null"]
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+        nom:
+          type: string
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+          format: email
+        tel:
+          type: string
+        role:
+          $ref: "#/components/schemas/UserRole"
+        communeId:
+          type: string
+    Report:
+      type: object
+      properties:
+        id:
+          type: string
+        description:
+          type: string
+        lieu:
+          type: [string, "null"]
+        categorie:
+          type: string
+        image:
+          type: [string, "null"]
+        latitude:
+          type: [integer, "null"]
+        longitude:
+          type: [integer, "null"]
+        status:
+          $ref: "#/components/schemas/ReportStatus"
+        motif:
+          type: [string, "null"]
+        user:
+          type: string
+        commune:
+          type: string
+        creer_le:
+          type: string
+          format: date-time
+    ReportListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Report"
+    ReportResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          $ref: "#/components/schemas/Report"
+    AbusiveUsersResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              first_name:
+                type: string
+              last_name:
+                type: string
+              rejectedCount:
+                type: integer
+                minimum: 5
+    MyVotesResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              signalementId:
+                type: string
+              vote:
+                type: boolean
+              dateVote:
+                type: string
+                format: date-time
+              signalement:
+                type: object
+                properties:
+                  description:
+                    type: string
+                  status:
+                    $ref: "#/components/schemas/ReportStatus"
+                  creer_le:
+                    type: string
+                    format: date-time
+    CommuneAssignments:
+      type: object
+      properties:
+        id:
+          type: string
+        nom:
+          type: string
+        agents:
+          type: array
+          items:
+            allOf:
+              - $ref: "#/components/schemas/User"
+              - type: object
+                properties:
+                  signalements:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: "#/components/schemas/Report"
+                        - type: object
+                          properties:
+                            affecteLe:
+                              type: string
+                              format: date-time
+                            affectePar:
+                              type: string
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+    MessageResponse:
+      allOf:
+        - $ref: "#/components/schemas/SuccessResponse"
+        - type: object
+          properties:
+            message:
+              type: string
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string

@@ -35,6 +35,19 @@ export class AuthControllers {
       .json({ success: false, message: "Aucun utilisateur" });
   }
 
+  static async ListAbusiveUsers(req: Request, res: Response) {
+    try {
+      const users = await ModelAuth.ListAbusiveUsersForToday();
+      return res.status(200).json({ success: true, data: users });
+    } catch (error) {
+      console.error("AuthControllers.ListAbusiveUsers", error);
+      return res.status(500).json({
+        success: false,
+        message: "Échec de la récupération de la liste publique",
+      });
+    }
+  }
+
   static async Login(req: Request, res: Response) {
     let token;
     try {

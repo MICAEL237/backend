@@ -34,6 +34,7 @@ export class signalementControlleur {
       lieu: body.lieu,
       categorie: body.categorie,
       image: chemin,
+      motif: body.motif,
       status: body.status,
       user: idUser,
       commune: body.commune,
@@ -160,16 +161,33 @@ export class signalementControlleur {
   static async UpdateStatus(req: Request, res: Response){
     const Id = req.params.id
     const status = req.body.status
+    const motif = req.body.motif
 
     if(!Id || Array.isArray(Id) || !status){
       return res.status(400).json({success: false, message: "mauvaise donnee"})
     }
-    const resuslt = await ServiceSignalemment.UpdateStatus(Id, status)
-    if(!resuslt){
-      return res.status(400).json({success:false, message: "echec updtae"})
+    if (
+      (status === "refusé" || status === "rejetter") &&
+      (typeof motif !== "string" || !motif.trim())
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Le motif est obligatoire pour rejeter un signalement",
+      })
     }
+    if (motif !== undefined && typeof motif !== "string") {
+      return res.status(400).json({success: false, message: "motif invalide"})
+    }
+    try {
+      const resuslt = await ServiceSignalemment.UpdateStatus(Id, status, motif)
+      if(!resuslt){
+        return res.status(400).json({success:false, message: "echec updtae"})
+      }
 
-
-    return res.status(200).json({success: true, data: resuslt})
+      return res.status(200).json({success: true, data: resuslt})
+    } catch (error) {
+      console.error("signalementControlleur.UpdateStatus", error)
+      return res.status(500).json({success:false, message: "echec updtae"})
+    }
 }
 }

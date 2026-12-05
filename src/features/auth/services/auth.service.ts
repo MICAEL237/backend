@@ -8,6 +8,53 @@ import CreateRefreshToken from "../utils/auth.refresh.token";
 import sendMail from "../../../providers/resend/send.mail";
 
 export class ServiceAuth {
+  static async EnforceExistingAbuseThresholds() {
+    const users = await ModelAuth.DeactivateUsersAtRejectionThreshold();
+
+    for (const user of users) {
+      const message = `<!DOCTYPE html>
+<html lang="fr">
+<body style="font-family:Arial,sans-serif;color:#0f172a;">
+  <h1>Allô Mairie</h1>
+  <p>Bonjour,</p>
+  <p>Votre compte a été désactivé après l’enregistrement de 15 signalements rejetés.</p>
+  <p>Ce nombre atteint le seuil prévu pour les signalements abusifs par le règlement.</p>
+  <p>Si vous pensez qu’il s’agit d’une erreur, veuillez contacter le support de votre mairie.</p>
+</body>
+</html>`;
+
+      try {
+        await sendMail(user.email, "Désactivation de votre compte", message);
+      } catch (error) {
+        console.error("ServiceAuth.EnforceExistingAbuseThresholds", error);
+      }
+    }
+
+    const warningEmails = await ModelAuth.RecordWarningsForUsersAtDailyThreshold();
+    for (const email of warningEmails) {
+      const message = `<!DOCTYPE html>
+<html lang="fr">
+<body style="font-family:Arial,sans-serif;color:#0f172a;">
+  <h1>Allô Mairie</h1>
+  <p>Bonjour,</p>
+  <p>Au moins cinq de vos signalements ont été rejetés aujourd’hui.</p>
+  <p>Avant d’envoyer un nouveau signalement, vérifiez qu’il décrit un problème réel, complet et relevant de votre commune.</p>
+  <p>La répétition de signalements rejetés peut entraîner la désactivation de votre compte.</p>
+</body>
+</html>`;
+
+      try {
+        await sendMail(
+          email,
+          "Information de prévention concernant vos signalements",
+          message,
+        );
+      } catch (error) {
+        console.error("ServiceAuth.EnforceExistingAbuseThresholds warning", error);
+      }
+    }
+  }
+
   static async create(data: RegisterType) {
     const user = await ExistingUser(data.email);
     // const usertoken = crypto.randomBytes(192).toString("hex")
@@ -38,7 +85,7 @@ export class ServiceAuth {
     try {
       const user = await ExistingUser(data.email);
       const password = await ModelAuth.selctPasword(data.email);
-      if (!password?.password) return;
+      if (!password?.password || !user?.isActive) return;
 
       if (user) {
         const VerifyPassword = await bcrypt.compare(

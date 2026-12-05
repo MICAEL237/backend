@@ -1,15 +1,81 @@
 import sendMail from "../../../providers/resend/send.mail";
+import { DAILY_REJECTION_THRESHOLD } from "../../../config/abuse-thresholds";
+import { status as SignalementStatus } from "../../../../generated/prisma";
 import { ModelAuth } from "../../auth/models/auth.model";
 import { ModelSignalemment } from "../models/models.signalement";
 // import { TypeSigna } from "../schemas/schema.signalemment";
 
 export class ServiceSignalemment {
-  static async UpdateStatus(Id: string, status: string) {
-    const liste = ["reçus", "en_cours", "rejetter", "resolus"];
+  static async UpdateStatus(Id: string, status: string, motif?: string) {
+    const estRejet = status === "refusé" || status === "rejetter";
+    let statutEnregistre: SignalementStatus;
 
-    if (liste.includes(status)) {
-      const update = await ModelSignalemment.UpdateStatus(Id, status);
-      if (update) {
+    switch (status) {
+      case "reçus":
+        statutEnregistre = SignalementStatus.reçus;
+        break;
+      case "en_cours":
+        statutEnregistre = SignalementStatus.en_cours;
+        break;
+      case "refusé":
+      case "rejetter":
+        statutEnregistre = SignalementStatus.refusé;
+        break;
+      case "resolus":
+        statutEnregistre = SignalementStatus.resolus;
+        break;
+      default:
+        return;
+    }
+
+    if (estRejet && !motif?.trim()) {
+      return;
+    }
+
+    const result = await ModelSignalemment.UpdateStatus(
+      Id,
+      statutEnregistre,
+      motif?.trim(),
+    );
+    if (!result) {
+      return;
+    }
+
+    const update = result.signalement;
+    if (result.warningUser) {
+      const message = `<!DOCTYPE html>
+<html lang="fr">
+<body style="font-family:Arial,sans-serif;color:#0f172a;">
+  <h1>Allô Mairie</h1>
+  <p>Bonjour,</p>
+  <p>Au moins ${DAILY_REJECTION_THRESHOLD} de vos signalements ont été rejetés aujourd’hui.</p>
+  <p>Avant d’envoyer un nouveau signalement, vérifiez qu’il décrit un problème réel, complet et relevant de votre commune.</p>
+  <p>La répétition de signalements rejetés peut entraîner la désactivation de votre compte.</p>
+</body>
+</html>`;
+      await sendMail(
+        result.warningUser.email,
+        "Information de prévention concernant vos signalements",
+        message,
+      );
+    }
+
+    if (result.deactivatedUser) {
+      const { email } = result.deactivatedUser;
+      const message = `<!DOCTYPE html>
+<html lang="fr">
+<body style="font-family:Arial,sans-serif;color:#0f172a;">
+  <h1>Allô Mairie</h1>
+  <p>Bonjour,</p>
+  <p>Votre compte a été désactivé après l’enregistrement de 15 signalements rejetés.</p>
+  <p>Ce nombre atteint le seuil prévu pour les signalements abusifs par le règlement.</p>
+  <p>Si vous pensez qu’il s’agit d’une erreur, veuillez contacter le support de votre mairie.</p>
+</body>
+</html>`;
+      await sendMail(email, "Désactivation de votre compte", message);
+    }
+
+    if (update) {
         const users = await ModelAuth.list();
         console.log(users);
         if (users) {
@@ -105,10 +171,7 @@ export class ServiceSignalemment {
             sendMail(user.email, "Allo Mairie Action", message);
           }
         }
-      }
-      return update;
     }
-
-    console.log("echec");
+    return update;
   }
 }

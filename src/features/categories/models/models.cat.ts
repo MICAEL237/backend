@@ -7,4 +7,12 @@ export  class ModelCategorie{
         })
         return read
     }
+
+       static async readId (id: string){
+        const read = await prisma.categorie.findFirst({
+            where: {id},
+            orderBy: {nom: "asc"}
+        })
+        return read
+    }
 }

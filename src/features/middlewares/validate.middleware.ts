@@ -18,6 +18,20 @@ export const VerifySchema = (schema: ZodType) =>{
 
 }
 
+export const VerifyParamsSchema = (schema: ZodType) => {
+    const middleware = (req: Request, res: Response, next: NextFunction) => {
+        const resultat = schema.safeParse(req.params)
+
+        if(!resultat.success){
+            return res.status(400).json({success: false, message: "inofrmation non valide ...", error: resultat.error.message})
+        }
+
+        next()
+    }
+
+    return middleware
+}
+
 
 
 

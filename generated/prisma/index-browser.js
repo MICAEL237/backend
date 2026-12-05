@@ -127,6 +127,7 @@ exports.Prisma.UserScalarFieldEnum = {
   email: 'email',
   tel: 'tel',
   password: 'password',
+  isActive: 'isActive',
   role: 'role',
   profil_picture: 'profil_picture',
   otpTpken: 'otpTpken',
@@ -153,10 +154,23 @@ exports.Prisma.SignalemmentScalarFieldEnum = {
   latitude: 'latitude',
   longitude: 'longitude',
   status: 'status',
+  motif: 'motif',
   user: 'user',
   commune: 'commune',
   creer_le: 'creer_le',
   mod_lw: 'mod_lw'
+};
+
+exports.Prisma.SignalementRejetScalarFieldEnum = {
+  signalementId: 'signalementId',
+  userId: 'userId',
+  rejeteLe: 'rejeteLe'
+};
+
+exports.Prisma.AvertissementRejetScalarFieldEnum = {
+  userId: 'userId',
+  jour: 'jour',
+  creeLe: 'creeLe'
 };
 
 exports.Prisma.CategorieScalarFieldEnum = {
@@ -170,6 +184,13 @@ exports.Prisma.AssignationScalarFieldEnum = {
   createdBy: 'createdBy',
   creer_le: 'creer_le',
   mod_le: 'mod_le'
+};
+
+exports.Prisma.VoteScalarFieldEnum = {
+  userId: 'userId',
+  signalementId: 'signalementId',
+  vote: 'vote',
+  dateVote: 'dateVote'
 };
 
 exports.Prisma.SortOrder = {
@@ -195,7 +216,7 @@ exports.role = exports.$Enums.role = {
 exports.status = exports.$Enums.status = {
   reçus: 'reçus',
   en_cours: 'en_cours',
-  rejetter: 'rejetter',
+  refusé: 'refusé',
   resolus: 'resolus'
 };
 
@@ -203,8 +224,11 @@ exports.Prisma.ModelName = {
   User: 'User',
   Commune: 'Commune',
   Signalemment: 'Signalemment',
+  SignalementRejet: 'SignalementRejet',
+  AvertissementRejet: 'AvertissementRejet',
   Categorie: 'Categorie',
-  Assignation: 'Assignation'
+  Assignation: 'Assignation',
+  Vote: 'Vote'
 };
 
 /**

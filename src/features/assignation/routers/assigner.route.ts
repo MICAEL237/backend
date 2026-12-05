@@ -5,5 +5,9 @@ import { assignerSchema, assignerVerriy } from "../schemas/assigner.schema";
 
 const assignationRoute = Router()
 
+assignationRoute.get(
+  "/commune/:communeId",
+  ControllerAdiignation.ReadAgentsByCommune,
+)
 assignationRoute.post("/",VerifySchema(assignerVerriy) , ControllerAdiignation.Create)
 export default assignationRoute

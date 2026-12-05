@@ -4,7 +4,7 @@ import { Resend } from "resend";
 dotenv.config();
 
 const sendMail = async (email: string, subject: string, message: string) => {
-  const MAIL_FROM = "Localhost <resend@leleblaise.com>";
+  const MAIL_FROM = "Allo Mairie <resend@leleblaise.com>";
 
   const KEY = process.env.RESEND_API_KEY;
   const resend = new Resend(KEY);
