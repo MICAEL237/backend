@@ -2,10 +2,33 @@ import sendMail from "../../../providers/resend/send.mail";
 import { ModelAuth } from "../../auth/models/auth.model";
 import { ModelAssignation } from "../models/assigner.sign";
 import { assignerType } from "../schemas/assigner.schema";
+import {
+  paginationMetadata,
+  type PaginationParams,
+} from "../../../config/pagination";
 
 export class ServiceAssignation {
-  static async ReadAgentsByCommune(communeId: string) {
-    const commune = await ModelAssignation.ReadAgentsByCommune(communeId);
+  static async ReadByAgent(userId: string, pagination: PaginationParams) {
+    const result = await ModelAssignation.ReadByAgent(userId, pagination);
+
+    return {
+      data: result.data.map(({ signalement, creer_le, createdBy }) => ({
+        ...signalement,
+        affecteLe: creer_le,
+        affectePar: createdBy,
+      })),
+      total: result.total,
+    };
+  }
+
+  static async ReadAgentsByCommune(
+    communeId: string,
+    pagination: PaginationParams,
+  ) {
+    const commune = await ModelAssignation.ReadAgentsByCommune(
+      communeId,
+      pagination,
+    );
 
     if (!commune) {
       return null;
@@ -14,26 +37,26 @@ export class ServiceAssignation {
     return {
       id: commune.id,
       nom: commune.nom,
-      agents: commune.user.map(({ assignation, ...agent }) => ({
+      agents: commune.agents.map(({ assignation, totalSignalements, ...agent }) => ({
         ...agent,
         signalements: assignation.map(({ signalement, creer_le, createdBy }) => ({
           ...signalement,
           affecteLe: creer_le,
           affectePar: createdBy,
         })),
+        signalementsPagination: paginationMetadata(
+          pagination,
+          totalSignalements,
+        ),
       })),
+      pagination: paginationMetadata(pagination, commune.totalAgents),
     };
   }
 
   static async Create(data: assignerType) {
-    try {
-      const create = await ModelAssignation.Create(data);
-      if (!create) {
-        console.log("service assignation");
-        return undefined;
-      }
-      const user = await ModelAuth.User(create.userId);
-      if (user || user.role === "agent_municipale") {
+    const create = await ModelAssignation.Create(data);
+    const user = await ModelAuth.User(create.userId);
+    if (user?.role === "agent_municipale") {
         const message = `<!DOCTYPE html>
             <html lang="fr">
             <head>
@@ -120,16 +143,11 @@ export class ServiceAssignation {
       </body>
       </html>`;
 
-        sendMail(user.email, "Allo Mairie Action", message);
-        return create
-
-      }
-
-      const deletes = await ModelAssignation.Delete(create?.userId!, create?.signalementId!) 
-      return deletes
-
-    } catch (error) {
-      console.log("service assignation", error);
+      await sendMail(user.email, "Allo Mairie Action", message);
+      return create;
     }
+
+    await ModelAssignation.Delete(create.userId, create.signalementId);
+    return undefined;
   }
 }

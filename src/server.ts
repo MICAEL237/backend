@@ -1,35 +1,27 @@
-import dotenv, { config } from 'dotenv'
+import dotenv from 'dotenv'
 import prisma from './config/prisma'
 import app from '../src/app'
 import { ServiceAuth } from './features/auth/services/auth.service'
 dotenv.config()
 
 
-const PORT = process.env.PORT || 3000
+const PORT = process.env.PORT || 5500
 
 
 
-const start =  async () =>{
-try {
-        await prisma.$connect()
-    console.log('BD connecter')
-
-    app.listen(PORT, () => {
-    console.log(`application demarrer sur http://localhost:${PORT}`)
-    void ServiceAuth.EnforceExistingAbuseThresholds().catch((error) => {
-        console.error("Vérification initiale des seuils de signalements échouée", error)
-    })
-})
-} catch (error) {
-    console.log('erreur de connexion')
-    console.log(error)
-    
+const start = async () => {
+  await prisma.$connect();
+  await ServiceAuth.CleanupExpiredPasswordOtps();
+  const otpCleanupInterval = setInterval(() => {
+    void ServiceAuth.CleanupExpiredPasswordOtps().catch((error: unknown) => {
+      console.error("Échec du nettoyage des codes OTP expirés", error);
+    });
+  }, 60 * 1000);
+  otpCleanupInterval.unref();
+  app.listen(PORT, () => {
+    void ServiceAuth.EnforceExistingAbuseThresholds();
+  });
 }
 
-}
-
-start()
-
-
-
+void start();
 

@@ -7,7 +7,10 @@ export const TYPE_FILE: Record<string, string> = {
     "image/webp": ".webp",
     "image/png": ".png",
     "image/jpg": ".jpg",
-    "image/jpeg": ".jpeg"
+    "image/jpeg": ".jpeg",
+    "video/mp4": ".mp4",
+    "video/quicktime": ".mov",
+    "video/webm": ".webm",
 }
 
 

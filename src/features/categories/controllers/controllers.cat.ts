@@ -1,22 +1,29 @@
 import { Request, Response } from "express";
 import { ModelCategorie } from "../models/models.cat";
+import { paginationMetadata, parsePagination } from "../../../config/pagination";
 
 export class ControllerCategorie {
   static async read(req: Request, res: Response) {
-    const read = await ModelCategorie.read();
-    const page = Number(req.query.page);
-    const Limit = 20;
+    const pagination = parsePagination(req.query);
+    if (!pagination) {
+      return res.status(400).json({
+        success: false,
+        message: "Paramètres de pagination invalides",
+      });
+    }
 
-    if (!read) {
+    const result = await ModelCategorie.read(pagination);
+    if (!result) {
       return res
         .status(404)
         .json({ success: false, message: "pas de categorie trouver" });
     }
 
-    const Offset = (page - 1) * Limit;
-
-    const data = read.slice(Offset, Limit);
-    return res.status(200).json({success:true, data: data})
+    return res.status(200).json({
+      success: true,
+      data: result.data,
+      pagination: paginationMetadata(pagination, result.total),
+    });
   }
 
 

@@ -2,7 +2,7 @@ import { Router } from "express";
 import { signalementControlleur } from "../controllers/signalemment.controllers";
 import { VerifySchema } from "../../middlewares/validate.middleware";
 import { SchemaSigna } from "../schemas/schema.signalemment";
-import { SIGN_MULTER } from "../../../config/multers/multer.sign";
+import { UploadSignalementFiles } from "../../../config/multers/multer.sign";
 import { VerifyRoleadmin, VerrifyUser } from "../../middlewares/auth-middleware";
 
 const signRouter = Router();
@@ -10,7 +10,7 @@ const signRouter = Router();
 signRouter.post(
   "/",
   VerrifyUser,
-  SIGN_MULTER.single("image"),
+  UploadSignalementFiles,
   VerifySchema(SchemaSigna),
   signalementControlleur.create,
 );

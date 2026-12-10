@@ -1,24 +1,23 @@
 import prisma from "../../../config/prisma";
+import type { PaginationParams } from "../../../config/pagination";
 
 export class ModelCommune {
-  static async readList() {
-    try {
-      const Listcommune = await prisma.commune.findMany();
-      return Listcommune
-    } catch (error) {
-        console.log("problemeListCommune", error)
-    }
+  static async readList(pagination: PaginationParams) {
+    const [data, total] = await Promise.all([
+      prisma.commune.findMany({
+        orderBy: { nom: "asc" },
+        skip: pagination.skip,
+        take: pagination.limit,
+      }),
+      prisma.commune.count(),
+    ]);
+    return { data, total };
   }
 
 
    static async readListId(id: string) {
-    try {
-      const Listcommune = await prisma.commune.findFirst({
-        where: {id}
-      });
-      return Listcommune
-    } catch (error) {
-        console.log("problemeListCommune", error)
-    }
+    return prisma.commune.findFirst({
+      where: { id },
+    });
   }
 }

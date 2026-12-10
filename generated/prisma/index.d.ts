@@ -61,7 +61,8 @@ export namespace $Enums {
   export const role: {
   citoyen: 'citoyen',
   agent_municipale: 'agent_municipale',
-  admin: 'admin'
+  admin: 'admin',
+  superuser: 'superuser'
 };
 
 export type role = (typeof role)[keyof typeof role]
@@ -1746,8 +1747,18 @@ export namespace Prisma {
 
   export type AggregateUser = {
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
+  }
+
+  export type UserAvgAggregateOutputType = {
+    otpAttempts: number | null
+  }
+
+  export type UserSumAggregateOutputType = {
+    otpAttempts: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -1761,6 +1772,9 @@ export namespace Prisma {
     role: $Enums.role | null
     profil_picture: string | null
     otpTpken: string | null
+    otpExpiresAt: Date | null
+    otpAttempts: number | null
+    otpVerifiedAt: Date | null
     cree_le: Date | null
     mod_le: Date | null
     communeId: string | null
@@ -1777,6 +1791,9 @@ export namespace Prisma {
     role: $Enums.role | null
     profil_picture: string | null
     otpTpken: string | null
+    otpExpiresAt: Date | null
+    otpAttempts: number | null
+    otpVerifiedAt: Date | null
     cree_le: Date | null
     mod_le: Date | null
     communeId: string | null
@@ -1793,12 +1810,23 @@ export namespace Prisma {
     role: number
     profil_picture: number
     otpTpken: number
+    otpExpiresAt: number
+    otpAttempts: number
+    otpVerifiedAt: number
     cree_le: number
     mod_le: number
     communeId: number
     _all: number
   }
 
+
+  export type UserAvgAggregateInputType = {
+    otpAttempts?: true
+  }
+
+  export type UserSumAggregateInputType = {
+    otpAttempts?: true
+  }
 
   export type UserMinAggregateInputType = {
     id?: true
@@ -1811,6 +1839,9 @@ export namespace Prisma {
     role?: true
     profil_picture?: true
     otpTpken?: true
+    otpExpiresAt?: true
+    otpAttempts?: true
+    otpVerifiedAt?: true
     cree_le?: true
     mod_le?: true
     communeId?: true
@@ -1827,6 +1858,9 @@ export namespace Prisma {
     role?: true
     profil_picture?: true
     otpTpken?: true
+    otpExpiresAt?: true
+    otpAttempts?: true
+    otpVerifiedAt?: true
     cree_le?: true
     mod_le?: true
     communeId?: true
@@ -1843,6 +1877,9 @@ export namespace Prisma {
     role?: true
     profil_picture?: true
     otpTpken?: true
+    otpExpiresAt?: true
+    otpAttempts?: true
+    otpVerifiedAt?: true
     cree_le?: true
     mod_le?: true
     communeId?: true
@@ -1887,6 +1924,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: UserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserMinAggregateInputType
@@ -1917,6 +1966,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: UserCountAggregateInputType | true
+    _avg?: UserAvgAggregateInputType
+    _sum?: UserSumAggregateInputType
     _min?: UserMinAggregateInputType
     _max?: UserMaxAggregateInputType
   }
@@ -1932,10 +1983,15 @@ export namespace Prisma {
     role: $Enums.role
     profil_picture: string | null
     otpTpken: string | null
+    otpExpiresAt: Date | null
+    otpAttempts: number
+    otpVerifiedAt: Date | null
     cree_le: Date
     mod_le: Date
     communeId: string
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
   }
@@ -1965,6 +2021,9 @@ export namespace Prisma {
     role?: boolean
     profil_picture?: boolean
     otpTpken?: boolean
+    otpExpiresAt?: boolean
+    otpAttempts?: boolean
+    otpVerifiedAt?: boolean
     cree_le?: boolean
     mod_le?: boolean
     communeId?: boolean
@@ -1988,6 +2047,9 @@ export namespace Prisma {
     role?: boolean
     profil_picture?: boolean
     otpTpken?: boolean
+    otpExpiresAt?: boolean
+    otpAttempts?: boolean
+    otpVerifiedAt?: boolean
     cree_le?: boolean
     mod_le?: boolean
     communeId?: boolean
@@ -2005,6 +2067,9 @@ export namespace Prisma {
     role?: boolean
     profil_picture?: boolean
     otpTpken?: boolean
+    otpExpiresAt?: boolean
+    otpAttempts?: boolean
+    otpVerifiedAt?: boolean
     cree_le?: boolean
     mod_le?: boolean
     communeId?: boolean
@@ -2022,12 +2087,15 @@ export namespace Prisma {
     role?: boolean
     profil_picture?: boolean
     otpTpken?: boolean
+    otpExpiresAt?: boolean
+    otpAttempts?: boolean
+    otpVerifiedAt?: boolean
     cree_le?: boolean
     mod_le?: boolean
     communeId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "first_name" | "last_name" | "email" | "tel" | "password" | "isActive" | "role" | "profil_picture" | "otpTpken" | "cree_le" | "mod_le" | "communeId", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "first_name" | "last_name" | "email" | "tel" | "password" | "isActive" | "role" | "profil_picture" | "otpTpken" | "otpExpiresAt" | "otpAttempts" | "otpVerifiedAt" | "cree_le" | "mod_le" | "communeId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     commune?: boolean | CommuneDefaultArgs<ExtArgs>
     signalement?: boolean | User$signalementArgs<ExtArgs>
@@ -2065,6 +2133,9 @@ export namespace Prisma {
       role: $Enums.role
       profil_picture: string | null
       otpTpken: string | null
+      otpExpiresAt: Date | null
+      otpAttempts: number
+      otpVerifiedAt: Date | null
       cree_le: Date
       mod_le: Date
       communeId: string
@@ -2507,6 +2578,9 @@ export namespace Prisma {
     readonly role: FieldRef<"User", 'role'>
     readonly profil_picture: FieldRef<"User", 'String'>
     readonly otpTpken: FieldRef<"User", 'String'>
+    readonly otpExpiresAt: FieldRef<"User", 'DateTime'>
+    readonly otpAttempts: FieldRef<"User", 'Int'>
+    readonly otpVerifiedAt: FieldRef<"User", 'DateTime'>
     readonly cree_le: FieldRef<"User", 'DateTime'>
     readonly mod_le: FieldRef<"User", 'DateTime'>
     readonly communeId: FieldRef<"User", 'String'>
@@ -4259,6 +4333,7 @@ export namespace Prisma {
     lieu: number
     categorie: number
     image: number
+    media: number
     latitude: number
     longitude: number
     status: number
@@ -4319,6 +4394,7 @@ export namespace Prisma {
     lieu?: true
     categorie?: true
     image?: true
+    media?: true
     latitude?: true
     longitude?: true
     status?: true
@@ -4422,6 +4498,7 @@ export namespace Prisma {
     lieu: string | null
     categorie: string
     image: string | null
+    media: string[]
     latitude: number | null
     longitude: number | null
     status: $Enums.status
@@ -4457,6 +4534,7 @@ export namespace Prisma {
     lieu?: boolean
     categorie?: boolean
     image?: boolean
+    media?: boolean
     latitude?: boolean
     longitude?: boolean
     status?: boolean
@@ -4480,6 +4558,7 @@ export namespace Prisma {
     lieu?: boolean
     categorie?: boolean
     image?: boolean
+    media?: boolean
     latitude?: boolean
     longitude?: boolean
     status?: boolean
@@ -4499,6 +4578,7 @@ export namespace Prisma {
     lieu?: boolean
     categorie?: boolean
     image?: boolean
+    media?: boolean
     latitude?: boolean
     longitude?: boolean
     status?: boolean
@@ -4518,6 +4598,7 @@ export namespace Prisma {
     lieu?: boolean
     categorie?: boolean
     image?: boolean
+    media?: boolean
     latitude?: boolean
     longitude?: boolean
     status?: boolean
@@ -4528,7 +4609,7 @@ export namespace Prisma {
     mod_lw?: boolean
   }
 
-  export type SignalemmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "description" | "lieu" | "categorie" | "image" | "latitude" | "longitude" | "status" | "motif" | "user" | "commune" | "creer_le" | "mod_lw", ExtArgs["result"]["signalemment"]>
+  export type SignalemmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "description" | "lieu" | "categorie" | "image" | "media" | "latitude" | "longitude" | "status" | "motif" | "user" | "commune" | "creer_le" | "mod_lw", ExtArgs["result"]["signalemment"]>
   export type SignalemmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     UderId?: boolean | UserDefaultArgs<ExtArgs>
     categorieId?: boolean | CategorieDefaultArgs<ExtArgs>
@@ -4565,6 +4646,7 @@ export namespace Prisma {
       lieu: string | null
       categorie: string
       image: string | null
+      media: string[]
       latitude: number | null
       longitude: number | null
       status: $Enums.status
@@ -5007,6 +5089,7 @@ export namespace Prisma {
     readonly lieu: FieldRef<"Signalemment", 'String'>
     readonly categorie: FieldRef<"Signalemment", 'String'>
     readonly image: FieldRef<"Signalemment", 'String'>
+    readonly media: FieldRef<"Signalemment", 'String[]'>
     readonly latitude: FieldRef<"Signalemment", 'Int'>
     readonly longitude: FieldRef<"Signalemment", 'Int'>
     readonly status: FieldRef<"Signalemment", 'status'>
@@ -10773,6 +10856,9 @@ export namespace Prisma {
     role: 'role',
     profil_picture: 'profil_picture',
     otpTpken: 'otpTpken',
+    otpExpiresAt: 'otpExpiresAt',
+    otpAttempts: 'otpAttempts',
+    otpVerifiedAt: 'otpVerifiedAt',
     cree_le: 'cree_le',
     mod_le: 'mod_le',
     communeId: 'communeId'
@@ -10799,6 +10885,7 @@ export namespace Prisma {
     lieu: 'lieu',
     categorie: 'categorie',
     image: 'image',
+    media: 'media',
     latitude: 'latitude',
     longitude: 'longitude',
     status: 'status',
@@ -10996,6 +11083,9 @@ export namespace Prisma {
     role?: EnumroleFilter<"User"> | $Enums.role
     profil_picture?: StringNullableFilter<"User"> | string | null
     otpTpken?: StringNullableFilter<"User"> | string | null
+    otpExpiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    otpAttempts?: IntFilter<"User"> | number
+    otpVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     cree_le?: DateTimeFilter<"User"> | Date | string
     mod_le?: DateTimeFilter<"User"> | Date | string
     communeId?: StringFilter<"User"> | string
@@ -11018,6 +11108,9 @@ export namespace Prisma {
     role?: SortOrder
     profil_picture?: SortOrderInput | SortOrder
     otpTpken?: SortOrderInput | SortOrder
+    otpExpiresAt?: SortOrderInput | SortOrder
+    otpAttempts?: SortOrder
+    otpVerifiedAt?: SortOrderInput | SortOrder
     cree_le?: SortOrder
     mod_le?: SortOrder
     communeId?: SortOrder
@@ -11043,6 +11136,9 @@ export namespace Prisma {
     role?: EnumroleFilter<"User"> | $Enums.role
     profil_picture?: StringNullableFilter<"User"> | string | null
     otpTpken?: StringNullableFilter<"User"> | string | null
+    otpExpiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    otpAttempts?: IntFilter<"User"> | number
+    otpVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     cree_le?: DateTimeFilter<"User"> | Date | string
     mod_le?: DateTimeFilter<"User"> | Date | string
     communeId?: StringFilter<"User"> | string
@@ -11065,12 +11161,17 @@ export namespace Prisma {
     role?: SortOrder
     profil_picture?: SortOrderInput | SortOrder
     otpTpken?: SortOrderInput | SortOrder
+    otpExpiresAt?: SortOrderInput | SortOrder
+    otpAttempts?: SortOrder
+    otpVerifiedAt?: SortOrderInput | SortOrder
     cree_le?: SortOrder
     mod_le?: SortOrder
     communeId?: SortOrder
     _count?: UserCountOrderByAggregateInput
+    _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
+    _sum?: UserSumOrderByAggregateInput
   }
 
   export type UserScalarWhereWithAggregatesInput = {
@@ -11087,6 +11188,9 @@ export namespace Prisma {
     role?: EnumroleWithAggregatesFilter<"User"> | $Enums.role
     profil_picture?: StringNullableWithAggregatesFilter<"User"> | string | null
     otpTpken?: StringNullableWithAggregatesFilter<"User"> | string | null
+    otpExpiresAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    otpAttempts?: IntWithAggregatesFilter<"User"> | number
+    otpVerifiedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     cree_le?: DateTimeWithAggregatesFilter<"User"> | Date | string
     mod_le?: DateTimeWithAggregatesFilter<"User"> | Date | string
     communeId?: StringWithAggregatesFilter<"User"> | string
@@ -11166,6 +11270,7 @@ export namespace Prisma {
     lieu?: StringNullableFilter<"Signalemment"> | string | null
     categorie?: StringFilter<"Signalemment"> | string
     image?: StringNullableFilter<"Signalemment"> | string | null
+    media?: StringNullableListFilter<"Signalemment">
     latitude?: IntNullableFilter<"Signalemment"> | number | null
     longitude?: IntNullableFilter<"Signalemment"> | number | null
     status?: EnumstatusFilter<"Signalemment"> | $Enums.status
@@ -11188,6 +11293,7 @@ export namespace Prisma {
     lieu?: SortOrderInput | SortOrder
     categorie?: SortOrder
     image?: SortOrderInput | SortOrder
+    media?: SortOrder
     latitude?: SortOrderInput | SortOrder
     longitude?: SortOrderInput | SortOrder
     status?: SortOrder
@@ -11213,6 +11319,7 @@ export namespace Prisma {
     lieu?: StringNullableFilter<"Signalemment"> | string | null
     categorie?: StringFilter<"Signalemment"> | string
     image?: StringNullableFilter<"Signalemment"> | string | null
+    media?: StringNullableListFilter<"Signalemment">
     latitude?: IntNullableFilter<"Signalemment"> | number | null
     longitude?: IntNullableFilter<"Signalemment"> | number | null
     status?: EnumstatusFilter<"Signalemment"> | $Enums.status
@@ -11235,6 +11342,7 @@ export namespace Prisma {
     lieu?: SortOrderInput | SortOrder
     categorie?: SortOrder
     image?: SortOrderInput | SortOrder
+    media?: SortOrder
     latitude?: SortOrderInput | SortOrder
     longitude?: SortOrderInput | SortOrder
     status?: SortOrder
@@ -11259,6 +11367,7 @@ export namespace Prisma {
     lieu?: StringNullableWithAggregatesFilter<"Signalemment"> | string | null
     categorie?: StringWithAggregatesFilter<"Signalemment"> | string
     image?: StringNullableWithAggregatesFilter<"Signalemment"> | string | null
+    media?: StringNullableListFilter<"Signalemment">
     latitude?: IntNullableWithAggregatesFilter<"Signalemment"> | number | null
     longitude?: IntNullableWithAggregatesFilter<"Signalemment"> | number | null
     status?: EnumstatusWithAggregatesFilter<"Signalemment"> | $Enums.status
@@ -11527,6 +11636,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     commune: CommuneCreateNestedOneWithoutUserInput
@@ -11548,6 +11660,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     communeId: string
@@ -11569,6 +11684,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
@@ -11590,6 +11708,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     communeId?: StringFieldUpdateOperationsInput | string
@@ -11611,6 +11732,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     communeId: string
@@ -11627,6 +11751,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -11642,6 +11769,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     communeId?: StringFieldUpdateOperationsInput | string
@@ -11723,6 +11853,7 @@ export namespace Prisma {
     description: string
     lieu?: string | null
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -11743,6 +11874,7 @@ export namespace Prisma {
     lieu?: string | null
     categorie: string
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -11761,6 +11893,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -11781,6 +11914,7 @@ export namespace Prisma {
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -11800,6 +11934,7 @@ export namespace Prisma {
     lieu?: string | null
     categorie: string
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -11815,6 +11950,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -11829,6 +11965,7 @@ export namespace Prisma {
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -12102,6 +12239,28 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -12184,9 +12343,16 @@ export namespace Prisma {
     role?: SortOrder
     profil_picture?: SortOrder
     otpTpken?: SortOrder
+    otpExpiresAt?: SortOrder
+    otpAttempts?: SortOrder
+    otpVerifiedAt?: SortOrder
     cree_le?: SortOrder
     mod_le?: SortOrder
     communeId?: SortOrder
+  }
+
+  export type UserAvgOrderByAggregateInput = {
+    otpAttempts?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -12200,6 +12366,9 @@ export namespace Prisma {
     role?: SortOrder
     profil_picture?: SortOrder
     otpTpken?: SortOrder
+    otpExpiresAt?: SortOrder
+    otpAttempts?: SortOrder
+    otpVerifiedAt?: SortOrder
     cree_le?: SortOrder
     mod_le?: SortOrder
     communeId?: SortOrder
@@ -12216,9 +12385,16 @@ export namespace Prisma {
     role?: SortOrder
     profil_picture?: SortOrder
     otpTpken?: SortOrder
+    otpExpiresAt?: SortOrder
+    otpAttempts?: SortOrder
+    otpVerifiedAt?: SortOrder
     cree_le?: SortOrder
     mod_le?: SortOrder
     communeId?: SortOrder
+  }
+
+  export type UserSumOrderByAggregateInput = {
+    otpAttempts?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -12273,6 +12449,36 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -12361,6 +12567,14 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
   export type EnumstatusFilter<$PrismaModel = never> = {
     equals?: $Enums.status | EnumstatusFieldRefInput<$PrismaModel>
     in?: $Enums.status[] | ListEnumstatusFieldRefInput<$PrismaModel>
@@ -12389,6 +12603,7 @@ export namespace Prisma {
     lieu?: SortOrder
     categorie?: SortOrder
     image?: SortOrder
+    media?: SortOrder
     latitude?: SortOrder
     longitude?: SortOrder
     status?: SortOrder
@@ -12659,6 +12874,18 @@ export namespace Prisma {
     set?: string | null
   }
 
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
   }
@@ -12903,6 +13130,10 @@ export namespace Prisma {
     deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
   }
 
+  export type SignalemmentCreatemediaInput = {
+    set: string[]
+  }
+
   export type UserCreateNestedOneWithoutSignalementInput = {
     create?: XOR<UserCreateWithoutSignalementInput, UserUncheckedCreateWithoutSignalementInput>
     connectOrCreate?: UserCreateOrConnectWithoutSignalementInput
@@ -12959,6 +13190,11 @@ export namespace Prisma {
     create?: XOR<SignalementRejetCreateWithoutSignalementInput, SignalementRejetUncheckedCreateWithoutSignalementInput>
     connectOrCreate?: SignalementRejetCreateOrConnectWithoutSignalementInput
     connect?: SignalementRejetWhereUniqueInput
+  }
+
+  export type SignalemmentUpdatemediaInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type EnumstatusFieldUpdateOperationsInput = {
@@ -13245,6 +13481,28 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -13271,17 +13529,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
@@ -13328,6 +13575,47 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -13418,6 +13706,7 @@ export namespace Prisma {
     description: string
     lieu?: string | null
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -13437,6 +13726,7 @@ export namespace Prisma {
     lieu?: string | null
     categorie: string
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -13601,6 +13891,7 @@ export namespace Prisma {
     lieu?: StringNullableFilter<"Signalemment"> | string | null
     categorie?: StringFilter<"Signalemment"> | string
     image?: StringNullableFilter<"Signalemment"> | string | null
+    media?: StringNullableListFilter<"Signalemment">
     latitude?: IntNullableFilter<"Signalemment"> | number | null
     longitude?: IntNullableFilter<"Signalemment"> | number | null
     status?: EnumstatusFilter<"Signalemment"> | $Enums.status
@@ -13719,6 +14010,7 @@ export namespace Prisma {
     description: string
     lieu?: string | null
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -13738,6 +14030,7 @@ export namespace Prisma {
     lieu?: string | null
     categorie: string
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -13771,6 +14064,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     signalement?: SignalemmentCreateNestedManyWithoutUderIdInput
@@ -13791,6 +14087,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     signalement?: SignalemmentUncheckedCreateNestedManyWithoutUderIdInput
@@ -13856,6 +14155,9 @@ export namespace Prisma {
     role?: EnumroleFilter<"User"> | $Enums.role
     profil_picture?: StringNullableFilter<"User"> | string | null
     otpTpken?: StringNullableFilter<"User"> | string | null
+    otpExpiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    otpAttempts?: IntFilter<"User"> | number
+    otpVerifiedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     cree_le?: DateTimeFilter<"User"> | Date | string
     mod_le?: DateTimeFilter<"User"> | Date | string
     communeId?: StringFilter<"User"> | string
@@ -13872,6 +14174,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     commune: CommuneCreateNestedOneWithoutUserInput
@@ -13892,6 +14197,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     communeId: string
@@ -14029,6 +14337,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
@@ -14049,6 +14360,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     communeId?: StringFieldUpdateOperationsInput | string
@@ -14168,6 +14482,7 @@ export namespace Prisma {
     description: string
     lieu?: string | null
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -14187,6 +14502,7 @@ export namespace Prisma {
     lieu?: string | null
     categorie: string
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -14215,6 +14531,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     commune: CommuneCreateNestedOneWithoutUserInput
@@ -14235,6 +14554,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     communeId: string
@@ -14265,6 +14587,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -14284,6 +14607,7 @@ export namespace Prisma {
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -14318,6 +14642,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
@@ -14338,6 +14665,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     communeId?: StringFieldUpdateOperationsInput | string
@@ -14358,6 +14688,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     commune: CommuneCreateNestedOneWithoutUserInput
@@ -14378,6 +14711,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     communeId: string
@@ -14414,6 +14750,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
@@ -14434,6 +14773,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     communeId?: StringFieldUpdateOperationsInput | string
@@ -14448,6 +14790,7 @@ export namespace Prisma {
     description: string
     lieu?: string | null
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -14466,6 +14809,7 @@ export namespace Prisma {
     description: string
     lieu?: string | null
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -14516,6 +14860,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     commune: CommuneCreateNestedOneWithoutUserInput
@@ -14536,6 +14883,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     communeId: string
@@ -14555,6 +14905,7 @@ export namespace Prisma {
     description: string
     lieu?: string | null
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -14574,6 +14925,7 @@ export namespace Prisma {
     lieu?: string | null
     categorie: string
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -14613,6 +14965,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
@@ -14633,6 +14988,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     communeId?: StringFieldUpdateOperationsInput | string
@@ -14658,6 +15016,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -14677,6 +15036,7 @@ export namespace Prisma {
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -14700,6 +15060,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     commune: CommuneCreateNestedOneWithoutUserInput
@@ -14720,6 +15083,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
     communeId: string
@@ -14739,6 +15105,7 @@ export namespace Prisma {
     description: string
     lieu?: string | null
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -14758,6 +15125,7 @@ export namespace Prisma {
     lieu?: string | null
     categorie: string
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -14797,6 +15165,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     commune?: CommuneUpdateOneRequiredWithoutUserNestedInput
@@ -14817,6 +15188,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     communeId?: StringFieldUpdateOperationsInput | string
@@ -14842,6 +15216,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -14861,6 +15236,7 @@ export namespace Prisma {
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -14879,6 +15255,7 @@ export namespace Prisma {
     lieu?: string | null
     categorie: string
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -14916,6 +15293,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -14935,6 +15313,7 @@ export namespace Prisma {
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -14953,6 +15332,7 @@ export namespace Prisma {
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -15037,6 +15417,7 @@ export namespace Prisma {
     lieu?: string | null
     categorie: string
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -15057,6 +15438,9 @@ export namespace Prisma {
     role?: $Enums.role
     profil_picture?: string | null
     otpTpken?: string | null
+    otpExpiresAt?: Date | string | null
+    otpAttempts?: number
+    otpVerifiedAt?: Date | string | null
     cree_le?: Date | string
     mod_le?: Date | string
   }
@@ -15066,6 +15450,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -15085,6 +15470,7 @@ export namespace Prisma {
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -15103,6 +15489,7 @@ export namespace Prisma {
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     categorie?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -15123,6 +15510,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     signalement?: SignalemmentUpdateManyWithoutUderIdNestedInput
@@ -15143,6 +15533,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
     signalement?: SignalemmentUncheckedUpdateManyWithoutUderIdNestedInput
@@ -15163,6 +15556,9 @@ export namespace Prisma {
     role?: EnumroleFieldUpdateOperationsInput | $Enums.role
     profil_picture?: NullableStringFieldUpdateOperationsInput | string | null
     otpTpken?: NullableStringFieldUpdateOperationsInput | string | null
+    otpExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    otpAttempts?: IntFieldUpdateOperationsInput | number
+    otpVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cree_le?: DateTimeFieldUpdateOperationsInput | Date | string
     mod_le?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -15224,6 +15620,7 @@ export namespace Prisma {
     description: string
     lieu?: string | null
     image?: string | null
+    media?: SignalemmentCreatemediaInput | string[]
     latitude?: number | null
     longitude?: number | null
     status?: $Enums.status
@@ -15239,6 +15636,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -15257,6 +15655,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status
@@ -15275,6 +15674,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     lieu?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    media?: SignalemmentUpdatemediaInput | string[]
     latitude?: NullableIntFieldUpdateOperationsInput | number | null
     longitude?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumstatusFieldUpdateOperationsInput | $Enums.status

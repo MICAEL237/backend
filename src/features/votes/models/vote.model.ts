@@ -1,28 +1,36 @@
 import type { Prisma } from "../../../../generated/prisma/client";
 import prisma from "../../../config/prisma";
 import type { VoteInput } from "../schemas/vote.schema";
+import type { PaginationParams } from "../../../config/pagination";
 
 type VoteTransaction = Prisma.TransactionClient;
 type VoteIds = Pick<VoteInput, "userId" | "signalementId">;
 
 export class ModelVote {
-  static async FindAllByUser(userId: string) {
-    return prisma.vote.findMany({
-      where: { userId },
-      orderBy: { dateVote: "desc" },
-      select: {
-        signalementId: true,
-        vote: true,
-        dateVote: true,
-        signalement: {
-          select: {
-            description: true,
-            status: true,
-            creer_le: true,
+  static async FindAllByUser(userId: string, pagination: PaginationParams) {
+    const where = { userId };
+    const [data, total] = await Promise.all([
+      prisma.vote.findMany({
+        where,
+        orderBy: { dateVote: "desc" },
+        skip: pagination.skip,
+        take: pagination.limit,
+        select: {
+          signalementId: true,
+          vote: true,
+          dateVote: true,
+          signalement: {
+            select: {
+              description: true,
+              status: true,
+              creer_le: true,
+            },
           },
         },
-      },
-    });
+      }),
+      prisma.vote.count({ where }),
+    ]);
+    return { data, total };
   }
 
   static async CountTrueBySignalement(signalementId: string) {

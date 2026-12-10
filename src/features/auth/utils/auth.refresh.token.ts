@@ -11,8 +11,7 @@ const CreateRefreshToken = async (user: PayloadType): Promise<string> =>{
    const ExpireTime = process.env.EXPIRE_TOKEN
 
    if(!SECRET_REFRESH_JWT || !Payload || !ExpireTime ){
-    console.log("parametre introuvable")
-    return "vide"
+    throw new Error("Configuration du jeton de renouvellement manquante")
    }
 
    const Refreshtoken = jwt.sign(Payload, SECRET_REFRESH_JWT, {expiresIn: Number(ExpireTime)}) 

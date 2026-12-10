@@ -1,20 +1,28 @@
 import { Request, Response } from "express";
 import { ModelCommune } from "../models/model.commune";
-import { Param } from "../../../../generated/prisma/runtime/client";
+import { paginationMetadata, parsePagination } from "../../../config/pagination";
 
 export class controllersCommune {
   static async readList(req: Request, res: Response) {
+    const pagination = parsePagination(req.query);
+    if (!pagination) {
+      return res.status(400).json({
+        success: false,
+        message: "Paramètres de pagination invalides",
+      });
+    }
+
     try {
-      const Listcommune = await ModelCommune.readList();
-      if (!Listcommune) {
-        res
-          .status(404)
-          .json({ success: false, message: "ressource inexistante" });
-      }
+      const result = await ModelCommune.readList(pagination);
 
       return res
         .status(200)
-        .json({ success: true, message: "reussi", data: Listcommune });
+        .json({
+          success: true,
+          message: "reussi",
+          data: result.data,
+          pagination: paginationMetadata(pagination, result.total),
+        });
     } catch (error) {
       return res.status(500).json({ success: false, error });
     }

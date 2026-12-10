@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { ServiceVote, VoteError } from "../services/vote.service";
 import type { VoteBody } from "../schemas/vote.schema";
+import { paginationMetadata, parsePagination } from "../../../config/pagination";
 
 export class ControllerVote {
   static async GetMyVotes(req: Request, res: Response) {
@@ -12,11 +13,22 @@ export class ControllerVote {
         .json({ success: false, message: "Utilisateur non authentifié" });
     }
 
+    const pagination = parsePagination(req.query);
+    if (!pagination) {
+      return res.status(400).json({
+        success: false,
+        message: "Paramètres de pagination invalides",
+      });
+    }
+
     try {
-      const votes = await ServiceVote.GetMyVotes(userId);
-      return res.status(200).json({ success: true, data: votes });
-    } catch (error) {
-      console.error("ControllerVote.GetMyVotes", error);
+      const result = await ServiceVote.GetMyVotes(userId, pagination);
+      return res.status(200).json({
+        success: true,
+        data: result.data,
+        pagination: paginationMetadata(pagination, result.total),
+      });
+    } catch {
       return res.status(500).json({
         success: false,
         message: "Échec de la récupération de vos votes",
@@ -50,8 +62,7 @@ export class ControllerVote {
           voted,
         },
       });
-    } catch (error) {
-      console.error("ControllerVote.GetMyVote", error);
+    } catch {
       return res.status(500).json({
         success: false,
         message: "Échec de la vérification du vote",
@@ -78,8 +89,7 @@ export class ControllerVote {
           count,
         },
       });
-    } catch (error) {
-      console.error("ControllerVote.CountBySignalement", error);
+    } catch {
       return res.status(500).json({
         success: false,
         message: "Échec du comptage des votes",
@@ -118,7 +128,6 @@ export class ControllerVote {
         });
       }
 
-      console.error("ControllerVote.Create", error);
       return res.status(500).json({
         success: false,
         message: "Échec de l'enregistrement du vote",

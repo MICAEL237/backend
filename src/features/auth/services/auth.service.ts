@@ -6,8 +6,106 @@ import bcrypt from "bcrypt";
 import CreateToken from "../utils/auth.token";
 import CreateRefreshToken from "../utils/auth.refresh.token";
 import sendMail from "../../../providers/resend/send.mail";
+import { createHash, randomInt, timingSafeEqual } from "node:crypto";
+import type {
+  UpdatePasswordType,
+  VerifyPasswordUpdateOtpType,
+} from "../schemas/password-update.schema";
 
 export class ServiceAuth {
+  static async RequestPasswordUpdateOtp(userId: string, email: string) {
+    const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+    const otpHash = createHash("sha256")
+      .update(code)
+      .update(expiresAt.toISOString())
+      .digest("hex");
+
+    await ModelAuth.StorePasswordOtp(userId, otpHash, expiresAt);
+
+    const message = `<!DOCTYPE html>
+<html lang="fr">
+<body style="font-family:Arial,sans-serif;color:#0f172a;">
+  <h1>Allô Mairie</h1>
+  <p>Votre code de vérification pour modifier votre mot de passe est :</p>
+  <p style="font-size:28px;font-weight:bold;letter-spacing:6px;">${code}</p>
+  <p>Ce code est valable pendant 5 minutes. Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.</p>
+</body>
+</html>`;
+
+    try {
+      await sendMail(email, "Code de vérification", message);
+    } catch (error) {
+      await ModelAuth.ClearPasswordOtp(userId, otpHash);
+      throw error;
+    }
+  }
+
+  static async VerifyPasswordUpdateOtp(
+    userId: string,
+    data: VerifyPasswordUpdateOtpType,
+  ) {
+    const otp = await ModelAuth.FindPasswordOtp(userId);
+    if (!otp?.otpTpken || !otp.otpExpiresAt || otp.otpVerifiedAt) {
+      return false;
+    }
+
+    const now = new Date();
+    if (otp.otpExpiresAt <= now) {
+      await ModelAuth.ClearPasswordOtp(userId, otp.otpTpken);
+      return false;
+    }
+
+    const expectedHash = Buffer.from(otp.otpTpken, "hex");
+    const receivedHash = createHash("sha256")
+      .update(data.code)
+      .update(otp.otpExpiresAt.toISOString())
+      .digest();
+    const matches =
+      expectedHash.length === receivedHash.length &&
+      timingSafeEqual(expectedHash, receivedHash);
+
+    if (!matches) {
+      const attempt = await ModelAuth.IncrementPasswordOtpAttempts(
+        userId,
+        otp.otpTpken,
+        now,
+      );
+      if (attempt.count > 0) {
+        const latestOtp = await ModelAuth.FindPasswordOtp(userId);
+        if (latestOtp && latestOtp.otpAttempts >= 3) {
+          await ModelAuth.ClearPasswordOtp(userId, otp.otpTpken);
+        }
+      }
+      return false;
+    }
+
+    const verified = await ModelAuth.MarkPasswordOtpVerified(
+      userId,
+      otp.otpTpken,
+      otp.otpAttempts,
+      now,
+    );
+    return verified.count === 1;
+  }
+
+  static async UpdatePassword(
+    userId: string,
+    data: UpdatePasswordType,
+  ) {
+    const passwordHash = await bcrypt.hash(data.password, 12);
+    const updated = await ModelAuth.UpdatePasswordWithVerifiedOtp(
+      userId,
+      passwordHash,
+      new Date(),
+    );
+    return updated.count === 1;
+  }
+
+  static async CleanupExpiredPasswordOtps() {
+    return ModelAuth.ClearExpiredPasswordOtps(new Date());
+  }
+
   static async EnforceExistingAbuseThresholds() {
     const users = await ModelAuth.DeactivateUsersAtRejectionThreshold();
 
@@ -23,11 +121,7 @@ export class ServiceAuth {
 </body>
 </html>`;
 
-      try {
-        await sendMail(user.email, "Désactivation de votre compte", message);
-      } catch (error) {
-        console.error("ServiceAuth.EnforceExistingAbuseThresholds", error);
-      }
+      await sendMail(user.email, "Désactivation de votre compte", message);
     }
 
     const warningEmails = await ModelAuth.RecordWarningsForUsersAtDailyThreshold();
@@ -43,84 +137,52 @@ export class ServiceAuth {
 </body>
 </html>`;
 
-      try {
-        await sendMail(
-          email,
-          "Information de prévention concernant vos signalements",
-          message,
-        );
-      } catch (error) {
-        console.error("ServiceAuth.EnforceExistingAbuseThresholds warning", error);
-      }
+      await sendMail(
+        email,
+        "Information de prévention concernant vos signalements",
+        message,
+      );
     }
   }
 
   static async create(data: RegisterType) {
     const user = await ExistingUser(data.email);
-    // const usertoken = crypto.randomBytes(192).toString("hex")
-    console.log(user);
-
-    try {
-      if (!user) {
-        const Hashpassword = await bcrypt.hash(data.password, 12);
-
-        const createData = {
-          first_name: data.first_name,
-          last_name: data.last_name,
-          password: Hashpassword,
-          communeId: data.communeId,
-          email: data.email,
-          tel: data.tel,
-        };
-        const create = await ModelAuth.createUser(createData);
-        console.log(create);
-      }
-    } catch (error) {
-      console.log("createUserService", error);
+    if (user) {
+      return user;
     }
-    return user;
+
+    const Hashpassword = await bcrypt.hash(data.password, 12);
+    await ModelAuth.createUser({
+      first_name: data.first_name,
+      last_name: data.last_name,
+      password: Hashpassword,
+      communeId: data.communeId,
+      email: data.email,
+      tel: data.tel,
+    });
+    return null;
   }
 
   static async Login(data: LoginType) {
-    try {
-      const user = await ExistingUser(data.email);
-      const password = await ModelAuth.selctPasword(data.email);
-      if (!password?.password || !user?.isActive) return;
-
-      if (user) {
-        const VerifyPassword = await bcrypt.compare(
-          data.password,
-          password?.password,
-        );
-        if (VerifyPassword === true) {
-          const token = await CreateToken(user);
-          const Refreshtoken = await CreateRefreshToken(user);
-          return { token, Refreshtoken };
-        }
-
-        console.log("login");
-      }
-    } catch (error) {
-      console.log("login", error);
-    }
-  }
-
-  static async UpdatePassword(data: LoginType) {
     const user = await ExistingUser(data.email);
-    if (user) {
-      try {
-        const pasword = await bcrypt.hash(data.password, 12);
-        const update = await ModelAuth.UpdatePassword(data.email, pasword);
-        return update;
-      } catch (error) {
-        console.log("updatepassword", error);
-      }
+    const password = await ModelAuth.selctPasword(data.email);
+    if (!password?.password || !user?.isActive) return;
+
+    const passwordMatches = await bcrypt.compare(
+      data.password,
+      password.password,
+    );
+    if (!passwordMatches) {
+      return;
     }
+
+    const token = await CreateToken(user);
+    const Refreshtoken = await CreateRefreshToken(user);
+    return { token, Refreshtoken };
   }
 
   static async UpdateRole(email: string, role: string) {
-    try {
-      const update = await ModelAuth.UpdateRole(email, role);
+    const update = await ModelAuth.UpdateRole(email, role);
 
       const message = `<!DOCTYPE html>
 <html lang="fr">
@@ -197,11 +259,8 @@ export class ServiceAuth {
 </html>`;
 
       if (update) {
-        sendMail(email, "Nomination", message);
+        await sendMail(email, "Nomination", message);
       }
       return update;
-    } catch (error) {
-      console.log("updatepassword", error);
-    }
   }
 }

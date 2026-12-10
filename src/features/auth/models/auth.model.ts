@@ -5,30 +5,44 @@ import {
   LIFETIME_REJECTION_THRESHOLD,
 } from "../../../config/abuse-thresholds";
 import { RegisterType } from "../schemas/register.schema";
+import type { PaginationParams } from "../../../config/pagination";
 
 export class ModelAuth {
-  static async ListAbusiveUsersForToday() {
+  static async ListAbusiveUsersForToday(pagination: PaginationParams) {
     const { start, end } = getRejectionDayRange();
-    const dailyCounts = await prisma.signalementRejet.groupBy({
-      by: ["userId"],
-      where: { rejeteLe: { gte: start, lt: end } },
-      _count: { _all: true },
-    });
-    const eligible = dailyCounts.filter(
-      (entry) => entry._count._all >= DAILY_REJECTION_THRESHOLD,
-    );
-
-    if (eligible.length === 0) {
-      return [];
+    const [pageEligible, totalRows] = await Promise.all([
+      prisma.$queryRaw<Array<{ userId: string; rejectedCount: number }>>`
+        SELECT "userId", COUNT(*)::int AS "rejectedCount"
+        FROM "SignalementRejet"
+        WHERE "rejeteLe" >= ${start} AND "rejeteLe" < ${end}
+        GROUP BY "userId"
+        HAVING COUNT(*) >= ${DAILY_REJECTION_THRESHOLD}
+        ORDER BY COUNT(*) DESC, "userId" ASC
+        LIMIT ${pagination.limit} OFFSET ${pagination.skip}
+      `,
+      prisma.$queryRaw<Array<{ total: number }>>`
+        SELECT COUNT(*)::int AS total
+        FROM (
+          SELECT "userId"
+          FROM "SignalementRejet"
+          WHERE "rejeteLe" >= ${start} AND "rejeteLe" < ${end}
+          GROUP BY "userId"
+          HAVING COUNT(*) >= ${DAILY_REJECTION_THRESHOLD}
+        ) AS daily_users
+      `,
+    ]);
+    const total = totalRows[0]?.total ?? 0;
+    if (pageEligible.length === 0) {
+      return { data: [], total };
     }
 
     const users = await prisma.user.findMany({
-      where: { id: { in: eligible.map((entry) => entry.userId) } },
+      where: { id: { in: pageEligible.map((entry) => entry.userId) } },
       select: { id: true, first_name: true, last_name: true },
     });
     const usersById = new Map(users.map((user) => [user.id, user]));
 
-    return eligible
+    const data = pageEligible
       .flatMap((entry) => {
         const user = usersById.get(entry.userId);
         return user
@@ -36,12 +50,12 @@ export class ModelAuth {
               {
                 first_name: user.first_name,
                 last_name: user.last_name,
-                rejectedCount: entry._count._all,
+                rejectedCount: entry.rejectedCount,
               },
             ]
           : [];
       })
-      .sort((a, b) => b.rejectedCount - a.rejectedCount);
+    return { data, total };
   }
 
   static async RecordWarningsForUsersAtDailyThreshold() {
@@ -116,86 +130,170 @@ export class ModelAuth {
   }
 
   static async createUser(data: RegisterType) {
-    try {
-      const create = await prisma.user.create({
-        data: {
-          first_name: data.first_name,
-          last_name: data.last_name,
-          password: data.password,
-          tel: data.tel,
-          email: data.email,
-          commune: {
-            connect: {
-              id: data.communeId,
-            },
+    return prisma.user.create({
+      data: {
+        first_name: data.first_name,
+        last_name: data.last_name,
+        password: data.password,
+        tel: data.tel,
+        email: data.email,
+        commune: {
+          connect: {
+            id: data.communeId,
           },
         },
-      });
-      console.log(data.first_name);
-      return create;
-    } catch (error) {
-      console.log("Prisma createUser", error);
-    }
+      },
+    });
   }
 
-  static async list() {
-    try {
-      const List = await prisma.user.findMany({
-        omit:{password: true}
-      }
-      );
-      return List;
-    } catch (error) {
-      console.log(error);
-    }
+  static async list(pagination: PaginationParams) {
+    const [data, total] = await Promise.all([
+      prisma.user.findMany({
+        omit: { password: true },
+        orderBy: [{ first_name: "asc" }, { last_name: "asc" }],
+        skip: pagination.skip,
+        take: pagination.limit,
+      }),
+      prisma.user.count(),
+    ]);
+    return { data, total };
+  }
+
+  static async listForNotification() {
+    return prisma.user.findMany({
+      select: { email: true, first_name: true, last_name: true },
+    });
   }
   static async selctPasword(email: string) {
-    try {
-      const password = await prisma.user.findUnique({
-        where: { email: email },
-        select: { password: true },
-      });
-      return password;
-    } catch (error) {
-      console.log("password", error);
-    }
+    return prisma.user.findUnique({
+      where: { email },
+      select: { password: true },
+    });
   }
 
   static async User(id: string): Promise<any> {
-    try {
-      const User = await prisma.user.findFirst({
-        where: { id: id },
-        omit: { password: true },
-      });
-      console.log(User);
-      return User;
-    } catch (error) {
-      console.log("user", error);
-    }
+    return prisma.user.findFirst({
+      where: { id },
+      omit: { password: true },
+    });
   }
 
-  static async UpdatePassword(email: string, password: string) {
-    try {
-      const update = await prisma.user.update({
-        where: { email: email },
-        data: { password },
-      });
-      return update;
-    } catch (error) {
-      console.log("UpdatePassword", error);
-    }
+  static async FindPasswordOtp(userId: string) {
+    return prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        otpTpken: true,
+        otpExpiresAt: true,
+        otpAttempts: true,
+        otpVerifiedAt: true,
+      },
+    });
+  }
+
+  static async StorePasswordOtp(
+    userId: string,
+    otpHash: string,
+    expiresAt: Date,
+  ) {
+    return prisma.user.update({
+      where: { id: userId },
+      data: {
+        otpTpken: otpHash,
+        otpExpiresAt: expiresAt,
+        otpAttempts: 0,
+        otpVerifiedAt: null,
+      },
+    });
+  }
+
+  static async IncrementPasswordOtpAttempts(
+    userId: string,
+    otpHash: string,
+    now: Date,
+  ) {
+    return prisma.user.updateMany({
+      where: {
+        id: userId,
+        otpTpken: otpHash,
+        otpAttempts: { lt: 3 },
+        otpExpiresAt: { gt: now },
+        otpVerifiedAt: null,
+      },
+      data: { otpAttempts: { increment: 1 } },
+    });
+  }
+
+  static async MarkPasswordOtpVerified(
+    userId: string,
+    otpHash: string,
+    attempts: number,
+    now: Date,
+  ) {
+    return prisma.user.updateMany({
+      where: {
+        id: userId,
+        otpTpken: otpHash,
+        otpAttempts: attempts,
+        otpExpiresAt: { gt: now },
+        otpVerifiedAt: null,
+      },
+      data: { otpVerifiedAt: now },
+    });
+  }
+
+  static async ClearPasswordOtp(userId: string, otpHash?: string) {
+    return prisma.user.updateMany({
+      where: {
+        id: userId,
+        ...(otpHash ? { otpTpken: otpHash } : {}),
+      },
+      data: {
+        otpTpken: null,
+        otpExpiresAt: null,
+        otpAttempts: 0,
+        otpVerifiedAt: null,
+      },
+    });
+  }
+
+  static async UpdatePasswordWithVerifiedOtp(
+    userId: string,
+    password: string,
+    now: Date,
+  ) {
+    return prisma.user.updateMany({
+      where: {
+        id: userId,
+        otpTpken: { not: null },
+        otpExpiresAt: { gt: now },
+        otpVerifiedAt: { not: null },
+      },
+      data: {
+        password,
+        otpTpken: null,
+        otpExpiresAt: null,
+        otpAttempts: 0,
+        otpVerifiedAt: null,
+      },
+    });
+  }
+
+  static async ClearExpiredPasswordOtps(now: Date) {
+    return prisma.user.updateMany({
+      where: { otpExpiresAt: { lte: now } },
+      data: {
+        otpTpken: null,
+        otpExpiresAt: null,
+        otpAttempts: 0,
+        otpVerifiedAt: null,
+      },
+    });
   }
 
   static async UpdateRole(email: string, role: any) {
-    try {
-      const update = await prisma.user.update({
-        where: { email: email },
-        data: { role: role },
-      });
-
-      return update
-    } catch (error) {
-      console.log("UpdateRole", error);
-    }
+    return prisma.user.update({
+      where: { email },
+      data: { role },
+    });
   }
 }

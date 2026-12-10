@@ -131,6 +131,9 @@ exports.Prisma.UserScalarFieldEnum = {
   role: 'role',
   profil_picture: 'profil_picture',
   otpTpken: 'otpTpken',
+  otpExpiresAt: 'otpExpiresAt',
+  otpAttempts: 'otpAttempts',
+  otpVerifiedAt: 'otpVerifiedAt',
   cree_le: 'cree_le',
   mod_le: 'mod_le',
   communeId: 'communeId'
@@ -151,6 +154,7 @@ exports.Prisma.SignalemmentScalarFieldEnum = {
   lieu: 'lieu',
   categorie: 'categorie',
   image: 'image',
+  media: 'media',
   latitude: 'latitude',
   longitude: 'longitude',
   status: 'status',
@@ -210,7 +214,8 @@ exports.Prisma.NullsOrder = {
 exports.role = exports.$Enums.role = {
   citoyen: 'citoyen',
   agent_municipale: 'agent_municipale',
-  admin: 'admin'
+  admin: 'admin',
+  superuser: 'superuser'
 };
 
 exports.status = exports.$Enums.status = {

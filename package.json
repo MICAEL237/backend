@@ -42,14 +42,21 @@
     "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.8",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "ffmpeg-static": "^5.3.0",
+    "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "jwt": "^0.2.0",
-    "multer": "^2.4.0",
+    "multer": "^2.5.0",
     "otplib": "^13.5.0",
     "pg": "^8.23.1",
     "resend": "^6.37.0",
+    "sharp": "^0.35.6",
     "ts-node-dev": "^2.0.0",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
   }
 }

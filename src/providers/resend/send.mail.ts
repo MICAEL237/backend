@@ -17,10 +17,10 @@ const sendMail = async (email: string, subject: string, message: string) => {
   });
 
   if (error) {
-    return console.error(error);
+    throw error;
   }
 
-  console.log({ data });
+  return data;
 };
 
 export default sendMail;

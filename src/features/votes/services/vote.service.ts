@@ -1,6 +1,7 @@
 import prisma from "../../../config/prisma";
 import { ModelVote } from "../models/vote.model";
 import type { VoteInput } from "../schemas/vote.schema";
+import type { PaginationParams } from "../../../config/pagination";
 
 export class VoteError extends Error {
   constructor(
@@ -13,8 +14,8 @@ export class VoteError extends Error {
 }
 
 export class ServiceVote {
-  static async GetMyVotes(userId: string) {
-    return ModelVote.FindAllByUser(userId);
+  static async GetMyVotes(userId: string, pagination: PaginationParams) {
+    return ModelVote.FindAllByUser(userId, pagination);
   }
 
   static async CountTrueBySignalement(signalementId: string) {
@@ -51,11 +52,8 @@ export class ServiceVote {
       const existingVote = await ModelVote.FindFirst(transaction, data);
 
       if (existingVote) {
-        console.log("mise a jour");
-
         return ModelVote.Update(transaction, data, !existingVote.vote);
       }
-      console.log("creation");
 
       return ModelVote.Create(transaction, data);
     });

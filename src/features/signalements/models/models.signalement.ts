@@ -6,123 +6,132 @@ import {
 } from "../../../config/abuse-thresholds";
 import { status as SignalementStatus } from "../../../../generated/prisma";
 import { TypeSigna } from "../schemas/schema.signalemment";
+import type { PaginationParams } from "../../../config/pagination";
 
 export class ModelSignalemment {
   static async create(data: TypeSigna) {
-    try {
-      const create = await prisma.signalemment.create({
-        data: {
-          description: data.description,
-          image: data.image!,
-          latitude: data.latitude,
-          longitude: data.longitude,
-          lieu: data.lieu,
-          motif: data.motif,
+    return prisma.signalemment.create({
+      data: {
+        description: data.description,
+        image: data.image ?? null,
+        media: data.media ?? [],
+        latitude: data.latitude,
+        longitude: data.longitude,
+        lieu: data.lieu,
+        motif: data.motif,
 
-          communeid: {
-            connect: {
-              id: data.commune,
-            },
-          },
-
-          UderId: {
-            connect: {
-              id: data.user,
-            },
-          },
-
-          categorieId: {
-            connect: {
-              id: data.categorie,
-            },
+        communeid: {
+          connect: {
+            id: data.commune,
           },
         },
-      });
-      return create;
-    } catch (error) {
-      console.log("createSignalemment", error);
-    }
+
+        UderId: {
+          connect: {
+            id: data.user,
+          },
+        },
+
+        categorieId: {
+          connect: {
+            id: data.categorie,
+          },
+        },
+      },
+    });
   }
 
-  static async ReadSign() {
-    try {
-      const read = await prisma.signalemment.findMany();
-      return read;
-    } catch (error) {
-      console.log(error);
-    }
+  static async ReadSign(pagination: PaginationParams) {
+    const [data, total] = await Promise.all([
+      prisma.signalemment.findMany({
+        orderBy: { creer_le: "desc" },
+        skip: pagination.skip,
+        take: pagination.limit,
+      }),
+      prisma.signalemment.count(),
+    ]);
+    return { data, total };
   }
 
   static async ReadById(id: string) {
-    try {
-      const detail = await prisma.signalemment.findFirst({
-        where: {id: id}
-      });
-      return detail;
-    } catch (error) {
-      console.log(error);
-    }
+    return prisma.signalemment.findFirst({
+      where: { id },
+    });
   }
 
 
-   static async ReadByUser(user: string) {
-    try {
-      const detail = await prisma.signalemment.findMany({
-        where: {user: user}
-      });
-      console.log(detail)
-      return detail;
-    } catch (error) {
-      console.log(error);
-    }
-  }
-
-  static async ReadSignBycat(categorie: string) {
-    try {
-      const read = await prisma.signalemment.findMany({
-        where: { categorie: categorie },
-      });
-      return read;
-    } catch (error) {
-      console.log(error);
-    }
-  }
-
-  static async ReadSignByTime() {
-    try {
-      const read = await prisma.signalemment.findMany({
+  static async ReadByUser(user: string, pagination: PaginationParams) {
+    const where = { user };
+    const [data, total] = await Promise.all([
+      prisma.signalemment.findMany({
+        where,
         orderBy: { creer_le: "desc" },
-      
-      });
-      return read;
-    } catch (error) {
-      console.log(error);
-    }
+        skip: pagination.skip,
+        take: pagination.limit,
+      }),
+      prisma.signalemment.count({ where }),
+    ]);
+    return { data, total };
   }
 
-  static async ReadSignBySattus(status: any) {
-    console.log(status)
-    try {
-      const read = await prisma.signalemment.findMany({
-        where: { status: status },
+  static async ReadSignBycat(categorie: string, pagination: PaginationParams) {
+    const where = { categorie };
+    const [data, total] = await Promise.all([
+      prisma.signalemment.findMany({
+        where,
         orderBy: { creer_le: "desc" },
-      });
-      return read;
-    } catch (error) {
-      console.log(error);
-    }
+        skip: pagination.skip,
+        take: pagination.limit,
+      }),
+      prisma.signalemment.count({ where }),
+    ]);
+    return { data, total };
   }
 
-  static async ReadSignByComune(commune: string) {
-    try {
-      const read = await prisma.signalemment.findMany({
-        where: { commune: commune },
+  static async ReadSignByTime(pagination: PaginationParams) {
+    const [data, total] = await Promise.all([
+      prisma.signalemment.findMany({
+        orderBy: { creer_le: "desc" },
+        skip: pagination.skip,
+        take: pagination.limit,
+      }),
+      prisma.signalemment.count(),
+    ]);
+    return { data, total };
+  }
+
+  static async ReadSignBySattus(
+    status: any,
+    pagination: PaginationParams,
+  ) {
+    const where = { status };
+    const [data, total] = await Promise.all([
+      prisma.signalemment.findMany({
+        where,
+        orderBy: { creer_le: "desc" },
+        skip: pagination.skip,
+        take: pagination.limit,
+      }),
+      prisma.signalemment.count({ where }),
+    ]);
+    return { data, total };
+  }
+
+  static async ReadSignByComune(
+    commune: string,
+    pagination: PaginationParams,
+  ) {
+    const where = { commune };
+    const [data, total] = await Promise.all([
+      prisma.signalemment.findMany({
+        where,
         orderBy: { creer_le: "asc" },
-      });
-      return read;
-    } catch (error) {
-      console.log(error);
-    }
+        skip: pagination.skip,
+        take: pagination.limit,
+      }),
+      prisma.signalemment.count({ where }),
+    ]);
+    return { data, total };
   }
 
 

@@ -1,15 +1,28 @@
 import { Request, Response } from "express";
 import { ModelSignalemment } from "../models/models.signalement";
 import { CheminFichier } from "../../../config/multers/multer.config";
+import {
+  CompressSignalementFiles,
+  RemoveSignalementFiles,
+} from "../../../config/multers/compress.sign";
 import { ServiceSignalemment } from "../services/signalement.service";
+import { TypeSigna } from "../schemas/schema.signalemment";
+import {
+  paginationMetadata,
+  parsePagination,
+} from "../../../config/pagination";
 
+function paginationError(res: Response) {
+  return res.status(400).json({
+    success: false,
+    message: "Paramètres de pagination invalides",
+  });
+}
 
 export class signalementControlleur {
   static async create(req: Request, res: Response) {
     const body = req.body;
-    console.log(body)
-    const idUser = req.user?.id as any;
-    console.log(idUser)
+    const idUser = req.user?.id;
     if (!body) {
       return res
         .status(400)
@@ -21,48 +34,68 @@ export class signalementControlleur {
         .status(401)
         .json({ success: false, message: "utilisateur non connecter" });
     }
-     console.log("ici...")
-
-    // if(!req.file){
-    //   return res.status(400).json({success:false, message:"fichie absent"})
-    // }
-     const chemin = await CheminFichier(req.file?.path!)
-     console.log("ici", chemin)
-    console.log(idUser)
-    const data = {
-      description: body.description,
-      lieu: body.lieu,
-      categorie: body.categorie,
-      image: chemin,
-      motif: body.motif,
-      status: body.status,
-      user: idUser,
-      commune: body.commune,
-      latitude: Number(body.latitude),
-      longitude: Number(body.longitude),
-    };
-
-    console.log(data)
-
+    const files = Array.isArray(req.files) ? req.files : [];
+    let media: Awaited<ReturnType<typeof CompressSignalementFiles>> = [];
     try {
-      const create = await ModelSignalemment.create(data);
+      media = await CompressSignalementFiles(files);
+      const mediaUrls = await Promise.all(
+        media.map(({ path }) => CheminFichier(path)),
+      );
+      const firstImage = media.find(({ mimetype }) =>
+        mimetype.startsWith("image/"),
+      );
+      const imageUrl = firstImage
+        ? await CheminFichier(firstImage.path)
+        : undefined;
+      const data: TypeSigna = {
+        description: body.description,
+        lieu: body.lieu,
+        categorie: body.categorie,
+        image: imageUrl,
+        media: mediaUrls,
+        motif: body.motif,
+        user: idUser,
+        commune: body.commune,
+        latitude:
+          body.latitude === undefined ? undefined : Number(body.latitude),
+        longitude:
+          body.longitude === undefined ? undefined : Number(body.longitude),
+      };
+
+      await ModelSignalemment.create(data);
       return res
         .status(201)
         .json({ success: true, message: "creer avec succes" });
-    } catch (error) {
-      console.log("ServiceSignalemment", error);
-      res.status(500).json({ success: false, message: error });
+    } catch {
+      try {
+        await RemoveSignalementFiles(media.map(({ path }) => path));
+      } catch {
+        return res.status(500).json({
+          success: false,
+          message: "Échec de la création et du nettoyage du signalement",
+        });
+      }
+      return res.status(500).json({
+        success: false,
+        message: "Échec de la création du signalement",
+      });
     }
   }
 
-  static async ReadSign(req: Request, res: Response){
-    const resuslt = await ModelSignalemment.ReadSign()
-    if(!resuslt){
-      return res.status(404).json({success:true, message: "pas de signalemment trouver"})
+  static async ReadSign(req: Request, res: Response) {
+    const pagination = parsePagination(req.query);
+    if (!pagination) return paginationError(res);
+
+    const result = await ModelSignalemment.ReadSign(pagination);
+    if (!result) {
+      return res.status(404).json({ success: true, message: "pas de signalemment trouver" });
     }
 
-
-    return res.status(200).json({success: true, data: resuslt})
+    return res.status(200).json({
+      success: true,
+      data: result.data,
+      pagination: paginationMetadata(pagination, result.total),
+    });
   }
 
 
@@ -71,7 +104,6 @@ export class signalementControlleur {
     if(!id || Array.isArray(id)){
       return res.status(400).json({success: false, message: "mauvaise donnee"})
     }
-    console.log(id)
     const resuslt = await ModelSignalemment.ReadById(id)
     if(!resuslt){
       return res.status(404).json({success:false, message: "pas de signalemment trouver"})
@@ -82,19 +114,24 @@ export class signalementControlleur {
   }
 
 
-    static async ReadByUser(req: Request, res: Response){
+  static async ReadByUser(req: Request, res: Response) {
     const id = req.user?.id
-    console.log("ici",id)
     if(!id){
       return res.status(401).json({success: false, message: "pas connecter"})
     }
-    const resuslt = await ModelSignalemment.ReadByUser(id)
-    if(!resuslt){
+    const pagination = parsePagination(req.query);
+    if (!pagination) return paginationError(res);
+
+    const result = await ModelSignalemment.ReadByUser(id, pagination)
+    if(!result){
       return res.status(404).json({success:true, message: "pas de signalemment trouver"})
     }
 
-
-    return res.status(200).json({success: true, data: resuslt})
+    return res.status(200).json({
+      success: true,
+      data: result.data,
+      pagination: paginationMetadata(pagination, result.total),
+    });
   }
 
 
@@ -106,25 +143,36 @@ export class signalementControlleur {
     if(!cat || Array.isArray(cat)){
       return res.status(400).json({success: false, message: "mauvaise donnee"})
     }
-    const resuslt = await ModelSignalemment.ReadSignBycat(cat)
-    if(!resuslt){
+    const pagination = parsePagination(req.query);
+    if (!pagination) return paginationError(res);
+
+    const result = await ModelSignalemment.ReadSignBycat(cat, pagination)
+    if(!result){
       return res.status(404).json({success:true, message: "pas de signalemment trouver"})
     }
 
-
-    return res.status(200).json({success: true, data: resuslt})
+    return res.status(200).json({
+      success: true,
+      data: result.data,
+      pagination: paginationMetadata(pagination, result.total),
+    });
   }
 
 
   static async ReadSignByTime(req: Request, res: Response){
-  
-    const resuslt = await ModelSignalemment.ReadSignByTime()
-    if(!resuslt){
+    const pagination = parsePagination(req.query);
+    if (!pagination) return paginationError(res);
+
+    const result = await ModelSignalemment.ReadSignByTime(pagination)
+    if(!result){
       return res.status(404).json({success:true, message: "pas de signalemment trouver"})
     }
 
-
-    return res.status(200).json({success: true, data: resuslt})
+    return res.status(200).json({
+      success: true,
+      data: result.data,
+      pagination: paginationMetadata(pagination, result.total),
+    });
   }
 
 
@@ -133,13 +181,19 @@ export class signalementControlleur {
     if(!status || Array.isArray(status)){
       return res.status(400).json({success: false, message: "mauvaise donnee"})
     }
-    const resuslt = await ModelSignalemment.ReadSignBySattus(status)
-    if(!resuslt){
+    const pagination = parsePagination(req.query);
+    if (!pagination) return paginationError(res);
+
+    const result = await ModelSignalemment.ReadSignBySattus(status, pagination)
+    if(!result){
       return res.status(404).json({success:true, message: "pas de signalemment trouver"})
     }
 
-
-    return res.status(200).json({success: true, data: resuslt})
+    return res.status(200).json({
+      success: true,
+      data: result.data,
+      pagination: paginationMetadata(pagination, result.total),
+    });
   }
 
 
@@ -148,13 +202,19 @@ export class signalementControlleur {
     if(!communeId || Array.isArray(communeId)){
       return res.status(400).json({success: false, message: "mauvaise donnee"})
     }
-    const resuslt = await ModelSignalemment.ReadSignByComune(communeId)
-    if(!resuslt){
+    const pagination = parsePagination(req.query);
+    if (!pagination) return paginationError(res);
+
+    const result = await ModelSignalemment.ReadSignByComune(communeId, pagination)
+    if(!result){
       return res.status(404).json({success:true, message: "pas de signalemment trouver"})
     }
 
-
-    return res.status(200).json({success: true, data: resuslt})
+    return res.status(200).json({
+      success: true,
+      data: result.data,
+      pagination: paginationMetadata(pagination, result.total),
+    });
   }
 
 
@@ -185,8 +245,7 @@ export class signalementControlleur {
       }
 
       return res.status(200).json({success: true, data: resuslt})
-    } catch (error) {
-      console.error("signalementControlleur.UpdateStatus", error)
+    } catch {
       return res.status(500).json({success:false, message: "echec updtae"})
     }
 }

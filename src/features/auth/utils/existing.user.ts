@@ -8,7 +8,6 @@ export async function ExistingUser(email: string): Promise<any> {
   });
 
   if(!User){
-    console.log("cette utilisateur n'existe pas ")
     return
   }
 

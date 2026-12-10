@@ -13,8 +13,7 @@ const CreateToken = async (user: PayloadType): Promise<any> =>{
    const ExpireTime = process.env.EXPIRE_TOKEN
 
    if(!SECRET_KEY_JWT || !Payload || !ExpireTime ){
-    console.log("parametre introuvable")
-    return
+    throw new Error("Configuration du jeton d'accès manquante")
    }
 
    const token = jwt.sign(Payload, SECRET_KEY_JWT, {expiresIn: Number(ExpireTime)}) 

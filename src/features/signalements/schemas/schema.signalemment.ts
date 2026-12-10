@@ -6,6 +6,7 @@ export const SchemaSigna = z.object({
   categorie: z.string(),
   lieu: z.string().min(1),
   image: z.string("imge absente").optional(),
+  media: z.array(z.string()).optional(),
   latitude: z.coerce
     .number("pas de latitude")
     .min(-90, "minimun depasser")

@@ -76,12 +76,8 @@ export class ServiceSignalemment {
     }
 
     if (update) {
-        const users = await ModelAuth.list();
-        console.log(users);
-        if (users) {
-          for (const user of users) {
-            console.log("user", user);
-            console.log("mail", user.email);
+        const users = await ModelAuth.listForNotification();
+        for (const user of users) {
             const message = `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -168,8 +164,7 @@ export class ServiceSignalemment {
 </body>
 </html>`;
 
-            sendMail(user.email, "Allo Mairie Action", message);
-          }
+            await sendMail(user.email, "Allo Mairie Action", message);
         }
     }
     return update;

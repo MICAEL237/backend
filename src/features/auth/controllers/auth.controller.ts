@@ -1,12 +1,11 @@
 import { Request, Response } from "express";
 import { ServiceAuth } from "../services/auth.service";
 import { ModelAuth } from "../models/auth.model";
-import { flattenError, success } from "zod";
+import { paginationMetadata, parsePagination } from "../../../config/pagination";
 
 export class AuthControllers {
   static async CreateUser(req: Request, res: Response) {
     const body = req.body;
-    console.log("ici", body)
     try {
       const user = await ServiceAuth.create(body);
 
@@ -15,32 +14,51 @@ export class AuthControllers {
           .status(409)
           .json({ success: false, message: "Cet email existe deja " });
       }
-    } catch (error) {
-      console.log(error);
+      return res
+        .status(201)
+        .json({ success: true, Message: "utilisateur creer avec succes" });
+    } catch {
+      return res.status(500).json({
+        success: false,
+        message: "Échec de la création du compte",
+      });
     }
-
-    return res
-      .status(201)
-      .json({ success: true, Message: "utilisateur creer avec succes" });
   }
 
   static async readUser(req: Request, res: Response) {
-    const List = await ModelAuth.list();
-    if (List) {
-      return res.status(200).json({ List });
+    const pagination = parsePagination(req.query);
+    if (!pagination) {
+      return res.status(400).json({
+        success: false,
+        message: "Paramètres de pagination invalides",
+      });
     }
 
-    return res
-      .status(404)
-      .json({ success: false, message: "Aucun utilisateur" });
+    const result = await ModelAuth.list(pagination);
+    return res.status(200).json({
+      List: result.data,
+      pagination: paginationMetadata(pagination, result.total),
+    });
   }
 
   static async ListAbusiveUsers(req: Request, res: Response) {
+    const pagination = parsePagination(req.query);
+    if (!pagination) {
+      return res.status(400).json({
+        success: false,
+        message: "Paramètres de pagination invalides",
+      });
+    }
+
     try {
-      const users = await ModelAuth.ListAbusiveUsersForToday();
-      return res.status(200).json({ success: true, data: users });
+      const result = await ModelAuth.ListAbusiveUsersForToday(pagination);
+      return res.status(200).json({
+        success: true,
+        data: result.data,
+        pagination: paginationMetadata(pagination, result.total),
+      });
     } catch (error) {
-      console.error("AuthControllers.ListAbusiveUsers", error);
+      console.error("AuthControllers.VerifyPasswordUpdateOtp", error);
       return res.status(500).json({
         success: false,
         message: "Échec de la récupération de la liste publique",
@@ -60,7 +78,11 @@ export class AuthControllers {
           .json({ success: false, message: "identifiants incorrects" });
       }
     } catch (error) {
-      return res.status(500).json({ success: false, message: error });
+      console.error("AuthControllers.UpdatePassword", error);
+      return res.status(500).json({
+        success: false,
+        message: "Échec de la connexion",
+      });
     }
 
     const Cookie = res.cookie("access_token", token.token, {
@@ -84,7 +106,6 @@ export class AuthControllers {
 
   static async Me(req: Request, res: Response) {
     const currentId = req.user?.id;
-    console.log(currentId)
 
     try {
       if (!currentId) {
@@ -95,30 +116,103 @@ export class AuthControllers {
 
       const user = await ModelAuth.User(currentId);
       return res.status(200).json({ success: true, user: user });
-    } catch (error) {
-      res.status(500).json({ success: false, message: error });
+    } catch {
+      return res.status(500).json({
+        success: false,
+        message: "Échec de la récupération du profil",
+      });
     }
   }
 
-  static async UpdatePassword(req: Request, res: Response){
-    const body = req.body
+  static async RequestPasswordUpdateOtp(req: Request, res: Response) {
+    const user = req.user;
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentification requise",
+      });
+    }
+    try {
+      await ServiceAuth.RequestPasswordUpdateOtp(user.id, user.email);
+      return res.status(200).json({
+        success: true,
+        message: "Un code de vérification a été envoyé par e-mail",
+      });
+    } catch (error) {
+      console.error("AuthControllers.RequestPasswordUpdateOtp", error);
+      return res.status(500).json({
+        success: false,
+        message: "Échec de l'envoi du code de vérification",
+      });
+    }
+  }
 
-    if(!body){
-      return res.status(400).json({success: false, message: "Veuillez renseigner tous les champs"})
+  static async VerifyPasswordUpdateOtp(req: Request, res: Response) {
+    const user = req.user;
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentification requise",
+      });
     }
 
     try {
-      const update = await ServiceAuth.UpdatePassword(body)
-      if(!update){
-        return res.status(404).json({success:true, message:"cet utilisateur n'existe pas"})
+      const verified = await ServiceAuth.VerifyPasswordUpdateOtp(
+        user.id,
+        req.body,
+      );
+      if (!verified) {
+        return res.status(403).json({
+          success: false,
+          message:
+            "Code invalide, expiré ou vérification refusée. Après 3 tentatives, recommencez la demande de code.",
+        });
       }
-      return res.status(200)
+      return res.status(200).json({
+        success: true,
+        message: "Code vérifié. Vous pouvez maintenant modifier votre mot de passe.",
+      });
     } catch (error) {
-      res.status(500).json({success:false, message: error})
-      
+      console.error("AuthControllers.VerifyPasswordUpdateOtp", error);
+      return res.status(500).json({
+        success: false,
+        message: "Échec de la vérification du code",
+      });
+    }
+  }
+
+  static async UpdatePassword(req: Request, res: Response) {
+    const user = req.user;
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentification requise",
+      });
     }
 
-    return res.status(200)
+    try {
+      const updated = await ServiceAuth.UpdatePassword(
+        user.id,
+        req.body,
+      );
+      if (!updated) {
+        return res.status(403).json({
+          success: false,
+          message:
+            "Vérifiez d'abord le code reçu par e-mail. Le code est invalide ou expiré.",
+        });
+      }
+      return res.status(200).json({
+        success: true,
+        message: "Mot de passe modifié avec succès",
+      });
+    } catch (error) {
+      console.error("AuthControllers.UpdatePassword", error);
+      return res.status(500).json({
+        success: false,
+        message: "Échec de la modification du mot de passe",
+      });
+    }
   }
 
   static async UpdateRole(req:Request, res: Response){
@@ -131,9 +225,11 @@ export class AuthControllers {
     try {
       const update = await ServiceAuth.UpdateRole(email, role)
       return res.status(200).json({success:true})
-    } catch (error) {
-
-      return res.status(500).json({success: false, error})
+    } catch {
+      return res.status(500).json({
+        success: false,
+        message: "Échec de la modification du rôle",
+      });
       
     }
 

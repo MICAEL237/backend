@@ -12,6 +12,7 @@ enum role {
     citoyen
     agent_municipale
     admin
+    superuser
 }
 
 enum status{
@@ -32,6 +33,9 @@ model User {
     role           role           @default(citoyen)
     profil_picture String?
     otpTpken       String?
+    otpExpiresAt   DateTime?
+    otpAttempts    Int            @default(0)
+    otpVerifiedAt  DateTime?
     cree_le        DateTime       @default(now())
     mod_le         DateTime       @updatedAt
     communeId      String         
@@ -42,6 +46,7 @@ model User {
     rejets         SignalementRejet[]
     avertissements AvertissementRejet[]
 
+    @@index([otpExpiresAt])
 }
 
 model Commune {
@@ -63,6 +68,7 @@ model Signalemment {
     lieu         String?
     categorie   String    
     image       String?
+    media       String[]  @default([])
     latitude    Int?
     longitude   Int?
     status      status @default(reçus)
@@ -78,6 +84,8 @@ model Signalemment {
     votes       Vote[]
     rejet       SignalementRejet?
 
+    @@index([categorie])
+    @@index([status])
 }
 
 model SignalementRejet {

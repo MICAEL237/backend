@@ -184,11 +184,49 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/v1/users/updatepassword/otp:
+    post:
+      tags: [Utilisateurs]
+      summary: Demander un code OTP pour modifier son mot de passe
+      description: Envoie un code à 6 chiffres à l'adresse e-mail liée à la session. Le code est valable 5 minutes.
+      operationId: requestPasswordUpdateOtp
+      security:
+        - AccessTokenCookie: []
+      responses:
+        "200":
+          description: Code envoyé
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "500":
+          description: Échec de l'envoi du code
+  /api/v1/users/updatepassword/verify:
+    post:
+      tags: [Utilisateurs]
+      summary: Vérifier le code OTP de modification du mot de passe
+      description: Trois codes incorrects invalident le code en cours. Une nouvelle demande permet de recommencer.
+      operationId: verifyPasswordUpdateOtp
+      security:
+        - AccessTokenCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyPasswordUpdateOtpRequest"
+      responses:
+        "200":
+          description: Code vérifié ; le changement de mot de passe est autorisé
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /api/v1/users/updatepassword:
     patch:
       tags: [Utilisateurs]
-      summary: Modifier un mot de passe
-      description: Nécessite une session authentifiée. L'adresse e-mail identifie le compte à modifier.
+      summary: Modifier son mot de passe après validation OTP
+      description: La session et un OTP valide vérifié dans les 5 dernières minutes sont requis. L'adresse e-mail provient de la session et ne peut pas être remplacée par le client.
       operationId: updatePassword
       security:
         - AccessTokenCookie: []
@@ -197,14 +235,16 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LoginRequest"
+              $ref: "#/components/schemas/UpdatePasswordRequest"
       responses:
         "200":
           description: Mot de passe modifié
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
-        "404":
-          description: Utilisateur introuvable
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /api/v1/users/updaterole:
     patch:
       tags: [Utilisateurs]
@@ -362,7 +402,7 @@ paths:
     post:
       tags: [Signalements]
       summary: Créer un signalement
-      description: Session requise. Accepte les données multipart/form-data pour joindre une image.
+      description: Session requise. Accepte jusqu'à trois images ou vidéos dans le champ multipart `image` (50 Mo maximum par fichier). Les images et vidéos sont compressées avant leur enregistrement.
       operationId: createReport
       security:
         - AccessTokenCookie: []
@@ -609,7 +649,7 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
     Forbidden:
-      description: Rôle admin requis
+      description: Accès refusé ; autorisation insuffisante ou code OTP invalide ou expiré
       content:
         application/json:
           schema:
@@ -666,6 +706,22 @@ components:
           type: string
           format: password
           minLength: 8
+    VerifyPasswordUpdateOtpRequest:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          pattern: "^\\d{6}$"
+          description: Code à six chiffres reçu par e-mail
+    UpdatePasswordRequest:
+      type: object
+      required: [password]
+      properties:
+        password:
+          type: string
+          format: password
+          minLength: 8
     UpdateRoleRequest:
       type: object
       required: [email, role]
@@ -674,10 +730,14 @@ components:
           type: string
           format: email
         role:
-          $ref: "#/components/schemas/UserRole"
-    UserRole:
+          $ref: "#/components/schemas/AssignableUserRole"
+      description: Le rôle superuser ne peut pas être attribué via cette route ; il doit être accordé manuellement à un compte de confiance.
+    AssignableUserRole:
       type: string
       enum: [citoyen, agent_municipale, admin]
+    UserRole:
+      type: string
+      enum: [citoyen, agent_municipale, admin, superuser]
     ReportStatus:
       type: string
       enum: [reçus, en_cours, refusé, resolus]
@@ -698,9 +758,12 @@ components:
           type: string
           description: Identifiant de commune.
         image:
-          type: string
-          format: binary
-          description: Image téléversée sous le champ multipart `image`.
+          type: array
+          maxItems: 3
+          items:
+            type: string
+            format: binary
+          description: Jusqu'à trois images (JPEG, PNG, WebP) ou vidéos (MP4, MOV, WebM), envoyées en répétant le champ multipart `image`.
         latitude:
           type: number
           minimum: -90
@@ -770,6 +833,12 @@ components:
           type: string
         image:
           type: [string, "null"]
+          description: URL de la première image, pour compatibilité avec les clients existants.
+        media:
+          type: array
+          items:
+            type: string
+          description: URLs de toutes les images et vidéos du signalement.
         latitude:
           type: [integer, "null"]
         longitude:

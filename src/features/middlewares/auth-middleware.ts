@@ -20,8 +20,7 @@ export const VerrifyUser = async (req: Request, res: Response, next: NextFunctio
       return res.status(401).json({ success: false, message: "token invalide" });
     }
     payload = decoded;
-  } catch (error) {
-    console.error("VerrifyUser token", error);
+  } catch {
     return res.status(401).json({ success: false, message: "token invalide" });
   }
 
@@ -29,10 +28,9 @@ export const VerrifyUser = async (req: Request, res: Response, next: NextFunctio
   try {
     user = await prisma.user.findUnique({
       where: { id: payload.id },
-      select: { isActive: true },
+      select: { isActive: true, email: true, role: true },
     });
-  } catch (error) {
-    console.error("VerrifyUser user lookup", error);
+  } catch {
     return res.status(500).json({
       success: false,
       message: "Échec de la vérification du compte",
@@ -43,7 +41,7 @@ export const VerrifyUser = async (req: Request, res: Response, next: NextFunctio
     return res.status(403).json({ success: false, message: "compte désactivé" });
   }
 
-  req.user = { id: payload.id, email: payload.email, role: payload.role };
+  req.user = { id: payload.id, email: user.email, role: user.role };
   return next();
 }
 
@@ -57,7 +55,7 @@ export const VerifyRoleadmin = (req: Request, res:Response, next: NextFunction) 
 
     const role = user.role
 
-    if(!role || role != "admin"){
+    if(!role || (role !== "admin" && role !== "superuser")){
         return res.status(403).json({success:false, message:"desole espace reserve"})
     }
 
@@ -77,7 +75,7 @@ export const VerifyRoleA_m = (req: Request, res:Response, next: NextFunction) =>
 
     const role = user.role
 
-    if(!role || role != "agent_municipale" ){
+    if(!role || (role !== "agent_municipale" && role !== "superuser")){
         return res.status(403).json({success:false, message:"desole espace reserve"})
     }
 
