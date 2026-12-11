@@ -109,7 +109,7 @@ model AvertissementRejet {
 
 model Categorie {
   id          String         @id @default(uuid())
-  nom         String
+  nom         String         @unique
   signalement Signalemment[]
 }
 

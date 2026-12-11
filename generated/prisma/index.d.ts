@@ -11489,12 +11489,12 @@ export namespace Prisma {
 
   export type CategorieWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    nom?: string
     AND?: CategorieWhereInput | CategorieWhereInput[]
     OR?: CategorieWhereInput[]
     NOT?: CategorieWhereInput | CategorieWhereInput[]
-    nom?: StringFilter<"Categorie"> | string
     signalement?: SignalemmentListRelationFilter
-  }, "id">
+  }, "id" | "nom">
 
   export type CategorieOrderByWithAggregationInput = {
     id?: SortOrder
