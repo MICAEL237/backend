@@ -101,7 +101,42 @@ export class AuthControllers {
 
     return res
       .status(200)
-      .json({ success: true, token: token.token, refreshtoken: token.Refreshtoken });
+      .json({ success: true, token: token.token });
+  }
+
+  static async Refresh(req: Request, res: Response) {
+    const refreshToken = req.cookies?.["refresh_token"];
+    if (typeof refreshToken !== "string") {
+      return res.status(401).json({
+        success: false,
+        message: "Jeton de renouvellement manquant",
+      });
+    }
+
+    try {
+      const accessToken = await ServiceAuth.RefreshAccessToken(refreshToken);
+      if (!accessToken) {
+        return res.status(401).json({
+          success: false,
+          message: "Jeton de renouvellement invalide ou expiré",
+        });
+      }
+
+      res.cookie("access_token", accessToken, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "lax",
+        maxAge: 60 * 60 * 24 * 7 * 1000,
+      });
+
+      return res.status(200).json({ success: true, token: accessToken });
+    } catch (error) {
+      console.error("AuthControllers.Refresh", error);
+      return res.status(500).json({
+        success: false,
+        message: "Échec du renouvellement de la session",
+      });
+    }
   }
 
   static async Me(req: Request, res: Response) {
@@ -233,7 +268,6 @@ export class AuthControllers {
       
     }
 
-    return res.status(404).json({success: false, message: "cet user existe pas"})
 
   }
 }

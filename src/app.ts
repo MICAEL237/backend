@@ -45,7 +45,11 @@ app.use(cors({
 app.use('/api/v1/auth/login', loginRateLimit)
 app.use(express.json())
 
-app.use("/uploads", express.static(UPLOADS_DIR));
+app.use(
+    "/uploads",
+    helmet.crossOriginResourcePolicy({ policy: "cross-origin" }),
+    express.static(UPLOADS_DIR),
+);
 
 app.use(cookiParser())
 

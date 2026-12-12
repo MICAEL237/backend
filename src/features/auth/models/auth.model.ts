@@ -178,6 +178,13 @@ export class ModelAuth {
     });
   }
 
+  static async FindUserForTokenRefresh(id: string) {
+    return prisma.user.findUnique({
+      where: { id },
+      select: { id: true, email: true, role: true, isActive: true },
+    });
+  }
+
   static async FindPasswordOtp(userId: string) {
     return prisma.user.findUnique({
       where: { id: userId },

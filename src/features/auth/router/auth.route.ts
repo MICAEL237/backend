@@ -9,6 +9,7 @@ const AuthRoute = Router()
 
 AuthRoute.post('/', VerifySchema(RegisterSchema ), AuthControllers.CreateUser)
 AuthRoute.post('/login', VerifySchema(LoginSchema ), AuthControllers.Login)
+AuthRoute.post('/refresh', AuthControllers.Refresh)
 
 
 

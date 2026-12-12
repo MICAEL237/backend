@@ -1,16 +1,19 @@
 import { Request, Response } from "express";
 import { ModelSignalemment } from "../models/models.signalement";
-import { CheminFichier } from "../../../config/multers/multer.config";
-import {
-  CompressSignalementFiles,
-  RemoveSignalementFiles,
-} from "../../../config/multers/compress.sign";
 import { ServiceSignalemment } from "../services/signalement.service";
 import { TypeSigna } from "../schemas/schema.signalemment";
 import {
   paginationMetadata,
   parsePagination,
 } from "../../../config/pagination";
+import {
+  CompressSignalementFiles,
+  RemoveSignalementFiles,
+} from "../../../config/multers/compress.sign";
+import {
+  RemoveCloudinarySignalementFiles,
+  UploadCompressedSignalementFiles,
+} from "../services/cloudinary.service";
 
 function paginationError(res: Response) {
   return res.status(400).json({
@@ -20,67 +23,101 @@ function paginationError(res: Response) {
 }
 
 export class signalementControlleur {
-  static async create(req: Request, res: Response) {
-    const body = req.body;
-    const idUser = req.user?.id;
-    if (!body) {
-      return res
-        .status(400)
-        .json({ success: false, message: "pas de donnee envoyer" });
-    }
+ static async create(req: Request, res: Response) {
+  const body = req.body;
+  const idUser = req.user?.id;
 
-    if (!idUser) {
-      return res
-        .status(401)
-        .json({ success: false, message: "utilisateur non connecter" });
-    }
-    const files = Array.isArray(req.files) ? req.files : [];
-    let media: Awaited<ReturnType<typeof CompressSignalementFiles>> = [];
+  if (!body) {
+    return res.status(400).json({
+      success: false,
+      message: "pas de donnee envoyer",
+    });
+  }
+
+  if (!idUser) {
+    return res.status(401).json({
+      success: false,
+      message: "utilisateur non connecter",
+    });
+  }
+
+  const files = Array.isArray(req.files) ? req.files : [];
+
+  let media: Awaited<ReturnType<typeof CompressSignalementFiles>> = [];
+  let uploadedMedia: Awaited<
+    ReturnType<typeof UploadCompressedSignalementFiles>
+  > = [];
+
+  try {
+    // 1. Compression locale des fichiers
+    media = await CompressSignalementFiles(files);
+
+    // 2. Transfert des fichiers compressés vers Cloudinary
+    uploadedMedia = await UploadCompressedSignalementFiles(media);
+
+    // 3. Récupération des URL Cloudinary
+    const mediaUrls = uploadedMedia.map(({ url }) => url);
+
+    const firstImage = uploadedMedia.find(({ mimetype }) =>
+      mimetype.startsWith("image/"),
+    );
+
+    const imageUrl = firstImage?.url;
+
+    // 4. Préparation des données Prisma
+    const data: TypeSigna = {
+      description: body.description,
+      lieu: body.lieu,
+      categorie: body.categorie,
+      image: imageUrl,
+      media: mediaUrls,
+      motif: body.motif,
+      user: idUser,
+      commune: body.commune,
+      latitude:
+        body.latitude === undefined ? undefined : Number(body.latitude),
+      longitude:
+        body.longitude === undefined ? undefined : Number(body.longitude),
+    };
+
+    // 5. Enregistrement dans PostgreSQL
+    await ModelSignalemment.create(data);
+
+    return res.status(201).json({
+      success: true,
+      message: "creer avec succes",
+    });
+
+  } catch (error) {
+    // 6. Suppression des fichiers Cloudinary si Prisma échoue
     try {
-      media = await CompressSignalementFiles(files);
-      const mediaUrls = await Promise.all(
-        media.map(({ path }) => CheminFichier(path)),
-      );
-      const firstImage = media.find(({ mimetype }) =>
-        mimetype.startsWith("image/"),
-      );
-      const imageUrl = firstImage
-        ? await CheminFichier(firstImage.path)
-        : undefined;
-      const data: TypeSigna = {
-        description: body.description,
-        lieu: body.lieu,
-        categorie: body.categorie,
-        image: imageUrl,
-        media: mediaUrls,
-        motif: body.motif,
-        user: idUser,
-        commune: body.commune,
-        latitude:
-          body.latitude === undefined ? undefined : Number(body.latitude),
-        longitude:
-          body.longitude === undefined ? undefined : Number(body.longitude),
-      };
-
-      await ModelSignalemment.create(data);
-      return res
-        .status(201)
-        .json({ success: true, message: "creer avec succes" });
-    } catch {
-      try {
-        await RemoveSignalementFiles(media.map(({ path }) => path));
-      } catch {
-        return res.status(500).json({
-          success: false,
-          message: "Échec de la création et du nettoyage du signalement",
-        });
+      if (uploadedMedia.length > 0) {
+        await RemoveCloudinarySignalementFiles(uploadedMedia);
       }
+
+      // Nettoyage des éventuels fichiers temporaires restants
+      if (media.length > 0) {
+        await RemoveSignalementFiles(
+          media.map(({ path }) => path),
+        );
+      }
+    } catch (cleanupError) {
+      console.error("Erreur de nettoyage des médias :", cleanupError);
+
       return res.status(500).json({
         success: false,
-        message: "Échec de la création du signalement",
+        message: "Échec de la création et du nettoyage des médias",
       });
     }
+
+    console.error("Erreur création signalement :", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Échec de la création du signalement",
+    });
   }
+}
 
   static async ReadSign(req: Request, res: Response) {
     const pagination = parsePagination(req.query);

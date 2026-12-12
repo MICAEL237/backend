@@ -3,7 +3,6 @@ import { VerifySchema } from "../../middlewares/validate.middleware";
 import { AuthControllers } from "../controllers/auth.controller";
 import { UpdateRoleSchema } from "../schemas/update.status";
 import { VerifyRoleadmin } from "../../middlewares/auth-middleware";
-import RefreshToken from "../../admin/controllers/refresh.token";
 import {
   UpdatePasswordSchema,
   VerifyPasswordUpdateOtpSchema,
@@ -31,7 +30,6 @@ UserRoute.patch(
 )
 UserRoute.get('/me',  AuthControllers.Me)
 UserRoute.patch('/updaterole',VerifyRoleadmin,  VerifySchema(UpdateRoleSchema ), AuthControllers.UpdateRole)
-UserRoute.get("/token", RefreshToken)
 
 
 

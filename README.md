@@ -66,7 +66,8 @@ Le serveur écoute sur `http://localhost:3000` par défaut. Le port peut être r
 | `CORS_ORIGIN` | Origine exacte autorisée par CORS (ex. `http://localhost:5173` en développement ; remplacer par le domaine du front en production) |
 | `SECRET_KEY_JWT` | Clé de signature du jeton d’accès |
 | `SECRET_REFRESH_JWT` | Clé de signature du jeton de renouvellement |
-| `EXPIRE_TOKEN` | Durée configurée pour les jetons |
+| `EXPIRE_TOKEN` | Durée du jeton d’accès, en secondes |
+| `EXPIRE_REFRESH_TOKEN` | Durée du jeton de renouvellement, en secondes (par défaut : valeur de `EXPIRE_TOKEN`; `604800` correspond à 7 jours) |
 | `RESEND_API_KEY` | Clé API Resend pour l’envoi des e-mails |
 
 ## API
@@ -82,7 +83,8 @@ Helmet ajoute les en-têtes HTTP de sécurité. CORS n’autorise que l’origin
 | Méthode | Route | Accès | Description |
 | --- | --- | --- | --- |
 | `POST` | `/auth` | Public | Créer un compte citoyen |
-| `POST` | `/auth/login` | Public | Se connecter et obtenir les cookies de session |
+| `POST` | `/auth/login` | Public | Se connecter et obtenir les cookies de session (le corps renvoie seulement l’access token) |
+| `POST` | `/auth/refresh` | Cookie `refresh_token` | Vérifier le refresh token et renouveler le cookie `access_token` |
 
 ### Utilisateurs — `/users`
 
@@ -94,7 +96,6 @@ Helmet ajoute les en-têtes HTTP de sécurité. CORS n’autorise que l’origin
 | `POST` | `/users/updatepassword/otp` | Authentifié | Demander un code OTP à 6 chiffres envoyé à l’adresse e-mail du compte (valable 5 minutes) |
 | `POST` | `/users/updatepassword/verify` | Authentifié | Vérifier le code OTP (`{ "code": "123456" }` ; 3 tentatives maximum) |
 | `PATCH` | `/users/updatepassword` | Authentifié + OTP vérifié | Modifier le mot de passe (`{ "password": "..." }`) |
-| `GET` | `/users/token` | Authentifié | Récupérer le jeton de renouvellement depuis le cookie |
 | `PATCH` | `/users/updaterole` | Admin ou superutilisateur | Modifier le rôle d’un utilisateur |
 
 ### Communes et catégories

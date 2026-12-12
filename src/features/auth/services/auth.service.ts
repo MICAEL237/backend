@@ -3,6 +3,7 @@ import { LoginType } from "../schemas/login.schema";
 import { RegisterType } from "../schemas/register.schema";
 import { ExistingUser } from "../utils/existing.user";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 import CreateToken from "../utils/auth.token";
 import CreateRefreshToken from "../utils/auth.refresh.token";
 import sendMail from "../../../providers/resend/send.mail";
@@ -179,6 +180,39 @@ export class ServiceAuth {
     const token = await CreateToken(user);
     const Refreshtoken = await CreateRefreshToken(user);
     return { token, Refreshtoken };
+  }
+
+  static async RefreshAccessToken(refreshToken: string) {
+    const secret = process.env.SECRET_REFRESH_JWT;
+    if (!secret) {
+      throw new Error("Configuration du jeton de renouvellement manquante");
+    }
+
+    let payload: jwt.JwtPayload;
+    try {
+      const decoded = jwt.verify(refreshToken, secret);
+      if (
+        typeof decoded === "string" ||
+        typeof decoded.id !== "string" ||
+        decoded.tokenType !== "refresh" ||
+        typeof decoded.exp !== "number"
+      ) {
+        return null;
+      }
+      payload = decoded;
+    } catch (error) {
+      if (error instanceof jwt.JsonWebTokenError) {
+        return null;
+      }
+      throw error;
+    }
+
+    const user = await ModelAuth.FindUserForTokenRefresh(payload.id);
+    if (!user || !user.isActive) {
+      return null;
+    }
+
+    return CreateToken(user);
   }
 
   static async UpdateRole(email: string, role: string) {

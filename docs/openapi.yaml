@@ -57,8 +57,9 @@ paths:
       tags: [Authentification]
       summary: Ouvrir une session
       description: |
-        En cas de succès, la réponse inclut les jetons et pose les cookies
-        HttpOnly `access_token` et `refresh_token`.
+        En cas de succès, la réponse inclut l'access token et pose les cookies
+        HttpOnly `access_token` et `refresh_token`. Le refresh token est conservé
+        uniquement dans son cookie HttpOnly.
       operationId: login
       requestBody:
         required: true
@@ -84,8 +85,6 @@ paths:
                     example: true
                   token:
                     type: string
-                  refreshtoken:
-                    type: string
         "404":
           description: Identifiants incorrects
           content:
@@ -94,6 +93,39 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
         "400":
           $ref: "#/components/responses/BadRequest"
+  /api/v1/auth/refresh:
+    post:
+      tags: [Authentification]
+      summary: Renouveler le jeton d'accès
+      description: Vérifie le cookie refresh_token et renouvelle le cookie access_token.
+      operationId: refreshAccessToken
+      security:
+        - RefreshTokenCookie: []
+      responses:
+        "200":
+          description: Jeton d'accès renouvelé
+          headers:
+            Set-Cookie:
+              description: Cookie HttpOnly access_token renouvelé.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  token:
+                    type: string
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "500":
+          description: Échec du renouvellement de la session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/v1/users:
     get:
       tags: [Utilisateurs]
@@ -270,28 +302,6 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
-  /api/v1/users/token:
-    get:
-      tags: [Utilisateurs]
-      summary: Renouveler les jetons de session
-      description: Nécessite les cookies de session appropriés.
-      operationId: refreshToken
-      security:
-        - AccessTokenCookie: []
-      responses:
-        "200":
-          description: Valeur du cookie refresh_token renvoyée
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                  token:
-                    type: string
-        "401":
-          $ref: "#/components/responses/Unauthorized"
   /api/v1/commune:
     get:
       tags: [Communes]
@@ -627,6 +637,11 @@ components:
       type: apiKey
       in: cookie
       name: access_token
+      description: Cookie HttpOnly défini par la route de connexion.
+    RefreshTokenCookie:
+      type: apiKey
+      in: cookie
+      name: refresh_token
       description: Cookie HttpOnly défini par la route de connexion.
   parameters:
     Id:
