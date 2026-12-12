@@ -125,7 +125,7 @@ export class AuthControllers {
       res.cookie("access_token", accessToken, {
         httpOnly: true,
         secure: true,
-        sameSite: "lax",
+        sameSite: "none",
         maxAge: 60 * 60 * 24 * 7 * 1000,
       });
 
