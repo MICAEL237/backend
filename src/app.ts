@@ -39,7 +39,7 @@ const app = express()
 
 app.use(helmet())
 app.use(cors({
-    origin: frontendOriginUrl.origin,
+    origin: configuredFrontendOrigin,
     credentials:true
 }))
 app.use('/api/v1/auth/login', loginRateLimit)
