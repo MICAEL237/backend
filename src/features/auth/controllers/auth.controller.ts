@@ -88,14 +88,14 @@ export class AuthControllers {
     const Cookie = res.cookie("access_token", token.token, {
       httpOnly: true,
       secure: true,
-      sameSite: "lax",
+      sameSite: "none",
       maxAge: 60 * 60 * 24 * 7 * 1000,
     });
 
      const Cookie1 = res.cookie("refresh_token", token.Refreshtoken, {
       httpOnly: true,
       secure: true,
-      sameSite: "lax",
+      sameSite: "none",
       maxAge: 60 * 60 * 24 * 7 * 1000,
     });
 
