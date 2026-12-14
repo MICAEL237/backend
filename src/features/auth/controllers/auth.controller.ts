@@ -74,7 +74,7 @@ export class AuthControllers {
 
       if (!token) {
         return res
-          .status(404)
+          .status(401)
           .json({ success: false, message: "identifiants incorrects" });
       }
     } catch (error) {
